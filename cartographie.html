@@ -996,6 +996,24 @@ footer {
 .carto-panel .ed-region-row button { flex: none; background: none; border: 1px solid rgba(255, 45, 85, 0.4); color: #ff7b93; width: 30px; height: 32px; cursor: pointer; }
 .ed-region textarea { margin-top: 0.3rem !important; font-size: 0.95rem !important; }
 
+/* Bandeau brouillon */
+.carto-draft {
+  border: 1px solid #ffd46b;
+  background: rgba(255, 212, 107, 0.08);
+  box-shadow: 0 0 14px rgba(255, 212, 107, 0.2);
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.carto-draft strong { color: #ffd46b; font-family: "Cinzel", Georgia, serif; font-weight: 600; letter-spacing: 0.03em; }
+.carto-draft code { font-size: 0.85rem; color: #fff1c4; background: rgba(0,0,0,0.4); padding: 0 0.3rem; }
+.carto-draft button {
+  background: #ffd46b; color: #120a1c; border: 0; padding: 0.2rem 0.7rem;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; cursor: pointer; margin: 0 0.2rem;
+}
+.carto-draft a { color: #ffd46b; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -1481,7 +1499,7 @@ footer {
   };
   const urlCache = {};
 
-  function save() {
+  let save = function () {
     if (!EDIT) return;
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) { /* stockage plein */ }
   }
@@ -1997,9 +2015,36 @@ footer {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  /* ---------- Bandeau : brouillon local non publié ---------- */
+  function draftBanner() {
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { /* */ }
+    const published = validData(window.CARTES) ? window.CARTES : DEFAULT;
+    const differs = validData(draft) && JSON.stringify(draft) !== JSON.stringify(published);
+    const old = document.getElementById("cartoDraft");
+    if (old) old.remove();
+    if (!differs) return;
+    const images = [...new Set(Object.values(draft.cartes).map((c) => c.image).filter(Boolean))];
+    const div = document.createElement("div");
+    div.id = "cartoDraft";
+    div.className = "carto-draft";
+    div.innerHTML = EDIT
+      ? "<strong>Vos modifications ne sont pas encore en ligne.</strong> Elles sont gardées dans ce navigateur. Pour les publier : " +
+        '<button type="button" data-draft="export">⬇ Télécharger cartes.js</button> puis envoyez sur GitHub, à la racine du dépôt : ' +
+        "<code>cartes.js</code>" + images.map((n) => " · <code>" + esc(n) + "</code>").join("") + "."
+      : "<strong>Vous voyez la version publiée.</strong> Vous avez des modifications non publiées dans ce navigateur. " +
+        '<a href="' + location.pathname + '?edit">Ouvrir le mode éditeur</a> pour les voir, puis téléchargez <code>cartes.js</code> pour les mettre en ligne.';
+    root.insertBefore(div, root.firstChild);
+    const b = div.querySelector('[data-draft="export"]');
+    if (b) b.addEventListener("click", exportFile);
+  }
+  const _save = save;
+  save = function () { _save(); draftBanner(); };
+
   /* ---------- Démarrage ---------- */
   path = parseHash() || [data.depart];
   show();
+  draftBanner();
 })();
 
 </script>
