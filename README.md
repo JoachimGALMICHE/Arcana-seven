@@ -28,16 +28,18 @@ Site statique de 8 pages au thème solaire et stellaire.
 
 ## Cartographie : cartes liées
 
-La page `cartographie.html` affiche des cartes avec des points d'intérêt cliquables (grotte, ruine, ville…). Un point peut mener à une autre carte : par exemple, la carte du monde mène à la grotte, et la grotte mène aux ruines.
+La page `cartographie.html` affiche des cartes avec des points d'intérêt cliquables (grotte, ruine, ville…). Cliquer sur un point ouvre directement sa carte. Sous la carte, la section **Les Régions** présente chaque région dans sa couleur avec la liste de ses points d'intérêt ; un clic sur un point de la liste ouvre aussi sa carte.
 
 ### Ajouter vos cartes (sans toucher au code)
 
 1. Ouvrez `cartographie.html?edit` : le **mode éditeur** s'affiche (lien « ✎ Mode éditeur » en bas de la carte).
 2. **Choisir une image sur l'ordinateur…** : importez l'image de la carte.
-3. **Cliquez sur la carte** pour ajouter un point. Donnez-lui un nom, un type et une description.
-4. **Mène vers la carte** : choisissez une carte existante, ou « + Créer une nouvelle carte… ». Cliquez ensuite sur « Ouvrir cette carte → » pour lui donner son image et ses propres points.
-5. Glissez un point pour le déplacer.
-6. Quand c'est terminé : **⬇ Télécharger cartes.js**.
+3. Si vos images ont déjà leurs icônes (Nortantis, Inkarnate…), cochez **« Icônes déjà dessinées sur l'image »** : les points deviennent de simples cercles lumineux posés sur vos icônes.
+4. **Cliquez sur la carte** (sur l'icône du lieu) pour ajouter un point. Donnez-lui un nom, une **région** et une description.
+5. **Mène vers la carte** : choisissez une carte existante, ou « + Créer une nouvelle carte… ». Cliquez ensuite sur « Ouvrir cette carte → » pour lui donner son image et ses propres points.
+6. Glissez un point pour le déplacer.
+7. Dans le cadre **Régions**, modifiez le nom, la couleur et la description de chaque région, ou ajoutez-en.
+8. Quand c'est terminé : **⬇ Télécharger cartes.js**.
 
 Votre travail est enregistré dans votre navigateur au fur et à mesure.
 

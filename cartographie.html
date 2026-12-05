@@ -892,6 +892,110 @@ footer {
 
 .carto-panel input[type="file"] { display: none !important; }
 
+/* Marqueurs discrets : pour les cartes dont les icônes sont déjà dessinées */
+.pin.discreet { width: 44px; height: 44px; }
+.pin.discreet svg { display: none; }
+.pin.discreet::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--pc);
+  background: radial-gradient(circle, transparent 55%, var(--pc) 140%);
+  opacity: 0.55;
+  animation: ringPulse 2.6s ease-in-out infinite;
+}
+.pin.discreet:hover::before, .pin.discreet:focus-visible::before, .pin.discreet.selected::before {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--pc), 0 0 24px var(--pc), inset 0 0 10px var(--pc);
+}
+.pin.discreet.linked::after { inset: -2px; }
+@keyframes ringPulse {
+  0%, 100% { transform: scale(0.92); box-shadow: 0 0 4px var(--pc); }
+  50%      { transform: scale(1.05); box-shadow: 0 0 14px var(--pc); }
+}
+@media (max-width: 900px) { .pin.discreet { width: 32px; height: 32px; } }
+
+/* Liste groupée par région dans le panneau */
+.poi-group { margin: 0.5rem 0 0.7rem; }
+.poi-group-name {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--pc, var(--text-dim));
+  border-bottom: 1px solid var(--pc, var(--accent-soft));
+  padding-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
+  text-shadow: 0 0 6px var(--pc, transparent);
+}
+
+/* Section des régions */
+.carto-regions { margin-top: 2rem; }
+.regions-title {
+  text-align: center;
+  color: var(--accent);
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 0 10px var(--accent-soft);
+}
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.region {
+  position: relative;
+  padding: 1.1rem 1.2rem 1rem;
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.8), rgba(10, 6, 16, 0.8));
+  border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent);
+  box-shadow: inset 0 0 30px color-mix(in srgb, var(--rc) 8%, transparent);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.region::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rc), transparent);
+  box-shadow: 0 0 12px var(--rc);
+}
+.region:hover { border-color: var(--rc); box-shadow: 0 0 22px color-mix(in srgb, var(--rc) 35%, transparent), inset 0 0 30px color-mix(in srgb, var(--rc) 10%, transparent); }
+.region header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+.region header svg { width: 20px; height: 24px; flex: none; overflow: visible; }
+.region header polygon { fill: var(--rc); fill-opacity: 0.25; stroke: var(--rc); stroke-width: 1.6; filter: drop-shadow(0 0 4px var(--rc)); }
+.region h3 { color: var(--rc); font-size: 1.05rem; text-shadow: 0 0 8px color-mix(in srgb, var(--rc) 50%, transparent); }
+.region p { color: var(--text-dim); font-size: 1.02rem; }
+.region-poi { list-style: none; margin: 0.7rem 0 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--rc) 25%, transparent); padding-top: 0.5rem; }
+.region-poi button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text);
+  padding: 0.3rem 0.4rem;
+  font-family: inherit;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+}
+.region-poi button:hover { border-color: var(--rc); background: color-mix(in srgb, var(--rc) 8%, transparent); }
+.region-poi .ri svg { width: 18px; height: 18px; display: block; fill: none; stroke: var(--rc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.region-poi .rn { display: flex; flex-direction: column; line-height: 1.2; }
+.region-poi small { color: var(--text-dim); font-size: 0.8rem; font-style: italic; }
+.region-poi .arrow { margin-left: auto; color: var(--rc); }
+.region-empty { font-style: italic; font-size: 0.95rem !important; margin-top: 0.5rem; }
+
+/* Éditeur : régions */
+.ed-region { border-bottom: 1px dashed rgba(255, 220, 150, 0.15); padding: 0.4rem 0 0.5rem; }
+.ed-region-row { display: flex; gap: 0.35rem; align-items: center; }
+.carto-panel .ed-region-row input[type="color"] { width: 36px; height: 32px; padding: 0; flex: none; cursor: pointer; margin: 0; }
+.carto-panel .ed-region-row input:not([type="color"]) { margin: 0; flex: 1; }
+.carto-panel .ed-region-row button { flex: none; background: none; border: 1px solid rgba(255, 45, 85, 0.4); color: #ff7b93; width: 30px; height: 32px; cursor: pointer; }
+.ed-region textarea { margin-top: 0.3rem !important; font-size: 0.95rem !important; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -940,11 +1044,12 @@ footer {
       <aside class="carto-panel" id="cartoPanel"></aside>
     </div>
     <p class="carto-editlink"><a id="cartoEditLink" href="?edit">✎ Mode éditeur</a></p>
+    <section class="carto-regions" id="cartoRegions" hidden></section>
   </section>
 
-  <ul class="toc"><li><a href="#monde">Le Monde Connu</a></li><li><a href="#regions">Les Sept Régions</a></li><li><a href="#lieux">Lieux de Pouvoir</a></li></ul>
+  <ul class="toc"><li><a href="#monde">Le Monde Connu</a></li><li><a href="#lieux">Lieux de Pouvoir</a></li></ul>
 
-  <section class="card" id="monde"><h2>Le Monde Connu</h2><p>Le monde se divise en sept régions, chacune liée à un cristal. Les anciens cartographes les plaçaient en cercle, reliées par des routes de pèlerinage qui forment encore aujourd’hui un réseau de lignes d’énergie.</p></section><div class="divider"><span>✦</span></div><section class="card" id="regions"><h2>Les Sept Régions</h2><div class="grid"><div class="tile"><span class="tile-sym">☀</span><span class="tag">Or</span><h3>Les Plaines d’Aurore</h3><p>Terres fertiles où se dressent les grands temples solaires.</p></div><div class="tile"><span class="tile-sym">🔥</span><span class="tag">Ambre</span><h3>Les Forges de Braise</h3><p>Volcans et cités de feu, berceau de la maîtrise énergétique.</p></div><div class="tile"><span class="tile-sym">🌿</span><span class="tag">Émeraude</span><h3>La Sylve Profonde</h3><p>Forêt immense où vivent la plupart des créatures du bestiaire.</p></div><div class="tile"><span class="tile-sym">🌊</span><span class="tag">Azur</span><h3>L’Archipel des Brumes</h3><p>Îles mouvantes, ne figurant jamais deux fois au même endroit.</p></div><div class="tile"><span class="tile-sym">🩸</span><span class="tag">Rouge</span><h3>Les Terres Brûlées</h3><p>Désert maudit, marqué par une guerre ancienne.</p></div><div class="tile"><span class="tile-sym">❄</span><span class="tag">Saphir</span><h3>Les Pics Runiques</h3><p>Montagnes où furent gravées les premières runes.</p></div><div class="tile"><span class="tile-sym">✧</span><span class="tag">Améthyste</span><h3>La Faille Scellée</h3><p>Gouffre fermé par le plus grand sceau jamais tracé.</p></div></div></section><div class="divider"><span>✦</span></div><section class="card" id="lieux"><h2>Lieux de Pouvoir</h2><ul><li><strong>Le Cercle Central</strong> — point où convergent toutes les lignes d’énergie.</li><li><strong>La Tour d’Observation</strong> — d’où l’on peut voir les sept régions par temps clair.</li><li><strong>Le Puits des Étoiles</strong> — un lac qui reflète un ciel différent du nôtre.</li></ul></section>
+  <section class="card" id="monde"><h2>Le Monde Connu</h2><p>Le monde se divise en sept régions, chacune liée à un cristal. Les anciens cartographes les plaçaient en cercle, reliées par des routes de pèlerinage qui forment encore aujourd’hui un réseau de lignes d’énergie.</p></section><div class="divider"><span>✦</span></div><section class="card" id="lieux"><h2>Lieux de Pouvoir</h2><ul><li><strong>Le Cercle Central</strong> — point où convergent toutes les lignes d’énergie.</li><li><strong>La Tour d’Observation</strong> — d’où l’on peut voir les sept régions par temps clair.</li><li><strong>Le Puits des Étoiles</strong> — un lac qui reflète un ciel différent du nôtre.</li></ul></section>
 
   <nav class="pager"><a href="bestiaire.html">← Bestiaire et Entités</a><a href="malediction.html">Malédiction et Affliction →</a></nav>
 </div>
@@ -1051,43 +1156,102 @@ footer {
 </script>
 <script>window.CARTES_DEFAUT = {
   "depart": "monde",
+  "regions": {
+    "aurore": {
+      "nom": "Les Plaines d’Aurore",
+      "couleur": "#ffd84a",
+      "description": "Terres fertiles où se dressent les grands temples solaires."
+    },
+    "braise": {
+      "nom": "Les Forges de Braise",
+      "couleur": "#ff8a1f",
+      "description": "Volcans et cités de feu, berceau de la maîtrise énergétique."
+    },
+    "sylve": {
+      "nom": "La Sylve Profonde",
+      "couleur": "#4dff9a",
+      "description": "Forêt immense où vivent la plupart des créatures du bestiaire."
+    },
+    "brumes": {
+      "nom": "L’Archipel des Brumes",
+      "couleur": "#3fd2ff",
+      "description": "Îles mouvantes, ne figurant jamais deux fois au même endroit."
+    },
+    "brulees": {
+      "nom": "Les Terres Brûlées",
+      "couleur": "#ff2d55",
+      "description": "Désert maudit, marqué par une guerre ancienne."
+    },
+    "runiques": {
+      "nom": "Les Pics Runiques",
+      "couleur": "#4d7bff",
+      "description": "Montagnes où furent gravées les premières runes."
+    },
+    "faille": {
+      "nom": "La Faille Scellée",
+      "couleur": "#c15cff",
+      "description": "Gouffre fermé par le plus grand sceau jamais tracé."
+    }
+  },
   "cartes": {
     "monde": {
       "nom": "Carte du monde",
       "image": "carte-du-monde.svg",
-      "description": "Le monde connu, de l’Océan d’Ambre aux Hautes Marches. Cliquez sur un lieu pour en savoir plus ; les lieux entourés d’un cercle mènent à une carte détaillée.",
+      "description": "Le monde connu, de l’Océan d’Ambre aux Hautes Marches. Les lieux entourés d’un cercle s’ouvrent sur leur propre carte.",
       "points": [
         {
-          "nom": "Plaines d’Aurore",
+          "nom": "Cité d’Aurore",
           "type": "ville",
           "x": 32.5,
           "y": 43.0,
           "description": "Capitale des temples solaires, bâtie le long du grand fleuve.",
-          "lien": ""
+          "lien": "",
+          "region": "aurore"
+        },
+        {
+          "nom": "Tour d’Observation",
+          "type": "temple",
+          "x": 37.5,
+          "y": 60.0,
+          "description": "De son sommet, on aperçoit les sept régions par temps clair.",
+          "lien": "",
+          "region": "aurore"
+        },
+        {
+          "nom": "Cœur de la Sylve",
+          "type": "nature",
+          "x": 22.5,
+          "y": 56.0,
+          "description": "Clairière sacrée au centre de la forêt.",
+          "lien": "",
+          "region": "sylve"
         },
         {
           "nom": "Grotte des Échos",
           "type": "grotte",
           "x": 45.0,
           "y": 30.0,
-          "description": "Un réseau de galeries creusé sous les montagnes. On dit que chaque cri y revient sept fois.",
-          "lien": "grotte"
+          "description": "Un réseau de galeries creusé sous les Pics Runiques. Chaque cri y revient sept fois.",
+          "lien": "grotte",
+          "region": "runiques"
+        },
+        {
+          "nom": "Forge Ardente",
+          "type": "donjon",
+          "x": 79.38,
+          "y": 30.0,
+          "description": "Forteresse bâtie dans la gueule d’un volcan.",
+          "lien": "",
+          "region": "braise"
         },
         {
           "nom": "Ruines d’Ashkar",
           "type": "ruine",
-          "x": 76.88,
-          "y": 38.0,
-          "description": "Vestiges d’une cité engloutie par le sable. Son autel solaire brille encore les nuits sans lune.",
-          "lien": "ruines"
-        },
-        {
-          "nom": "Tour d’Observation",
-          "type": "temple",
-          "x": 26.88,
-          "y": 62.0,
-          "description": "De son sommet, on aperçoit les sept régions par temps clair.",
-          "lien": ""
+          "x": 73.12,
+          "y": 48.0,
+          "description": "Vestiges d’une cité engloutie par le sable. Son autel brille encore les nuits sans lune.",
+          "lien": "ruines",
+          "region": "brulees"
         },
         {
           "nom": "Archipel des Brumes",
@@ -1095,15 +1259,17 @@ footer {
           "x": 71.88,
           "y": 80.0,
           "description": "Îles mouvantes : elles ne figurent jamais deux fois au même endroit.",
-          "lien": ""
+          "lien": "",
+          "region": "brumes"
         },
         {
-          "nom": "La Faille Scellée",
+          "nom": "La Faille",
           "type": "danger",
           "x": 81.25,
           "y": 52.0,
           "description": "Gouffre refermé par le plus grand sceau jamais tracé. Ne pas approcher.",
-          "lien": ""
+          "lien": "",
+          "region": "faille"
         }
       ]
     },
@@ -1118,7 +1284,8 @@ footer {
           "x": 10.62,
           "y": 50.0,
           "description": "Retour à la surface, au pied des montagnes.",
-          "lien": "monde"
+          "lien": "monde",
+          "region": "runiques"
         },
         {
           "nom": "Salle des Murmures",
@@ -1126,7 +1293,8 @@ footer {
           "x": 32.5,
           "y": 36.0,
           "description": "Une salle circulaire où les voix des anciens visiteurs résonnent encore.",
-          "lien": ""
+          "lien": "",
+          "region": "runiques"
         },
         {
           "nom": "Lac souterrain",
@@ -1134,7 +1302,8 @@ footer {
           "x": 56.25,
           "y": 64.0,
           "description": "Eau noire et immobile. Sa surface reflète un ciel étoilé qui n’existe pas.",
-          "lien": ""
+          "lien": "",
+          "region": "runiques"
         },
         {
           "nom": "Nid du Golem",
@@ -1142,7 +1311,8 @@ footer {
           "x": 80.62,
           "y": 30.0,
           "description": "Repaire d’un Golem de Cristal. Insensible aux lames, vulnérable aux sons purs.",
-          "lien": ""
+          "lien": "",
+          "region": "runiques"
         },
         {
           "nom": "Veine de cristal",
@@ -1150,7 +1320,8 @@ footer {
           "x": 84.38,
           "y": 76.0,
           "description": "Gisement de cristaux saphir. Un passage étroit mène vers les ruines.",
-          "lien": "ruines"
+          "lien": "ruines",
+          "region": "runiques"
         }
       ]
     },
@@ -1165,7 +1336,8 @@ footer {
           "x": 50.0,
           "y": 23.0,
           "description": "Disque de pierre gravé de rayons. Il s’illumine à chaque solstice.",
-          "lien": ""
+          "lien": "",
+          "region": "brulees"
         },
         {
           "nom": "Grand temple",
@@ -1173,7 +1345,8 @@ footer {
           "x": 50.0,
           "y": 46.0,
           "description": "Colonnade effondrée. Les fresques racontent la fondation des sept cristaux.",
-          "lien": ""
+          "lien": "",
+          "region": "brulees"
         },
         {
           "nom": "Crypte",
@@ -1181,7 +1354,8 @@ footer {
           "x": 25.62,
           "y": 69.0,
           "description": "Escalier descendant vers un tunnel qui rejoint la Grotte des Échos.",
-          "lien": "grotte"
+          "lien": "grotte",
+          "region": "brulees"
         },
         {
           "nom": "Mur effondré",
@@ -1189,7 +1363,8 @@ footer {
           "x": 75.0,
           "y": 69.0,
           "description": "Zone instable : les pierres bougent encore la nuit.",
-          "lien": ""
+          "lien": "",
+          "region": "brulees"
         }
       ]
     }
@@ -1237,6 +1412,7 @@ footer {
     } catch (e) { /* pas de brouillon */ }
   }
   function normalise() {
+    if (!data.regions || typeof data.regions !== "object") data.regions = {};
     Object.values(data.cartes).forEach((c) => {
       c.points = Array.isArray(c.points) ? c.points : [];
       c.nom = c.nom || "Carte sans nom";
@@ -1248,12 +1424,13 @@ footer {
   const $ = (id) => document.getElementById(id);
   const vp = $("cartoViewport"), stage = $("cartoStage"), img = $("cartoImg"),
         pinsEl = $("cartoPins"), panel = $("cartoPanel"), crumbs = $("cartoCrumbs"),
-        missing = $("cartoMissing"), editLink = $("cartoEditLink");
+        missing = $("cartoMissing"), editLink = $("cartoEditLink"), regionsEl = $("cartoRegions");
   if (EDIT) root.classList.add("editing");
 
   let path = [];
   let cur = null;
   let sel = -1;
+  let pendingSel = -1;
   let view = { s: 1, tx: 0, ty: 0 };
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1261,6 +1438,8 @@ footer {
   const typeOf = (p) => TYPES[p.type] || TYPES.mystere;
   const map = () => data.cartes[cur];
   const linked = (p) => p && p.lien && data.cartes[p.lien];
+  const regionOf = (p) => (p && p.region && data.regions[p.region]) || null;
+  const colorOf = (p) => { const r = regionOf(p); return r ? r.couleur : typeOf(p).couleur; };
 
   /* ---------- Images importées (éditeur) : gardées dans le navigateur ---------- */
   const idb = {
@@ -1307,11 +1486,12 @@ footer {
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) { /* stockage plein */ }
   }
 
-  function slug(s) {
+  function slug(s, store) {
+    store = store || data.cartes;
     const base = String(s || "carte").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "carte";
     let id = base, n = 2;
-    while (data.cartes[id]) id = base + "-" + n++;
+    while (store[id]) id = base + "-" + n++;
     return id;
   }
 
@@ -1339,7 +1519,8 @@ footer {
   /* ---------- Affichage ---------- */
   async function show() {
     cur = path[path.length - 1];
-    sel = -1;
+    sel = pendingSel;
+    pendingSel = -1;
     stage.style.transition = "none";
     view = { s: 1, tx: 0, ty: 0 };
     applyView();
@@ -1354,6 +1535,7 @@ footer {
   }
 
   function renderAll() {
+    renderRegions();
     renderCrumbs();
     renderPins();
     renderPanel();
@@ -1410,11 +1592,12 @@ footer {
   }
 
   function renderPins() {
+    const discreet = map().marqueurs === "discrets";
     pinsEl.innerHTML = map().points.map((p, i) => {
       const t = typeOf(p);
       const l = linked(p);
-      return '<button class="pin' + (i === sel ? " selected" : "") + (l ? " linked" : "") + '" data-i="' + i +
-        '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + t.couleur + '" aria-label="' + esc(p.nom) + (l ? " — mène à " + esc(l.nom) : "") + '">' +
+      return '<button class="pin' + (discreet ? " discreet" : "") + (i === sel ? " selected" : "") + (l ? " linked" : "") + '" data-i="' + i +
+        '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + colorOf(p) + '" aria-label="' + esc(p.nom) + (l ? " — mène à " + esc(l.nom) : "") + '">' +
         '<svg viewBox="-16 -19 32 38" aria-hidden="true"><polygon class="pin-hex" points="0,-17 14.7,-8.5 14.7,8.5 0,17 -14.7,8.5 -14.7,-8.5"/>' +
         '<g class="pin-ico">' + t.icone + "</g></svg>" +
         '<span class="pin-label">' + esc(p.nom) + (l ? " →" : "") + "</span></button>";
@@ -1424,20 +1607,29 @@ footer {
   function poiList() {
     const pts = map().points;
     if (!pts.length) return '<ul class="poi-list"><li class="none">' + (EDIT ? "Cliquez sur la carte pour ajouter un point." : "Aucun point d'intérêt.") + "</li></ul>";
-    return '<ul class="poi-list">' + pts.map((p, i) =>
-      '<li><button data-act="select" data-i="' + i + '" class="' + (i === sel ? "on" : "") + '" style="--pc:' + typeOf(p).couleur + '">' +
-      '<span class="dot"></span>' + esc(p.nom) + (linked(p) ? ' <span class="arrow">→</span>' : "") + "</button></li>"
-    ).join("") + "</ul>";
+    const item = (p, i) =>
+      '<li><button data-act="select" data-i="' + i + '" class="' + (i === sel ? "on" : "") + '" style="--pc:' + colorOf(p) + '">' +
+      '<span class="dot"></span>' + esc(p.nom) + (linked(p) ? ' <span class="arrow">→</span>' : "") + "</button></li>";
+    const groups = {};
+    pts.forEach((p, i) => { const k = regionOf(p) ? p.region : ""; (groups[k] = groups[k] || []).push(i); });
+    const keys = Object.keys(data.regions).filter((k) => groups[k]).concat(groups[""] ? [""] : []);
+    if (keys.length === 1 && keys[0] === "") return '<ul class="poi-list">' + pts.map(item).join("") + "</ul>";
+    return keys.map((k) => {
+      const r = data.regions[k];
+      return '<div class="poi-group"' + (r ? ' style="--pc:' + r.couleur + '"' : "") + '><span class="poi-group-name">' + (r ? esc(r.nom) : "Autres lieux") + "</span>" +
+        '<ul class="poi-list">' + groups[k].map((i) => item(pts[i], i)).join("") + "</ul></div>";
+    }).join("");
   }
 
   function renderPanel() {
     if (EDIT) return renderEditor();
     const m = map();
     if (sel >= 0) {
-      const p = m.points[sel], t = typeOf(p), dest = linked(p);
+      const p = m.points[sel], t = typeOf(p), dest = linked(p), r = regionOf(p);
       panel.innerHTML =
         '<button class="panel-back" data-act="deselect">← ' + esc(m.nom) + "</button>" +
-        '<span class="type-badge" style="--pc:' + t.couleur + '">' + t.nom + "</span>" +
+        (r ? '<span class="type-badge" style="--pc:' + r.couleur + '">' + esc(r.nom) + "</span> " : "") +
+        '<span class="type-badge" style="--pc:' + colorOf(p) + '">' + t.nom + "</span>" +
         "<h2>" + esc(p.nom) + "</h2>" + paras(p.description) +
         (dest ? '<button class="explore" data-act="enter" data-i="' + sel + '">Explorer : ' + esc(dest.nom) + " →</button>" : "");
     } else {
@@ -1454,7 +1646,7 @@ footer {
 
   function clickPin(i) {
     const p = map().points[i];
-    if (!EDIT && sel === i && linked(p)) return enter(i);
+    if (!EDIT && linked(p)) return enter(i);
     select(i);
     if (EDIT) { const n = $("edPointName"); if (n) n.focus(); }
   }
@@ -1578,6 +1770,18 @@ footer {
     const m = map();
     switch (b.dataset.act) {
       case "select": clickPin(+b.dataset.i); break;
+      case "addregion": {
+        const id = slug("nouvelle region", data.regions);
+        data.regions[id] = { nom: "Nouvelle région", couleur: "#ffd46b", description: "" };
+        save(); renderRegions(); renderPanel(); break;
+      }
+      case "delregion": {
+        const id = b.dataset.r;
+        if (!confirm("Supprimer la région « " + data.regions[id].nom + " » ? Ses points restent sur les cartes.")) break;
+        delete data.regions[id];
+        Object.values(data.cartes).forEach((c) => c.points.forEach((p) => { if (p.region === id) p.region = ""; }));
+        save(); renderAll(); break;
+      }
       case "deselect": select(-1); break;
       case "enter": enter(+b.dataset.i); break;
       case "goto": if (sel >= 0 && linked(m.points[sel])) go(pathTo(m.points[sel].lien)); break;
@@ -1613,8 +1817,15 @@ footer {
     const m = map(), v = e.target.value;
     if (f === "m.nom") { m.nom = v; renderCrumbs(); }
     else if (f === "m.description") m.description = v;
-    else if (f === "p.nom" && sel >= 0) { m.points[sel].nom = v; renderPins(); }
+    else if (f === "p.nom" && sel >= 0) { m.points[sel].nom = v; renderPins(); renderRegions(); }
     else if (f === "p.description" && sel >= 0) m.points[sel].description = v;
+    else if (f === "r.nom" || f === "r.description" || f === "r.couleur") {
+      const r = data.regions[e.target.dataset.r];
+      if (!r) return;
+      r[f.slice(2)] = v;
+      renderRegions();
+      if (f === "r.couleur") renderPins();
+    }
     else return;
     save();
   });
@@ -1640,6 +1851,9 @@ footer {
     }
     if (f === "depart") { if (e.target.checked) data.depart = cur; save(); return renderPanel(); }
     if (f === "p.type" && sel >= 0) { m.points[sel].type = e.target.value; save(); renderPins(); return; }
+    if (f === "p.region" && sel >= 0) { m.points[sel].region = e.target.value; save(); renderPins(); renderRegions(); return; }
+    if (f === "marqueurs") { m.marqueurs = e.target.checked ? "discrets" : ""; save(); renderPins(); return; }
+    if (f === "r.nom") return renderPanel();
     if (f === "p.lien" && sel >= 0) {
       let v = e.target.value;
       if (v === "__new") {
@@ -1665,6 +1879,7 @@ footer {
       '<label class="file-btn">🖼 Choisir une image sur l\'ordinateur…<input type="file" accept="image/*" data-f="file" hidden></label>' +
       '<label>Nom du fichier image<input data-f="m.image" value="' + esc(m.image) + '" placeholder="ex. carte-du-monde.jpg"></label>' +
       '<label class="check"><input type="checkbox" data-f="depart"' + (data.depart === cur ? " checked" : "") + "> Carte affichée en premier</label>" +
+      '<label class="check"><input type="checkbox" data-f="marqueurs"' + (m.marqueurs === "discrets" ? " checked" : "") + "> Icônes déjà dessinées sur l'image (marqueurs discrets)</label>" +
       '<div class="row"><button data-act="newmap">+ Nouvelle carte</button><button class="danger" data-act="delmap">Supprimer la carte</button></div>' +
       "</fieldset>";
 
@@ -1677,7 +1892,9 @@ footer {
       html +=
         "<fieldset><legend>POINT SÉLECTIONNÉ</legend>" +
         '<label>Nom<input id="edPointName" data-f="p.nom" value="' + esc(p.nom) + '"></label>' +
-        '<label>Type<select data-f="p.type">' + typeOpts + "</select></label>" +
+        '<label>Région<select data-f="p.region"><option value="">— Aucune —</option>' +
+          Object.keys(data.regions).map((k) => '<option value="' + k + '"' + (k === p.region ? " selected" : "") + ">" + esc(data.regions[k].nom) + "</option>").join("") + "</select></label>" +
+        '<label>Type (icône)<select data-f="p.type">' + typeOpts + "</select></label>" +
         '<label>Description<textarea data-f="p.description" rows="4">' + esc(p.description) + "</textarea></label>" +
         '<label>Mène vers la carte<select data-f="p.lien">' + linkOpts + "</select></label>" +
         '<div class="row">' + (linked(p) ? '<button data-act="goto">Ouvrir cette carte →</button>' : "") +
@@ -1687,6 +1904,15 @@ footer {
     const images = [...new Set(Object.values(data.cartes).map((c) => c.image).filter(Boolean))];
     html +=
       "<fieldset><legend>POINTS (" + m.points.length + ")</legend>" + poiList() + "</fieldset>" +
+      "<fieldset><legend>RÉGIONS (" + Object.keys(data.regions).length + ")</legend>" +
+      Object.keys(data.regions).map((k) => {
+        const r = data.regions[k];
+        return '<div class="ed-region"><div class="ed-region-row"><input type="color" data-f="r.couleur" data-r="' + k + '" value="' + esc(r.couleur) + '" aria-label="Couleur">' +
+          '<input data-f="r.nom" data-r="' + k + '" value="' + esc(r.nom) + '" aria-label="Nom de la région">' +
+          '<button class="danger" data-act="delregion" data-r="' + k + '" aria-label="Supprimer">✕</button></div>' +
+          '<textarea data-f="r.description" data-r="' + k + '" rows="2" placeholder="Description">' + esc(r.description) + "</textarea></div>";
+      }).join("") +
+      '<button data-act="addregion">+ Ajouter une région</button></fieldset>' +
       "<fieldset><legend>PUBLIER</legend>" +
       '<p class="hint">Vos modifications sont gardées dans ce navigateur. Pour les mettre en ligne, envoyez à la racine du dépôt GitHub :</p>' +
       '<ul class="files"><li>cartes.js</li>' + images.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>" +
@@ -1695,6 +1921,70 @@ footer {
       "</fieldset>";
     panel.innerHTML = html;
   }
+
+  /* ---------- Section des régions (sous la carte) ---------- */
+  function findPath(target) {
+    const start = data.depart;
+    if (target === start) return [start];
+    const prev = { [start]: null }, queue = [start];
+    while (queue.length) {
+      const id = queue.shift();
+      for (const p of data.cartes[id].points) {
+        if (p.lien && data.cartes[p.lien] && !(p.lien in prev)) {
+          prev[p.lien] = id;
+          if (p.lien === target) {
+            const out = [target];
+            let c = id;
+            while (c) { out.unshift(c); c = prev[c]; }
+            return out;
+          }
+          queue.push(p.lien);
+        }
+      }
+    }
+    return [start, target];
+  }
+
+  function openPoint(mapId, i) {
+    const p = data.cartes[mapId].points[i];
+    const base = findPath(mapId);
+    root.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!EDIT && linked(p)) {
+      const ix = base.indexOf(p.lien);
+      go(ix >= 0 ? base.slice(0, ix + 1) : base.concat(p.lien));
+    } else {
+      pendingSel = i;
+      go(base);
+    }
+  }
+
+  function renderRegions() {
+    if (!regionsEl) return;
+    const ids = Object.keys(data.regions);
+    if (!ids.length) { regionsEl.innerHTML = ""; regionsEl.hidden = true; return; }
+    regionsEl.hidden = false;
+    const byRegion = {};
+    Object.keys(data.cartes).forEach((mid) => data.cartes[mid].points.forEach((p, i) => {
+      if (p.region && data.regions[p.region]) (byRegion[p.region] = byRegion[p.region] || []).push({ mid: mid, i: i, p: p });
+    }));
+    regionsEl.innerHTML = '<h2 class="regions-title">Les Régions</h2><div class="region-grid">' + ids.map((k) => {
+      const r = data.regions[k], list = byRegion[k] || [];
+      return '<article class="region" style="--rc:' + esc(r.couleur) + '">' +
+        '<header><svg viewBox="-12 -14 24 28" aria-hidden="true"><polygon points="0,-12 10,-6 10,6 0,12 -10,6 -10,-6"/></svg><h3>' + esc(r.nom) + "</h3></header>" +
+        paras(r.description) +
+        (list.length ? '<ul class="region-poi">' + list.map((o) =>
+          '<li><button data-open="' + o.mid + '" data-i="' + o.i + '">' +
+          '<span class="ri">' + "<svg viewBox=\"-9 -9 18 18\">" + typeOf(o.p).icone + "</svg></span>" +
+          '<span class="rn">' + esc(o.p.nom) + (o.mid !== data.depart ? '<small>' + esc(data.cartes[o.mid].nom) + "</small>" : "") + "</span>" +
+          (linked(o.p) ? '<span class="arrow">→</span>' : "") + "</button></li>").join("") + "</ul>"
+          : '<p class="region-empty">Aucun point d\'intérêt pour l\'instant.</p>') +
+        "</article>";
+    }).join("") + "</div>";
+  }
+  if (regionsEl) regionsEl.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]");
+    if (b) openPoint(b.dataset.open, +b.dataset.i);
+  });
 
   function exportFile() {
     const txt = "/* Cartes du site — fichier généré par l'éditeur de cartographie.\n   Envoyez-le à la racine du dépôt GitHub, à côté de cartographie.html. */\n" +
