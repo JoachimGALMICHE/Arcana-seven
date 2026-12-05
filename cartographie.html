@@ -527,12 +527,377 @@ footer {
   }
 }
 
+/* ==========================================================
+   Cartographie interactive
+   ========================================================== */
+.page.wide { max-width: 1320px; }
+
+.carto { margin: 0.5rem 0 1.5rem; }
+
+.carto-crumbs {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.carto-crumbs a { color: var(--text-dim); text-decoration: none; }
+.carto-crumbs a:hover { color: var(--accent); }
+.carto-crumbs .current { color: var(--accent); text-shadow: 0 0 8px var(--accent-soft); }
+.carto-crumbs .sep { color: var(--text-dim); opacity: 0.6; }
+
+.carto-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.carto-frame {
+  position: relative;
+  border: 1px solid var(--accent-soft);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 18px var(--accent-soft);
+  background: #07040c;
+}
+.carto-frame::before, .carto-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px; height: 22px;
+  border: 2px solid var(--accent);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+.carto-frame::before { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+.carto-frame::after { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+
+.carto-viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: default;
+  user-select: none;
+}
+.carto-viewport.zoomed { cursor: grab; touch-action: none; }
+.carto-viewport.panning { cursor: grabbing; }
+.editing .carto-viewport { cursor: crosshair; touch-action: none; }
+
+.carto-stage {
+  position: relative;
+  transform-origin: 0 0;
+  --inv: 1;
+}
+.carto-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.carto-stage.empty { aspect-ratio: 16 / 10; }
+.carto-stage.empty img { display: none; }
+
+.carto-missing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-dim);
+  font-style: italic;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 12px, transparent 12px 24px);
+  pointer-events: none;
+}
+.carto-missing strong { color: var(--accent); font-style: normal; }
+
+/* Points d'intérêt */
+.pin {
+  position: absolute;
+  width: 34px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%) scale(var(--inv));
+  z-index: 2;
+  color: var(--pc);
+}
+.pin svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: pinPulse 2.6s ease-in-out infinite;
+}
+.pin-hex {
+  fill: rgba(8, 5, 14, 0.82);
+  stroke: var(--pc);
+  stroke-width: 1.6;
+}
+.pin-ico {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pin.linked .pin-hex { stroke-width: 2.2; stroke-dasharray: none; }
+.pin.linked::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed var(--pc);
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: spin 12s linear infinite;
+  pointer-events: none;
+}
+.pin:hover svg, .pin:focus-visible svg, .pin.selected svg {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 6px var(--pc)) drop-shadow(0 0 14px var(--pc));
+}
+.pin.selected .pin-hex { fill: var(--pc); fill-opacity: 0.35; }
+.pin:focus { outline: none; }
+
+.pin-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #fff6e0;
+  background: rgba(8, 5, 14, 0.88);
+  border: 1px solid var(--pc);
+  padding: 0.1rem 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+.pin:hover .pin-label, .pin:focus-visible .pin-label, .pin.selected .pin-label { opacity: 1; }
+
+@keyframes pinPulse {
+  0%, 100% { filter: drop-shadow(0 0 3px var(--pc)); }
+  50%      { filter: drop-shadow(0 0 9px var(--pc)) drop-shadow(0 0 16px var(--pc)); }
+}
+
+/* Zoom */
+.carto-zoom {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 4;
+}
+.carto-zoom button {
+  width: 32px; height: 32px;
+  background: rgba(8, 5, 14, 0.85);
+  border: 1px solid var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.carto-zoom button:hover { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-soft); }
+
+/* Panneau latéral */
+.carto-panel {
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.82), rgba(10, 6, 16, 0.82));
+  border: 1px solid var(--accent-soft);
+  padding: 1.2rem 1.3rem;
+  font-size: 1.08rem;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.carto-panel h2 {
+  color: var(--accent);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 8px var(--accent-soft);
+}
+.carto-panel h3 {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin: 1.1rem 0 0.4rem;
+  letter-spacing: 0.12em;
+}
+.carto-panel p { margin: 0.4rem 0; }
+.carto-panel button { font-family: inherit; }
+
+.panel-back {
+  display: block;
+  background: none;
+  border: 0;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+  margin-bottom: 0.6rem;
+}
+.panel-back:hover { color: var(--accent); }
+
+.type-badge {
+  display: inline-block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--pc);
+  border: 1px solid var(--pc);
+  padding: 0 0.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.explore {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  font-family: "Cinzel", Georgia, serif !important;
+  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+  color: #120a1c;
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 0 16px var(--accent-soft);
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.explore:hover { box-shadow: 0 0 26px var(--accent); transform: translateY(-1px); }
+
+.poi-list { list-style: none; margin: 0; padding: 0; }
+.poi-list li { margin: 0.15rem 0; }
+.poi-list li::before { display: none; }
+.poi-list button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text);
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.poi-list button:hover, .poi-list button.on { border-color: var(--pc); background: rgba(255,255,255,0.03); }
+.poi-list .dot {
+  width: 9px; height: 10px;
+  background: var(--pc);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  box-shadow: 0 0 6px var(--pc);
+  flex: none;
+}
+.poi-list .arrow { margin-left: auto; color: var(--pc); }
+.poi-list .none { color: var(--text-dim); font-style: italic; }
+
+.carto-editlink {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.carto-editlink a { color: var(--text-dim); text-decoration: none; opacity: 0.6; }
+.carto-editlink a:hover { opacity: 1; color: var(--accent); }
+
+/* Éditeur */
+.ed-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.8rem;
+  border: 1px dashed var(--accent);
+  font-size: 0.95rem;
+}
+.ed-head strong { font-family: "Cinzel", Georgia, serif; color: var(--accent); letter-spacing: 0.08em; }
+.ed-head span { color: var(--text-dim); font-style: italic; }
+
+.carto-panel fieldset {
+  border: 1px solid var(--accent-soft);
+  padding: 0.6rem 0.8rem 0.8rem;
+  margin: 0 0 0.9rem;
+}
+.carto-panel legend {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  padding: 0 0.4rem;
+}
+.carto-panel label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin: 0.45rem 0;
+}
+.carto-panel input:not([type="checkbox"]), .carto-panel select, .carto-panel textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.15rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 220, 150, 0.2);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.02rem;
+  padding: 0.3rem 0.45rem;
+}
+.carto-panel textarea { resize: vertical; }
+.carto-panel input:focus, .carto-panel select:focus, .carto-panel textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+.carto-panel select option { background: #120a1c; }
+.carto-panel label.check { display: flex; gap: 0.4rem; align-items: center; color: var(--text); }
+.carto-panel .row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.carto-panel .row button, .carto-panel fieldset > button, .file-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 220, 150, 0.25);
+  color: var(--text);
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.carto-panel fieldset > button { display: block; width: 100%; margin-top: 0.4rem; }
+.file-btn { display: block !important; color: var(--accent) !important; border-color: var(--accent-soft) !important; }
+.carto-panel .row button:hover, .carto-panel fieldset > button:hover, .file-btn:hover { border-color: var(--accent) !important; }
+.carto-panel button.danger { color: #ff7b93; border-color: rgba(255, 45, 85, 0.4); }
+.carto-panel button.primary { background: var(--accent); color: #120a1c; border: 0; font-weight: 600; }
+.carto-panel .hint { font-size: 0.92rem; color: var(--text-dim); }
+.carto-panel ul.files { list-style: none; margin: 0.2rem 0 0.4rem; font-family: monospace; font-size: 0.85rem; }
+.carto-panel ul.files li { padding-left: 1rem; position: relative; }
+.carto-panel ul.files li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+.carto-panel .exit { display: block; text-align: center; margin-top: 0.7rem; font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  .carto-layout { grid-template-columns: 1fr; }
+  .pin { width: 24px; height: 28px; }
+  .pin-label { font-size: 0.68rem; }
+  .carto-zoom button { width: 28px; height: 28px; font-size: 1rem; }
+  .carto-panel { max-height: none; }
+}
+
+.carto-panel input[type="file"] { display: none !important; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
 <body style="--accent:#3fd2ff;--accent-soft:rgba(63,210,255,0.2)">
 <canvas id="starfield"></canvas>
-<div class="page">
+<div class="page wide">
   <nav class="topnav">
     <a class="home-link" href="index.html">⬡ Les Sept Cristaux</a>
     <ul class="mini-crystals"><li><a href="priere.html" style="--c:#ffd84a" title="Prière et Invocation" aria-label="Prière et Invocation"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="maitrise-energetique.html" style="--c:#ff8a1f" title="Maîtrise Énergétique" aria-label="Maîtrise Énergétique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="bestiaire.html" style="--c:#4dff9a" title="Bestiaire et Entités" aria-label="Bestiaire et Entités"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="cartographie.html" class="active" style="--c:#3fd2ff" title="Cartographie" aria-label="Cartographie"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="malediction.html" style="--c:#ff2d55" title="Malédiction et Affliction" aria-label="Malédiction et Affliction"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="divination-runique.html" style="--c:#4d7bff" title="Divination Runique" aria-label="Divination Runique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="scellage.html" style="--c:#c15cff" title="Magie et Technique de Scellage" aria-label="Magie et Technique de Scellage"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li></ul>
@@ -553,6 +918,29 @@ footer {
     <h1>Cartographie</h1>
     <p class="intro">Les terres connues, les routes oubliées et les lieux où le voile entre les mondes s’amincit.</p>
   </header>
+
+
+  <section class="carto" id="carto" aria-label="Cartes interactives">
+    <nav class="carto-crumbs" id="cartoCrumbs" aria-label="Fil d'Ariane"></nav>
+    <div class="carto-layout">
+      <div class="carto-frame">
+        <div class="carto-viewport" id="cartoViewport">
+          <div class="carto-stage" id="cartoStage">
+            <img id="cartoImg" alt="" draggable="false">
+            <div class="carto-pins" id="cartoPins"></div>
+          </div>
+          <div class="carto-missing" id="cartoMissing" hidden></div>
+        </div>
+        <div class="carto-zoom">
+          <button type="button" data-zoom="in" aria-label="Zoomer">+</button>
+          <button type="button" data-zoom="out" aria-label="Dézoomer">−</button>
+          <button type="button" data-zoom="reset" aria-label="Vue entière">⟲</button>
+        </div>
+      </div>
+      <aside class="carto-panel" id="cartoPanel"></aside>
+    </div>
+    <p class="carto-editlink"><a id="cartoEditLink" href="?edit">✎ Mode éditeur</a></p>
+  </section>
 
   <ul class="toc"><li><a href="#monde">Le Monde Connu</a></li><li><a href="#regions">Les Sept Régions</a></li><li><a href="#lieux">Lieux de Pouvoir</a></li></ul>
 
@@ -661,5 +1049,670 @@ footer {
 })();
 
 </script>
+<script>window.CARTES_DEFAUT = {
+  "depart": "monde",
+  "cartes": {
+    "monde": {
+      "nom": "Carte du monde",
+      "image": "carte-du-monde.svg",
+      "description": "Le monde connu, de l’Océan d’Ambre aux Hautes Marches. Cliquez sur un lieu pour en savoir plus ; les lieux entourés d’un cercle mènent à une carte détaillée.",
+      "points": [
+        {
+          "nom": "Plaines d’Aurore",
+          "type": "ville",
+          "x": 32.5,
+          "y": 43.0,
+          "description": "Capitale des temples solaires, bâtie le long du grand fleuve.",
+          "lien": ""
+        },
+        {
+          "nom": "Grotte des Échos",
+          "type": "grotte",
+          "x": 45.0,
+          "y": 30.0,
+          "description": "Un réseau de galeries creusé sous les montagnes. On dit que chaque cri y revient sept fois.",
+          "lien": "grotte"
+        },
+        {
+          "nom": "Ruines d’Ashkar",
+          "type": "ruine",
+          "x": 76.88,
+          "y": 38.0,
+          "description": "Vestiges d’une cité engloutie par le sable. Son autel solaire brille encore les nuits sans lune.",
+          "lien": "ruines"
+        },
+        {
+          "nom": "Tour d’Observation",
+          "type": "temple",
+          "x": 26.88,
+          "y": 62.0,
+          "description": "De son sommet, on aperçoit les sept régions par temps clair.",
+          "lien": ""
+        },
+        {
+          "nom": "Archipel des Brumes",
+          "type": "eau",
+          "x": 71.88,
+          "y": 80.0,
+          "description": "Îles mouvantes : elles ne figurent jamais deux fois au même endroit.",
+          "lien": ""
+        },
+        {
+          "nom": "La Faille Scellée",
+          "type": "danger",
+          "x": 81.25,
+          "y": 52.0,
+          "description": "Gouffre refermé par le plus grand sceau jamais tracé. Ne pas approcher.",
+          "lien": ""
+        }
+      ]
+    },
+    "grotte": {
+      "nom": "Grotte des Échos",
+      "image": "grotte-des-echos.svg",
+      "description": "Plan des galeries relevé par l’expédition de l’an 312.",
+      "points": [
+        {
+          "nom": "Entrée",
+          "type": "passage",
+          "x": 10.62,
+          "y": 50.0,
+          "description": "Retour à la surface, au pied des montagnes.",
+          "lien": "monde"
+        },
+        {
+          "nom": "Salle des Murmures",
+          "type": "mystere",
+          "x": 32.5,
+          "y": 36.0,
+          "description": "Une salle circulaire où les voix des anciens visiteurs résonnent encore.",
+          "lien": ""
+        },
+        {
+          "nom": "Lac souterrain",
+          "type": "eau",
+          "x": 56.25,
+          "y": 64.0,
+          "description": "Eau noire et immobile. Sa surface reflète un ciel étoilé qui n’existe pas.",
+          "lien": ""
+        },
+        {
+          "nom": "Nid du Golem",
+          "type": "danger",
+          "x": 80.62,
+          "y": 30.0,
+          "description": "Repaire d’un Golem de Cristal. Insensible aux lames, vulnérable aux sons purs.",
+          "lien": ""
+        },
+        {
+          "nom": "Veine de cristal",
+          "type": "nature",
+          "x": 84.38,
+          "y": 76.0,
+          "description": "Gisement de cristaux saphir. Un passage étroit mène vers les ruines.",
+          "lien": "ruines"
+        }
+      ]
+    },
+    "ruines": {
+      "nom": "Ruines d’Ashkar",
+      "image": "ruines-ashkar.svg",
+      "description": "Ce qu’il reste de la cité d’Ashkar après la Grande Sécheresse.",
+      "points": [
+        {
+          "nom": "Autel solaire",
+          "type": "temple",
+          "x": 50.0,
+          "y": 23.0,
+          "description": "Disque de pierre gravé de rayons. Il s’illumine à chaque solstice.",
+          "lien": ""
+        },
+        {
+          "nom": "Grand temple",
+          "type": "ruine",
+          "x": 50.0,
+          "y": 46.0,
+          "description": "Colonnade effondrée. Les fresques racontent la fondation des sept cristaux.",
+          "lien": ""
+        },
+        {
+          "nom": "Crypte",
+          "type": "donjon",
+          "x": 25.62,
+          "y": 69.0,
+          "description": "Escalier descendant vers un tunnel qui rejoint la Grotte des Échos.",
+          "lien": "grotte"
+        },
+        {
+          "nom": "Mur effondré",
+          "type": "danger",
+          "x": 75.0,
+          "y": 69.0,
+          "description": "Zone instable : les pierres bougent encore la nuit.",
+          "lien": ""
+        }
+      ]
+    }
+  }
+};</script>
+<script src="cartes.js"></script>
+<script>
+/* ==========================================================
+   Cartographie interactive — cartes liées par points d'intérêt
+   Les données viennent de cartes.js (window.CARTES).
+   Mode éditeur : ajouter ?edit à l'adresse de la page.
+   ========================================================== */
+(function () {
+  "use strict";
+
+  const TYPES = {
+    ville:   { nom: "Ville",    couleur: "#ffd84a", icone: '<path d="M-6,1 L0,-5 L6,1 M-4,0 V6 H4 V0 M-1,6 V3 H1 V6"/>' },
+    grotte:  { nom: "Grotte",   couleur: "#ff8a1f", icone: '<path d="M-7,6 C-7,-7 7,-7 7,6 M-3,6 C-3,0 3,0 3,6"/>' },
+    ruine:   { nom: "Ruine",    couleur: "#d9c08a", icone: '<path d="M-7,6 H7 M-5,6 V-2 M-1,6 V-5 M3,6 V0 M6,6 V-3 M-6,-3 H-3"/>' },
+    temple:  { nom: "Temple",   couleur: "#fff1b0", icone: '<path d="M-7,-2 L0,-7 L7,-2 Z M-5,-1 V5 M0,-1 V5 M5,-1 V5 M-7,6 H7"/>' },
+    donjon:  { nom: "Donjon",   couleur: "#c15cff", icone: '<path d="M-5,6 V-4 H-3 V-6 H-1 V-4 H1 V-6 H3 V-4 H5 V6 Z M-1.5,6 V2 H1.5 V6"/>' },
+    danger:  { nom: "Danger",   couleur: "#ff2d55", icone: '<path d="M0,-6 L7,6 H-7 Z M0,-2 V2 M0,4.2 V4.4"/>' },
+    mystere: { nom: "Mystère",  couleur: "#4d7bff", icone: '<path d="M-3.5,-3 C-3.5,-7.5 4,-7.5 4,-3 C4,0 0,0.5 0,3 M0,6 V6.2"/>' },
+    nature:  { nom: "Nature",   couleur: "#4dff9a", icone: '<path d="M0,7 V1 M0,-7 L6,2 H-6 Z"/>' },
+    eau:     { nom: "Eau",      couleur: "#3fd2ff", icone: '<path d="M-7,-1 Q-3.5,-5 0,-1 T7,-1 M-7,4 Q-3.5,0 0,4 T7,4"/>' },
+    passage: { nom: "Passage",  couleur: "#ffffff", icone: '<path d="M-5,7 V-3 C-5,-8 5,-8 5,-3 V7 M-2,2 H3 M1,0 L3,2 L1,4"/>' },
+  };
+
+  const root = document.getElementById("carto");
+  if (!root) return;
+
+  const DEFAULT = window.CARTES_DEFAUT || { depart: "monde", cartes: { monde: { nom: "Carte du monde", image: "", description: "", points: [] } } };
+  const EDIT = new URLSearchParams(location.search).has("edit");
+  const LS_KEY = "sept-cristaux-cartes-brouillon";
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  function validData(d) {
+    return d && d.cartes && typeof d.cartes === "object" && Object.keys(d.cartes).length > 0;
+  }
+  let data = clone(validData(window.CARTES) ? window.CARTES : DEFAULT);
+  if (EDIT) {
+    try {
+      const draft = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if (validData(draft)) data = draft;
+    } catch (e) { /* pas de brouillon */ }
+  }
+  function normalise() {
+    Object.values(data.cartes).forEach((c) => {
+      c.points = Array.isArray(c.points) ? c.points : [];
+      c.nom = c.nom || "Carte sans nom";
+    });
+    if (!data.cartes[data.depart]) data.depart = Object.keys(data.cartes)[0];
+  }
+  normalise();
+
+  const $ = (id) => document.getElementById(id);
+  const vp = $("cartoViewport"), stage = $("cartoStage"), img = $("cartoImg"),
+        pinsEl = $("cartoPins"), panel = $("cartoPanel"), crumbs = $("cartoCrumbs"),
+        missing = $("cartoMissing"), editLink = $("cartoEditLink");
+  if (EDIT) root.classList.add("editing");
+
+  let path = [];
+  let cur = null;
+  let sel = -1;
+  let view = { s: 1, tx: 0, ty: 0 };
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const paras = (s) => (s ? esc(s).split(/\n{2,}/).map((p) => "<p>" + p.replace(/\n/g, "<br>") + "</p>").join("") : "");
+  const typeOf = (p) => TYPES[p.type] || TYPES.mystere;
+  const map = () => data.cartes[cur];
+  const linked = (p) => p && p.lien && data.cartes[p.lien];
+
+  /* ---------- Images importées (éditeur) : gardées dans le navigateur ---------- */
+  const idb = {
+    p: null,
+    open() {
+      if (this.p) return this.p;
+      this.p = new Promise((res) => {
+        try {
+          const r = indexedDB.open("sept-cristaux-images", 1);
+          r.onupgradeneeded = () => r.result.createObjectStore("img");
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => res(null);
+        } catch (e) { res(null); }
+      });
+      return this.p;
+    },
+    async get(k) {
+      const db = await this.open();
+      if (!db) return null;
+      return new Promise((res) => {
+        try {
+          const q = db.transaction("img").objectStore("img").get(k);
+          q.onsuccess = () => res(q.result || null);
+          q.onerror = () => res(null);
+        } catch (e) { res(null); }
+      });
+    },
+    async put(k, v) {
+      const db = await this.open();
+      if (!db) return;
+      return new Promise((res) => {
+        try {
+          const t = db.transaction("img", "readwrite");
+          t.objectStore("img").put(v, k);
+          t.oncomplete = res; t.onerror = res;
+        } catch (e) { res(); }
+      });
+    },
+  };
+  const urlCache = {};
+
+  function save() {
+    if (!EDIT) return;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) { /* stockage plein */ }
+  }
+
+  function slug(s) {
+    const base = String(s || "carte").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "carte";
+    let id = base, n = 2;
+    while (data.cartes[id]) id = base + "-" + n++;
+    return id;
+  }
+
+  /* ---------- Navigation (adresse #carte:monde/grotte) ---------- */
+  function parseHash() {
+    const h = decodeURIComponent(location.hash);
+    if (!h.startsWith("#carte:")) return null;
+    const p = h.slice(7).split("/").filter((id) => data.cartes[id]);
+    return p.length ? p : [data.depart];
+  }
+  function go(p) {
+    const h = "#carte:" + p.join("/");
+    if (decodeURIComponent(location.hash) === h) { path = p; show(); }
+    else location.hash = h;
+  }
+  function pathTo(id) {
+    const i = path.indexOf(id);
+    return i >= 0 ? path.slice(0, i + 1) : path.concat(id);
+  }
+  window.addEventListener("hashchange", () => {
+    const p = parseHash();
+    if (p) { path = p; show(); }
+  });
+
+  /* ---------- Affichage ---------- */
+  async function show() {
+    cur = path[path.length - 1];
+    sel = -1;
+    stage.style.transition = "none";
+    view = { s: 1, tx: 0, ty: 0 };
+    applyView();
+    stage.style.opacity = 0;
+    renderAll();
+    await loadImage();
+    applyView();
+    requestAnimationFrame(() => {
+      stage.style.transition = "opacity .5s ease";
+      stage.style.opacity = 1;
+    });
+  }
+
+  function renderAll() {
+    renderCrumbs();
+    renderPins();
+    renderPanel();
+    if (editLink) {
+      editLink.href = (EDIT ? location.pathname : location.pathname + "?edit") + "#carte:" + path.join("/");
+      editLink.textContent = EDIT ? "Quitter le mode éditeur" : "✎ Mode éditeur";
+    }
+  }
+
+  async function srcFor(name) {
+    if (!name) return null;
+    if (EDIT) {
+      if (urlCache[name]) return urlCache[name];
+      const blob = await idb.get(name);
+      if (blob) { urlCache[name] = URL.createObjectURL(blob); return urlCache[name]; }
+    }
+    return name;
+  }
+
+  async function loadImage() {
+    const m = map();
+    const src = await srcFor(m.image);
+    return new Promise((res) => {
+      const fail = (msg) => {
+        stage.classList.add("empty");
+        img.removeAttribute("src");
+        missing.hidden = false;
+        missing.innerHTML = msg;
+        res();
+      };
+      if (!src) {
+        return fail(EDIT
+          ? "Aucune image pour cette carte.<br>Choisissez-en une dans le panneau « Carte »."
+          : "Cette carte n'a pas encore d'image.");
+      }
+      img.onload = () => { stage.classList.remove("empty"); missing.hidden = true; res(); };
+      img.onerror = () => fail(
+        "Image introuvable : <strong>" + esc(m.image) + "</strong><br>" +
+        (EDIT ? "Choisissez-la à nouveau dans le panneau, ou envoyez ce fichier à la racine du dépôt GitHub."
+              : "Ce fichier doit être envoyé à la racine du dépôt GitHub."));
+      img.alt = m.nom;
+      img.removeAttribute("src");
+      img.src = src;
+    });
+  }
+
+  function renderCrumbs() {
+    crumbs.innerHTML = path.map((id, i) => {
+      const n = esc(data.cartes[id].nom);
+      return i === path.length - 1
+        ? '<span class="current">' + n + "</span>"
+        : '<a href="#carte:' + path.slice(0, i + 1).join("/") + '">' + n + "</a>";
+    }).join('<span class="sep">›</span>');
+  }
+
+  function renderPins() {
+    pinsEl.innerHTML = map().points.map((p, i) => {
+      const t = typeOf(p);
+      const l = linked(p);
+      return '<button class="pin' + (i === sel ? " selected" : "") + (l ? " linked" : "") + '" data-i="' + i +
+        '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + t.couleur + '" aria-label="' + esc(p.nom) + (l ? " — mène à " + esc(l.nom) : "") + '">' +
+        '<svg viewBox="-16 -19 32 38" aria-hidden="true"><polygon class="pin-hex" points="0,-17 14.7,-8.5 14.7,8.5 0,17 -14.7,8.5 -14.7,-8.5"/>' +
+        '<g class="pin-ico">' + t.icone + "</g></svg>" +
+        '<span class="pin-label">' + esc(p.nom) + (l ? " →" : "") + "</span></button>";
+    }).join("");
+  }
+
+  function poiList() {
+    const pts = map().points;
+    if (!pts.length) return '<ul class="poi-list"><li class="none">' + (EDIT ? "Cliquez sur la carte pour ajouter un point." : "Aucun point d'intérêt.") + "</li></ul>";
+    return '<ul class="poi-list">' + pts.map((p, i) =>
+      '<li><button data-act="select" data-i="' + i + '" class="' + (i === sel ? "on" : "") + '" style="--pc:' + typeOf(p).couleur + '">' +
+      '<span class="dot"></span>' + esc(p.nom) + (linked(p) ? ' <span class="arrow">→</span>' : "") + "</button></li>"
+    ).join("") + "</ul>";
+  }
+
+  function renderPanel() {
+    if (EDIT) return renderEditor();
+    const m = map();
+    if (sel >= 0) {
+      const p = m.points[sel], t = typeOf(p), dest = linked(p);
+      panel.innerHTML =
+        '<button class="panel-back" data-act="deselect">← ' + esc(m.nom) + "</button>" +
+        '<span class="type-badge" style="--pc:' + t.couleur + '">' + t.nom + "</span>" +
+        "<h2>" + esc(p.nom) + "</h2>" + paras(p.description) +
+        (dest ? '<button class="explore" data-act="enter" data-i="' + sel + '">Explorer : ' + esc(dest.nom) + " →</button>" : "");
+    } else {
+      panel.innerHTML = "<h2>" + esc(m.nom) + "</h2>" + paras(m.description) +
+        "<h3>POINTS D'INTÉRÊT</h3>" + poiList();
+    }
+  }
+
+  function select(i) {
+    sel = i;
+    renderPins();
+    renderPanel();
+  }
+
+  function clickPin(i) {
+    const p = map().points[i];
+    if (!EDIT && sel === i && linked(p)) return enter(i);
+    select(i);
+    if (EDIT) { const n = $("edPointName"); if (n) n.focus(); }
+  }
+
+  /* Transition : zoom vers le point puis ouverture de la carte liée */
+  function enter(i) {
+    const p = map().points[i];
+    if (!linked(p)) return;
+    const w = vp.clientWidth, h = vp.clientHeight, s = 4;
+    stage.style.transition = "transform .6s cubic-bezier(.5,0,.75,0), opacity .6s ease";
+    view = { s: s, tx: w / 2 - (p.x / 100) * w * s, ty: h / 2 - (p.y / 100) * h * s };
+    applyView(false);
+    stage.style.opacity = 0;
+    setTimeout(() => go(pathTo(p.lien)), 560);
+  }
+
+  /* ---------- Zoom & déplacement ---------- */
+  function applyView(clamp) {
+    if (clamp !== false) {
+      const w = vp.clientWidth, h = vp.clientHeight;
+      view.s = Math.min(6, Math.max(1, view.s));
+      view.tx = Math.min(0, Math.max(w - w * view.s, view.tx));
+      view.ty = Math.min(0, Math.max(h - h * view.s, view.ty));
+    }
+    stage.style.transform = "translate(" + view.tx + "px," + view.ty + "px) scale(" + view.s + ")";
+    stage.style.setProperty("--inv", 1 / view.s);
+    vp.classList.toggle("zoomed", view.s > 1.01);
+  }
+  function zoomAt(f, cx, cy) {
+    const ns = Math.min(6, Math.max(1, view.s * f));
+    view.tx = cx - ((cx - view.tx) * ns) / view.s;
+    view.ty = cy - ((cy - view.ty) * ns) / view.s;
+    view.s = ns;
+    stage.style.transition = "transform .25s ease";
+    applyView();
+  }
+  root.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+    const z = b.dataset.zoom;
+    if (z === "reset") { view = { s: 1, tx: 0, ty: 0 }; stage.style.transition = "transform .3s ease"; applyView(); }
+    else zoomAt(z === "in" ? 1.5 : 1 / 1.5, vp.clientWidth / 2, vp.clientHeight / 2);
+  }));
+  vp.addEventListener("wheel", (e) => {
+    if (stage.classList.contains("empty")) return;
+    if (e.deltaY > 0 && view.s <= 1.001) return; // laisser défiler la page
+    e.preventDefault();
+    const r = vp.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  window.addEventListener("resize", () => applyView());
+
+  function posFrom(e) {
+    const r = stage.getBoundingClientRect();
+    return {
+      x: Math.round(((e.clientX - r.left) / r.width) * 10000) / 100,
+      y: Math.round(((e.clientY - r.top) / r.height) * 10000) / 100,
+    };
+  }
+
+  let drag = null;
+  vp.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    const pin = e.target.closest(".pin");
+    drag = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, pin: pin ? +pin.dataset.i : -1, moved: false };
+    try { vp.setPointerCapture(e.pointerId); } catch (err) { /* */ }
+  });
+  vp.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    if (EDIT && drag.pin >= 0) {
+      const pos = posFrom(e), p = map().points[drag.pin];
+      p.x = Math.min(100, Math.max(0, pos.x));
+      p.y = Math.min(100, Math.max(0, pos.y));
+      const el = pinsEl.querySelector('[data-i="' + drag.pin + '"]');
+      if (el) { el.style.left = p.x + "%"; el.style.top = p.y + "%"; }
+    } else if (view.s > 1) {
+      view.tx = drag.tx + dx;
+      view.ty = drag.ty + dy;
+      stage.style.transition = "none";
+      applyView();
+      vp.classList.add("panning");
+    }
+  });
+  vp.addEventListener("pointerup", (e) => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    vp.classList.remove("panning");
+    if (d.moved) {
+      if (EDIT && d.pin >= 0) { save(); select(d.pin); }
+      return;
+    }
+    if (d.pin >= 0) return clickPin(d.pin);
+    if (EDIT && !stage.classList.contains("empty")) {
+      const pos = posFrom(e);
+      if (pos.x < 0 || pos.x > 100 || pos.y < 0 || pos.y > 100) return;
+      map().points.push({ nom: "Nouveau lieu", type: "mystere", x: pos.x, y: pos.y, description: "", lien: "" });
+      save();
+      select(map().points.length - 1);
+      const n = $("edPointName");
+      if (n) { n.focus(); n.select(); }
+    } else if (sel >= 0) {
+      select(-1);
+    }
+  });
+  vp.addEventListener("pointercancel", () => { drag = null; vp.classList.remove("panning"); });
+  // Clavier : Entrée / Espace sur un point
+  pinsEl.addEventListener("click", (e) => {
+    const pin = e.target.closest(".pin");
+    if (pin && e.detail === 0) clickPin(+pin.dataset.i);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sel >= 0 && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) select(-1);
+  });
+
+  /* ---------- Panneau : actions ---------- */
+  panel.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const m = map();
+    switch (b.dataset.act) {
+      case "select": clickPin(+b.dataset.i); break;
+      case "deselect": select(-1); break;
+      case "enter": enter(+b.dataset.i); break;
+      case "goto": if (sel >= 0 && linked(m.points[sel])) go(pathTo(m.points[sel].lien)); break;
+      case "newmap": {
+        const id = slug("nouvelle carte");
+        data.cartes[id] = { nom: "Nouvelle carte", image: "", description: "", points: [] };
+        save(); go(pathTo(id)); break;
+      }
+      case "delmap": {
+        if (Object.keys(data.cartes).length < 2) { alert("Il faut garder au moins une carte."); break; }
+        if (!confirm("Supprimer la carte « " + m.nom + " » et tous ses points ?")) break;
+        delete data.cartes[cur];
+        Object.values(data.cartes).forEach((c) => c.points.forEach((p) => { if (p.lien === cur) p.lien = ""; }));
+        normalise(); save();
+        go([data.depart]); break;
+      }
+      case "delpoint":
+        if (sel >= 0) { m.points.splice(sel, 1); save(); select(-1); }
+        break;
+      case "export": exportFile(); break;
+      case "reset":
+        if (!confirm("Effacer vos modifications non publiées et revenir à la version en ligne ?")) break;
+        try { localStorage.removeItem(LS_KEY); } catch (err) { /* */ }
+        data = clone(validData(window.CARTES) ? window.CARTES : DEFAULT);
+        normalise();
+        go([data.depart]); break;
+    }
+  });
+
+  panel.addEventListener("input", (e) => {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    const m = map(), v = e.target.value;
+    if (f === "m.nom") { m.nom = v; renderCrumbs(); }
+    else if (f === "m.description") m.description = v;
+    else if (f === "p.nom" && sel >= 0) { m.points[sel].nom = v; renderPins(); }
+    else if (f === "p.description" && sel >= 0) m.points[sel].description = v;
+    else return;
+    save();
+  });
+
+  panel.addEventListener("change", async (e) => {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    const m = map();
+    if (f === "switch") return go(pathTo(e.target.value));
+    if (f === "m.nom" || f === "p.nom") return renderPanel();
+    if (f === "m.image") { m.image = e.target.value.trim(); save(); await loadImage(); applyView(); return renderPanel(); }
+    if (f === "file") {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      await idb.put(file.name, file);
+      if (urlCache[file.name]) URL.revokeObjectURL(urlCache[file.name]);
+      urlCache[file.name] = URL.createObjectURL(file);
+      m.image = file.name;
+      save();
+      await loadImage();
+      applyView();
+      return renderPanel();
+    }
+    if (f === "depart") { if (e.target.checked) data.depart = cur; save(); return renderPanel(); }
+    if (f === "p.type" && sel >= 0) { m.points[sel].type = e.target.value; save(); renderPins(); return; }
+    if (f === "p.lien" && sel >= 0) {
+      let v = e.target.value;
+      if (v === "__new") {
+        const nom = m.points[sel].nom && m.points[sel].nom !== "Nouveau lieu" ? m.points[sel].nom : "Nouvelle carte";
+        v = slug(nom);
+        data.cartes[v] = { nom: nom, image: "", description: "", points: [] };
+      }
+      m.points[sel].lien = v;
+      save(); renderPins(); renderPanel();
+    }
+  });
+
+  function renderEditor() {
+    const m = map(), ids = Object.keys(data.cartes);
+    const mapOpts = ids.map((id) => '<option value="' + id + '"' + (id === cur ? " selected" : "") + ">" + esc(data.cartes[id].nom) + "</option>").join("");
+    let html =
+      '<div class="ed-head"><strong>✎ MODE ÉDITEUR</strong>' +
+      "<span>Cliquez sur la carte pour ajouter un point. Glissez un point pour le déplacer.</span></div>" +
+      "<fieldset><legend>CARTE</legend>" +
+      '<label>Carte affichée<select data-f="switch">' + mapOpts + "</select></label>" +
+      '<label>Nom<input data-f="m.nom" value="' + esc(m.nom) + '"></label>' +
+      '<label>Description<textarea data-f="m.description" rows="3">' + esc(m.description) + "</textarea></label>" +
+      '<label class="file-btn">🖼 Choisir une image sur l\'ordinateur…<input type="file" accept="image/*" data-f="file" hidden></label>' +
+      '<label>Nom du fichier image<input data-f="m.image" value="' + esc(m.image) + '" placeholder="ex. carte-du-monde.jpg"></label>' +
+      '<label class="check"><input type="checkbox" data-f="depart"' + (data.depart === cur ? " checked" : "") + "> Carte affichée en premier</label>" +
+      '<div class="row"><button data-act="newmap">+ Nouvelle carte</button><button class="danger" data-act="delmap">Supprimer la carte</button></div>' +
+      "</fieldset>";
+
+    if (sel >= 0) {
+      const p = m.points[sel];
+      const typeOpts = Object.keys(TYPES).map((k) => '<option value="' + k + '"' + (k === p.type ? " selected" : "") + ">" + TYPES[k].nom + "</option>").join("");
+      const linkOpts = '<option value="">— Aucune —</option>' +
+        ids.filter((id) => id !== cur).map((id) => '<option value="' + id + '"' + (id === p.lien ? " selected" : "") + ">" + esc(data.cartes[id].nom) + "</option>").join("") +
+        '<option value="__new">+ Créer une nouvelle carte…</option>';
+      html +=
+        "<fieldset><legend>POINT SÉLECTIONNÉ</legend>" +
+        '<label>Nom<input id="edPointName" data-f="p.nom" value="' + esc(p.nom) + '"></label>' +
+        '<label>Type<select data-f="p.type">' + typeOpts + "</select></label>" +
+        '<label>Description<textarea data-f="p.description" rows="4">' + esc(p.description) + "</textarea></label>" +
+        '<label>Mène vers la carte<select data-f="p.lien">' + linkOpts + "</select></label>" +
+        '<div class="row">' + (linked(p) ? '<button data-act="goto">Ouvrir cette carte →</button>' : "") +
+        '<button class="danger" data-act="delpoint">Supprimer le point</button></div></fieldset>';
+    }
+
+    const images = [...new Set(Object.values(data.cartes).map((c) => c.image).filter(Boolean))];
+    html +=
+      "<fieldset><legend>POINTS (" + m.points.length + ")</legend>" + poiList() + "</fieldset>" +
+      "<fieldset><legend>PUBLIER</legend>" +
+      '<p class="hint">Vos modifications sont gardées dans ce navigateur. Pour les mettre en ligne, envoyez à la racine du dépôt GitHub :</p>' +
+      '<ul class="files"><li>cartes.js</li>' + images.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>" +
+      '<button class="primary" data-act="export">⬇ Télécharger cartes.js</button>' +
+      '<button data-act="reset">Annuler mes modifications</button>' +
+      "</fieldset>";
+    panel.innerHTML = html;
+  }
+
+  function exportFile() {
+    const txt = "/* Cartes du site — fichier généré par l'éditeur de cartographie.\n   Envoyez-le à la racine du dépôt GitHub, à côté de cartographie.html. */\n" +
+      "window.CARTES = " + JSON.stringify(data, null, 2) + ";\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/javascript" }));
+    a.download = "cartes.js";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  /* ---------- Démarrage ---------- */
+  path = parseHash() || [data.depart];
+  show();
+})();
+
+</script>
+
 </body>
 </html>
