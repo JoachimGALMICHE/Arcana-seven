@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divination Runique — Les Sept Cristaux</title>
+<meta name="description" content="Les runes ne prédisent pas : elles révèlent. Apprenez à lire les signes gravés et les tirages qui éclairent le chemin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Les Sept Cristaux — thème solaire & stellaire
+   ========================================================== */
+
+:root {
+  --bg-deep: #05030a;
+  --bg-mid: #120a1c;
+  --gold: #ffd46b;
+  --text: #f3e9d2;
+  --text-dim: #b9ab90;
+  --accent: #ffd46b;
+  --accent-soft: rgba(255, 212, 107, 0.18);
+
+  /* Couleurs des 7 cristaux */
+  --c-priere: #ffd84a;      /* Or solaire */
+  --c-energie: #ff8a1f;     /* Ambre / flamme */
+  --c-bestiaire: #4dff9a;   /* Émeraude */
+  --c-carto: #3fd2ff;       /* Azur */
+  --c-malediction: #ff2d55; /* Rouge sang */
+  --c-runes: #4d7bff;       /* Saphir */
+  --c-scellage: #c15cff;    /* Améthyste */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 170, 60, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 85%, rgba(193, 92, 255, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(63, 210, 255, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+#starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+h1, h2, h3, .cinzel {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+a { color: var(--accent); }
+
+/* ==========================================================
+   PAGE D'ACCUEIL
+   ========================================================== */
+
+.home {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.home-title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.home-title h1 {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(255, 200, 80, 0.8), 0 0 40px rgba(255, 150, 40, 0.5);
+  animation: titleGlow 5s ease-in-out infinite;
+}
+
+.home-title p {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  margin-top: 0.3rem;
+}
+
+@keyframes titleGlow {
+  0%, 100% { text-shadow: 0 0 12px rgba(255, 200, 80, 0.8), 0 0 40px rgba(255, 150, 40, 0.4); }
+  50%      { text-shadow: 0 0 18px rgba(255, 220, 120, 1),  0 0 70px rgba(255, 150, 40, 0.7); }
+}
+
+.crystal-ring {
+  width: min(92vw, 82vh, 820px);
+  height: auto;
+  overflow: visible;
+}
+
+/* Liens d'énergie entre cristaux */
+.link {
+  fill: none;
+  stroke-linecap: round;
+}
+.link-outer {
+  stroke: rgba(255, 220, 150, 0.55);
+  stroke-width: 1.6;
+}
+.link-inner {
+  stroke: rgba(255, 220, 150, 0.22);
+  stroke-width: 1;
+}
+.link-flow {
+  stroke: rgba(255, 240, 200, 0.9);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 26;
+  animation: flow 3s linear infinite;
+}
+.link-flow.inner {
+  stroke: rgba(255, 230, 180, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 3 40;
+  animation-duration: 5s;
+}
+@keyframes flow { to { stroke-dashoffset: -60; } }
+
+.ring-circle {
+  fill: none;
+  stroke: rgba(255, 210, 120, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+/* Soleil central */
+.sun-core { animation: sunPulse 6s ease-in-out infinite; transform-origin: 400px 400px; }
+.sun-rays { animation: spin 90s linear infinite; transform-origin: 400px 400px; }
+.sun-rays line { stroke: rgba(255, 210, 110, 0.45); stroke-width: 1; }
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Cristaux */
+.crystal {
+  cursor: pointer;
+  outline: none;
+}
+.crystal .crystal-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s ease;
+  animation: crystalPulse 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.crystal:hover .crystal-body,
+.crystal:focus-visible .crystal-body {
+  transform: scale(1.18);
+}
+
+.crystal .hex-outer {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.4;
+}
+.crystal .hex-inner {
+  fill: var(--c);
+  fill-opacity: 0.08;
+  stroke: var(--c);
+  stroke-width: 0.8;
+  stroke-opacity: 0.6;
+}
+.crystal .hex-facets {
+  stroke: var(--c);
+  stroke-width: 0.5;
+  stroke-opacity: 0.35;
+}
+.crystal .halo {
+  fill: var(--c);
+  opacity: 0.25;
+}
+.crystal .glyph {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: glyphGlow 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.crystal .label {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  fill: var(--c);
+  text-anchor: middle;
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.crystal:hover .label,
+.crystal:focus-visible .label { opacity: 1; }
+
+@keyframes crystalPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c)); }
+  50%      { filter: drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 26px var(--c)); }
+}
+@keyframes glyphGlow {
+  0%, 100% { stroke: #fff3d6; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--c)); }
+  50%      { stroke: #ffffff; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px var(--c)); }
+}
+
+.home-hint {
+  margin-top: 0.8rem;
+  color: var(--text-dim);
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ==========================================================
+   PAGES INTÉRIEURES
+   ========================================================== */
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.2rem 1.2rem 4rem;
+}
+
+/* Barre de navigation */
+.topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0 1rem;
+  border-bottom: 1px solid rgba(255, 220, 150, 0.15);
+}
+.topnav .home-link {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  font-size: 1rem;
+  text-shadow: 0 0 8px rgba(255, 200, 80, 0.6);
+}
+.topnav .home-link:hover { text-shadow: 0 0 14px rgba(255, 220, 120, 1); }
+
+.mini-crystals {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.mini-crystals a {
+  display: block;
+  width: 30px;
+  height: 34px;
+  position: relative;
+}
+.mini-crystals svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.3s;
+}
+.mini-crystals polygon {
+  fill: var(--c);
+  fill-opacity: 0.1;
+  stroke: var(--c);
+  stroke-width: 1.5;
+}
+.mini-crystals a:hover svg,
+.mini-crystals a.active svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px var(--c));
+}
+.mini-crystals a.active polygon { fill-opacity: 0.45; }
+
+/* En-tête de page */
+.page-header {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+}
+.page-header .big-crystal {
+  width: 72px;
+  height: 180px;
+  overflow: visible;
+  --c: var(--accent);
+}
+.page-header .big-crystal .crystal-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crystalPulse 3.2s ease-in-out infinite;
+}
+.page-header .page-num {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--text-dim);
+  letter-spacing: 0.4em;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+}
+.page-header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.9rem);
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent), 0 0 34px var(--accent-soft);
+  margin-top: 0.2rem;
+}
+.page-header .intro {
+  max-width: 640px;
+  margin: 0.8rem auto 0;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Séparateur */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.8rem auto;
+  max-width: 420px;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.divider span {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+  font-size: 1rem;
+}
+
+/* Sommaire */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.toc a {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--accent-soft);
+  border-radius: 2px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s;
+}
+.toc a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-soft);
+}
+
+/* Cartes de contenu */
+.card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.75), rgba(10, 6, 16, 0.75));
+  border: 1px solid var(--accent-soft);
+  padding: 1.8rem 2rem;
+  margin: 1.4rem 0;
+  backdrop-filter: blur(3px);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.card h2 {
+  color: var(--accent);
+  font-size: 1.45rem;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 0 8px var(--accent-soft);
+}
+.card h3 {
+  color: var(--text);
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.card p + p { margin-top: 0.8rem; }
+
+.card ul { list-style: none; margin: 0.6rem 0; }
+.card li {
+  padding-left: 1.4rem;
+  position: relative;
+  margin: 0.35rem 0;
+}
+.card li::before {
+  content: "⬡";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  top: 0.2rem;
+  text-shadow: 0 0 6px var(--accent);
+}
+
+blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.6rem 1.2rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #fff4dc;
+  background: var(--accent-soft);
+}
+
+/* Grille d'éléments (bestiaire, runes…) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.tile {
+  border: 1px solid var(--accent-soft);
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s;
+}
+.tile:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+.tile .tile-sym {
+  font-size: 2rem;
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.tile h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.tile .tag {
+  display: inline-block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid var(--accent-soft);
+  padding: 0 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.tile p { font-size: 1.05rem; color: var(--text-dim); }
+
+/* Navigation précédent / suivant */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.pager a {
+  font-family: "Cinzel", Georgia, serif;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid rgba(255, 220, 150, 0.2);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+.pager a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(255, 212, 107, 0.3);
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  padding: 2rem 1rem;
+  font-style: italic;
+}
+
+/* ==========================================================
+   Responsive & accessibilité
+   ========================================================== */
+
+@media (max-width: 600px) {
+  body { font-size: 1.08rem; }
+  .card { padding: 1.3rem 1.2rem; }
+  .crystal .label { font-size: 19px; }
+  .topnav { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
+</head>
+<body style="--accent:#4d7bff;--accent-soft:rgba(77,123,255,0.2)">
+<canvas id="starfield"></canvas>
+<div class="page">
+  <nav class="topnav">
+    <a class="home-link" href="index.html">⬡ Les Sept Cristaux</a>
+    <ul class="mini-crystals"><li><a href="priere.html" style="--c:#ffd84a" title="Prière et Invocation" aria-label="Prière et Invocation"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="maitrise-energetique.html" style="--c:#ff8a1f" title="Maîtrise Énergétique" aria-label="Maîtrise Énergétique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="bestiaire.html" style="--c:#4dff9a" title="Bestiaire et Entités" aria-label="Bestiaire et Entités"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="cartographie.html" style="--c:#3fd2ff" title="Cartographie" aria-label="Cartographie"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="malediction.html" style="--c:#ff2d55" title="Malédiction et Affliction" aria-label="Malédiction et Affliction"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="divination-runique.html" class="active" style="--c:#4d7bff" title="Divination Runique" aria-label="Divination Runique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="scellage.html" style="--c:#c15cff" title="Magie et Technique de Scellage" aria-label="Magie et Technique de Scellage"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li></ul>
+  </nav>
+
+  <header class="page-header">
+    <svg class="big-crystal crystal" viewBox="-40 -100 80 200" aria-hidden="true">
+      <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><g class="crystal-body">
+      <polygon class="backplate" points="0.0,-96.0 25.6,-48.0 25.6,48.0 0.0,96.0 -25.6,48.0 -25.6,-48.0" fill="#07040c"/>
+      <ellipse class="halo" rx="32" ry="44" filter="url(#blur)"/>
+      <polygon class="hex-outer" points="0.0,-96.0 25.6,-48.0 25.6,48.0 0.0,96.0 -25.6,48.0 -25.6,-48.0"/>
+      <polygon class="hex-inner" points="0.0,-70.4 18.4,-35.2 18.4,35.2 0.0,70.4 -18.4,35.2 -18.4,-35.2"/>
+      <g class="hex-facets"><line x1="0" y1="0" x2="0" y2="-35.2"/><line x1="0" y1="0" x2="18.400000000000002" y2="-17.6"/><line x1="0" y1="0" x2="18.400000000000002" y2="17.6"/><line x1="0" y1="0" x2="0" y2="35.2"/><line x1="0" y1="0" x2="-18.400000000000002" y2="17.6"/><line x1="0" y1="0" x2="-18.400000000000002" y2="-17.6"/></g>
+      <g class="glyph" transform="scale(0.8)"><path d="M0,23 L0,-23 M0,-5 L-14,-21 M0,-5 L14,-21 M-9,14 L9,14"/></g>
+    </g>
+    </svg>
+    <span class="page-num">CRISTAL 6 · PAGE 7</span>
+    <h1>Divination Runique</h1>
+    <p class="intro">Les runes ne prédisent pas : elles révèlent. Apprenez à lire les signes gravés et les tirages qui éclairent le chemin.</p>
+  </header>
+
+  <ul class="toc"><li><a href="#principes">Principes de Lecture</a></li><li><a href="#runes">Runes Principales</a></li><li><a href="#tirages">Tirages</a></li></ul>
+
+  <section class="card" id="principes"><h2>Principes de Lecture</h2><p>Chaque rune porte une idée, une force et une ombre. Lue à l’endroit, elle montre sa force ; renversée, elle révèle son ombre. Le sens final dépend toujours de la question posée.</p></section><div class="divider"><span>ᛉ</span></div><section class="card" id="runes"><h2>Runes Principales</h2><div class="grid"><div class="tile"><span class="tile-sym">ᚠ</span><span class="tag">Fehu</span><h3>Richesse</h3><p>Abondance, réussite, énergie en mouvement.</p></div><div class="tile"><span class="tile-sym">ᚢ</span><span class="tag">Uruz</span><h3>Force</h3><p>Vitalité, courage, santé retrouvée.</p></div><div class="tile"><span class="tile-sym">ᚦ</span><span class="tag">Thurisaz</span><h3>Épreuve</h3><p>Obstacle, protection, conflit nécessaire.</p></div><div class="tile"><span class="tile-sym">ᚨ</span><span class="tag">Ansuz</span><h3>Message</h3><p>Parole divine, conseil, inspiration.</p></div><div class="tile"><span class="tile-sym">ᛉ</span><span class="tag">Algiz</span><h3>Protection</h3><p>Bouclier, présence bienveillante, éveil.</p></div><div class="tile"><span class="tile-sym">ᛊ</span><span class="tag">Sowilo</span><h3>Soleil</h3><p>Victoire, clarté, lumière sur le chemin.</p></div><div class="tile"><span class="tile-sym">ᛟ</span><span class="tag">Othala</span><h3>Héritage</h3><p>Racines, foyer, savoir transmis.</p></div><div class="tile"><span class="tile-sym">ᛞ</span><span class="tag">Dagaz</span><h3>Aube</h3><p>Transformation, renouveau, percée.</p></div></div></section><div class="divider"><span>ᛉ</span></div><section class="card" id="tirages"><h2>Tirages</h2><h3>Tirage à une rune</h3><p>Pour une réponse rapide ou un conseil du jour.</p><h3>Tirage des Trois Soleils</h3><p>Passé, présent, devenir — les trois runes sont posées de gauche à droite.</p><h3>Tirage des Sept Cristaux</h3><p>Sept runes disposées en cercle, chacune lue selon le domaine du cristal qu’elle occupe.</p></section>
+
+  <nav class="pager"><a href="malediction.html">← Malédiction et Affliction</a><a href="scellage.html">Magie et Technique de Scellage →</a></nav>
+</div>
+<footer>ᛉ &nbsp; Les Sept Cristaux &nbsp; ᛉ</footer>
+<script>
+/* Fond stellaire animé : étoiles scintillantes + étoiles filantes */
+(function () {
+  const canvas = document.getElementById("starfield");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const palette = ["#ffffff", "#fff4d6", "#ffe3a3", "#d6e6ff", "#ffd1e8"];
+  let stars = [];
+  let shooters = [];
+  let w, h, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.floor((w * h) / 2600);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() < 0.08 ? Math.random() * 1.4 + 1 : Math.random() * 0.9 + 0.2,
+      a: Math.random(),
+      s: Math.random() * 0.02 + 0.004,
+      c: palette[Math.floor(Math.random() * palette.length)],
+      drift: Math.random() * 0.05 + 0.01,
+    }));
+  }
+
+  function spawnShooter() {
+    shooters.push({
+      x: Math.random() * w * 0.8,
+      y: Math.random() * h * 0.4,
+      vx: 6 + Math.random() * 4,
+      vy: 2 + Math.random() * 2,
+      life: 0,
+      max: 50 + Math.random() * 30,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const st of stars) {
+      st.a += st.s;
+      const alpha = 0.35 + Math.abs(Math.sin(st.a)) * 0.65;
+      st.y -= st.drift;
+      if (st.y < -2) st.y = h + 2;
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = st.c;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (st.r > 1) {
+        // halo + croix lumineuse pour les étoiles brillantes
+        ctx.globalAlpha = alpha * 0.25;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = alpha * 0.5;
+        ctx.fillRect(st.x - st.r * 5, st.y - 0.3, st.r * 10, 0.6);
+        ctx.fillRect(st.x - 0.3, st.y - st.r * 5, 0.6, st.r * 10);
+      }
+    }
+
+    if (Math.random() < 0.004) spawnShooter();
+    shooters = shooters.filter((s) => s.life < s.max);
+    for (const s of shooters) {
+      s.life++;
+      s.x += s.vx;
+      s.y += s.vy;
+      const fade = 1 - s.life / s.max;
+      const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
+      grad.addColorStop(0, "rgba(255,240,200," + fade + ")");
+      grad.addColorStop(1, "rgba(255,200,120,0)");
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12);
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 1;
+    if (!reduced) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  draw();
+})();
+
+</script>
+</body>
+</html>
