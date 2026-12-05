@@ -912,6 +912,31 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
 .mal-sec.contre h4::after { background: linear-gradient(90deg, rgba(255, 77, 109, 0.45), transparent); }
 .mastery-note { color: var(--text-dim); font-style: italic; font-size: 0.95rem; }
 
+/* Invocation */
+.incant {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.9rem 1.2rem;
+  border-left: 2px solid var(--dc);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--dc) 12%, transparent), transparent);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.7;
+  color: #fff4dc;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--dc) 55%, transparent);
+  animation: incantGlow 4s ease-in-out infinite;
+}
+@keyframes incantGlow {
+  0%, 100% { text-shadow: 0 0 6px color-mix(in srgb, var(--dc) 40%, transparent); }
+  50%      { text-shadow: 0 0 14px color-mix(in srgb, var(--dc) 80%, transparent); }
+}
+.mal-sec.invoc h4 { color: var(--dc); }
+.sort-line.incant-line {
+  font-style: italic;
+  color: color-mix(in srgb, var(--dc) 70%, #fff4dc);
+  -webkit-line-clamp: 1;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--dc) 40%, transparent);
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -1071,21 +1096,40 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
 </script>
 <script>window.SORTS_DEFAUT = {
   "sorts": [
-    {"nom": "Lance Solaire", "categorie": "Feu", "niveau": 3,
-     "effet": "Projette un rayon de lumière concentrée qui traverse jusqu'à trois cibles alignées et brûle les créatures d'ombre.",
-     "contrecoup": "Paumes brûlées pendant une heure ; impossible de lancer un autre sort de feu durant ce temps."},
-    {"nom": "Voile de Lune", "categorie": "Illusion", "niveau": 1,
-     "effet": "Rend le lanceur flou et difficile à viser pendant quelques secondes.",
-     "contrecoup": "Vision trouble et légère nausée après usage."},
-    {"nom": "Rempart de Cristal", "categorie": "Protection", "niveau": 4,
-     "effet": "Fait surgir un mur hexagonal de cristal capable d'arrêter une charge de Golem.",
-     "contrecoup": "Le lanceur perd toute sensation dans les jambes jusqu'à ce que le mur se brise."},
-    {"nom": "Souffle de Vie", "categorie": "Soin", "niveau": 5,
-     "effet": "Referme les blessures graves et purge les afflictions mineures d'un allié.",
-     "contrecoup": "Le lanceur reçoit une part de la douleur soignée, et vieillit d'un jour par blessure refermée."}
+    {
+      "nom": "Lance Solaire",
+      "categorie": "Feu",
+      "niveau": 3,
+      "invocation": "Ô flamme première, née avant l'aube,\nperce la nuit et brûle ce qui se cache.",
+      "effet": "Projette un rayon de lumière concentrée qui traverse jusqu'à trois cibles alignées et brûle les créatures d'ombre.",
+      "contrecoup": "Paumes brûlées pendant une heure ; impossible de lancer un autre sort de feu durant ce temps."
+    },
+    {
+      "nom": "Voile de Lune",
+      "categorie": "Illusion",
+      "niveau": 1,
+      "invocation": "Lune pâle, prête-moi ton voile.",
+      "effet": "Rend le lanceur flou et difficile à viser pendant quelques secondes.",
+      "contrecoup": "Vision trouble et légère nausée après usage."
+    },
+    {
+      "nom": "Rempart de Cristal",
+      "categorie": "Protection",
+      "niveau": 4,
+      "invocation": "Sept faces, sept gardiens :\nque la pierre se lève et ne plie pas.",
+      "effet": "Fait surgir un mur hexagonal de cristal capable d'arrêter une charge de Golem.",
+      "contrecoup": "Le lanceur perd toute sensation dans les jambes jusqu'à ce que le mur se brise."
+    },
+    {
+      "nom": "Souffle de Vie",
+      "categorie": "Soin",
+      "niveau": 5,
+      "invocation": "Soleil qui renaît chaque matin,\nprête à ce corps un peu de ton retour.",
+      "effet": "Referme les blessures graves et purge les afflictions mineures d'un allié.",
+      "contrecoup": "Le lanceur reçoit une part de la douleur soignée, et vieillit d'un jour par blessure refermée."
+    }
   ]
-}
-;</script>
+};</script>
 <script>document.write('<script src="sorts-data.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 /* ==========================================================
@@ -1158,7 +1202,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
   function filtered() {
     const t = norm(q.value);
     const list = data.sorts.map((a, i) => ({ a: a, i: i })).filter(({ a }) =>
-      (!t || norm([a.nom, a.categorie, a.effet, a.contrecoup].join(" ")).includes(t)) &&
+      (!t || norm([a.nom, a.categorie, a.invocation, a.effet, a.contrecoup].join(" ")).includes(t)) &&
       (!fType.value || (a.categorie || "").trim() === fType.value) &&
       (!fDanger.value || +a.niveau === +fDanger.value));
     if (fSort.value === "danger") list.sort((x, y) => (+y.a.niveau || 0) - (+x.a.niveau || 0) || x.a.nom.localeCompare(y.a.nom, "fr"));
@@ -1174,6 +1218,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
       '<button class="mal-card m' + (+a.niveau || 0) + '" data-i="' + i + '" style="--dc:' + color(a) + '">' +
       '<div class="mal-head"><svg class="mal-sigil" viewBox="-20 -22 40 44" aria-hidden="true">' + SIGIL + "</svg>" +
       "<div><h3>" + esc(a.nom || "Sans nom") + "</h3>" + (a.categorie ? '<span class="mal-type">' + esc(a.categorie) + "</span>" : "") + "</div></div>" +
+      (a.invocation ? '<p class="sort-line incant-line">« ' + esc(a.invocation.split("\n")[0]) + " »</p>" : "") +
       (a.effet ? '<p class="sort-line effet"><b>EFFET</b>' + esc(a.effet) + "</p>" : "") +
       (a.contrecoup ? '<p class="sort-line contre"><b>⚠ CONTRECOUP</b>' + esc(a.contrecoup) + "</p>" : "") +
       '<div class="mal-foot">' + dangerHTML(a) + spreadHTML(a) + "</div></button>"
@@ -1198,6 +1243,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
       "<div><h2>" + esc(a.nom || "Sans nom") + "</h2>" + (a.categorie ? '<span class="mal-type">' + esc(a.categorie) + "</span>" : "") + "</div></div>" +
       '<div class="mal-meta">' + (dangerHTML(a) || '<span class="mal-type">Niveau de maîtrise non précisé</span>') + "</div>" +
       '<div class="mal-sections">' +
+      (a.invocation ? '<div class="mal-sec invoc"><h4>✦ INVOCATION</h4><blockquote class="incant">' + esc(a.invocation).replace(/\n/g, "<br>") + "</blockquote></div>" : "") +
       sec("", "EFFET DU NIVEAU ACTUEL", a.effet) + sec("contre", "⚠ CONTRECOUP ACTUEL", a.contrecoup) +
       "</div>" +
       (EDIT ? '<div class="fiche-actions"><button class="primary" data-act="edit">✎ Modifier</button><button class="danger" data-act="delete">Supprimer</button></div>' : "") +
@@ -1212,7 +1258,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
   /* ---------- Formulaire (éditeur) ---------- */
   function openForm(i) {
     const isNew = i < 0;
-    const a = isNew ? { nom: "", categorie: "", niveau: "", effet: "", contrecoup: "" } : data.sorts[i];
+    const a = isNew ? { nom: "", categorie: "", niveau: "", invocation: "", effet: "", contrecoup: "" } : data.sorts[i];
     current = i;
     const cats = [...new Set(data.sorts.map((x) => (x.categorie || "").trim()).filter(Boolean))].map((x) => '<option value="' + esc(x) + '">').join("");
     dlg.className = "bst-dialog mal-dialog";
@@ -1228,6 +1274,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
       "<label>Niveau de maîtrise</label><div class=\"danger-pick\">" +
       [1, 2, 3, 4, 5].map((n) => '<label style="--dc:' + NIVEAUX[n].c + '"><input type="radio" name="niveau" value="' + n + '"' + (+a.niveau === n ? " checked" : "") + "><span>" + n + " · " + NIVEAUX[n].nom + "</span></label>").join("") +
       "</div>" +
+      '<label>Invocation (paroles à prononcer)<textarea name="invocation" rows="3" placeholder="ex. Ô flamme première, perce la nuit…">' + esc(a.invocation) + "</textarea></label>" +
       '<label>Effet du niveau actuel<textarea name="effet" rows="4">' + esc(a.effet) + "</textarea></label>" +
       '<label>Contrecoup actuel<textarea name="contrecoup" rows="3">' + esc(a.contrecoup) + "</textarea></label>" +
       '<p class="mastery-note">Quand le niveau monte, pensez à mettre à jour l\'effet et le contrecoup.</p>' +
@@ -1242,6 +1289,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
         nom: f.nom.value.trim(),
         categorie: f.categorie.value.trim(),
         niveau: f.niveau.value ? +f.niveau.value : "",
+        invocation: f.invocation.value.trim(),
         effet: f.effet.value.trim(),
         contrecoup: f.contrecoup.value.trim(),
       };
