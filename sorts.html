@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorts — Les Sept Cristaux</title>
+<meta name="description" content="Les sorts connus, le niveau de maîtrise atteint, ce qu’ils accomplissent… et le prix qu’ils exigent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Les Sept Cristaux — thème solaire & stellaire
+   ========================================================== */
+
+:root {
+  --bg-deep: #05030a;
+  --bg-mid: #120a1c;
+  --gold: #ffd46b;
+  --text: #f3e9d2;
+  --text-dim: #b9ab90;
+  --accent: #ffd46b;
+  --accent-soft: rgba(255, 212, 107, 0.18);
+
+  /* Couleurs des 7 cristaux */
+  --c-priere: #ffd84a;      /* Or solaire */
+  --c-energie: #ff8a1f;     /* Ambre / flamme */
+  --c-bestiaire: #4dff9a;   /* Émeraude */
+  --c-carto: #3fd2ff;       /* Azur */
+  --c-malediction: #ff2d55; /* Rouge sang */
+  --c-runes: #4d7bff;       /* Saphir */
+  --c-scellage: #c15cff;    /* Améthyste */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 170, 60, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 85%, rgba(193, 92, 255, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(63, 210, 255, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+#starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+h1, h2, h3, .cinzel {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+a { color: var(--accent); }
+
+/* ==========================================================
+   PAGE D'ACCUEIL
+   ========================================================== */
+
+.home {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.home-title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.home-title h1 {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(255, 200, 80, 0.8), 0 0 40px rgba(255, 150, 40, 0.5);
+  animation: titleGlow 5s ease-in-out infinite;
+}
+
+.home-title p {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  margin-top: 0.3rem;
+}
+
+@keyframes titleGlow {
+  0%, 100% { text-shadow: 0 0 12px rgba(255, 200, 80, 0.8), 0 0 40px rgba(255, 150, 40, 0.4); }
+  50%      { text-shadow: 0 0 18px rgba(255, 220, 120, 1),  0 0 70px rgba(255, 150, 40, 0.7); }
+}
+
+.crystal-ring {
+  width: min(92vw, 82vh, 820px);
+  height: auto;
+  overflow: visible;
+}
+
+/* Liens d'énergie entre cristaux */
+.link {
+  fill: none;
+  stroke-linecap: round;
+}
+.link-outer {
+  stroke: rgba(255, 220, 150, 0.55);
+  stroke-width: 1.6;
+}
+.link-inner {
+  stroke: rgba(255, 220, 150, 0.22);
+  stroke-width: 1;
+}
+.link-flow {
+  stroke: rgba(255, 240, 200, 0.9);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 26;
+  animation: flow 3s linear infinite;
+}
+.link-flow.inner {
+  stroke: rgba(255, 230, 180, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 3 40;
+  animation-duration: 5s;
+}
+@keyframes flow { to { stroke-dashoffset: -60; } }
+
+.ring-circle {
+  fill: none;
+  stroke: rgba(255, 210, 120, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+/* Soleil central */
+.sun-core { animation: sunPulse 6s ease-in-out infinite; transform-origin: 400px 400px; }
+.sun-rays { animation: spin 90s linear infinite; transform-origin: 400px 400px; }
+.sun-rays line { stroke: rgba(255, 210, 110, 0.45); stroke-width: 1; }
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Cristaux */
+.crystal {
+  cursor: pointer;
+  outline: none;
+}
+.crystal .crystal-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s ease;
+  animation: crystalPulse 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.crystal:hover .crystal-body,
+.crystal:focus-visible .crystal-body {
+  transform: scale(1.18);
+}
+
+.crystal .hex-outer {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.4;
+}
+.crystal .hex-inner {
+  fill: var(--c);
+  fill-opacity: 0.08;
+  stroke: var(--c);
+  stroke-width: 0.8;
+  stroke-opacity: 0.6;
+}
+.crystal .hex-facets {
+  stroke: var(--c);
+  stroke-width: 0.5;
+  stroke-opacity: 0.35;
+}
+.crystal .halo {
+  fill: var(--c);
+  opacity: 0.25;
+}
+.crystal .glyph {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: glyphGlow 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.crystal .label {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  fill: var(--c);
+  text-anchor: middle;
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.crystal:hover .label,
+.crystal:focus-visible .label { opacity: 1; }
+
+@keyframes crystalPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c)); }
+  50%      { filter: drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 26px var(--c)); }
+}
+@keyframes glyphGlow {
+  0%, 100% { stroke: #fff3d6; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--c)); }
+  50%      { stroke: #ffffff; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px var(--c)); }
+}
+
+.home-hint {
+  margin-top: 0.8rem;
+  color: var(--text-dim);
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ==========================================================
+   PAGES INTÉRIEURES
+   ========================================================== */
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.2rem 1.2rem 4rem;
+}
+
+/* Barre de navigation */
+.topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0 1rem;
+  border-bottom: 1px solid rgba(255, 220, 150, 0.15);
+}
+.topnav .home-link {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  font-size: 1rem;
+  text-shadow: 0 0 8px rgba(255, 200, 80, 0.6);
+}
+.topnav .home-link:hover { text-shadow: 0 0 14px rgba(255, 220, 120, 1); }
+
+.mini-crystals {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.mini-crystals a {
+  display: block;
+  width: 30px;
+  height: 34px;
+  position: relative;
+}
+.mini-crystals svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.3s;
+}
+.mini-crystals polygon {
+  fill: var(--c);
+  fill-opacity: 0.1;
+  stroke: var(--c);
+  stroke-width: 1.5;
+}
+.mini-crystals a:hover svg,
+.mini-crystals a.active svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px var(--c));
+}
+.mini-crystals a.active polygon { fill-opacity: 0.45; }
+
+/* En-tête de page */
+.page-header {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+}
+.page-header .big-crystal {
+  width: 72px;
+  height: 180px;
+  overflow: visible;
+  --c: var(--accent);
+}
+.page-header .big-crystal .crystal-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crystalPulse 3.2s ease-in-out infinite;
+}
+.page-header .page-num {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--text-dim);
+  letter-spacing: 0.4em;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+}
+.page-header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.9rem);
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent), 0 0 34px var(--accent-soft);
+  margin-top: 0.2rem;
+}
+.page-header .intro {
+  max-width: 640px;
+  margin: 0.8rem auto 0;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Séparateur */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.8rem auto;
+  max-width: 420px;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.divider span {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+  font-size: 1rem;
+}
+
+/* Sommaire */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.toc a {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--accent-soft);
+  border-radius: 2px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s;
+}
+.toc a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-soft);
+}
+
+/* Cartes de contenu */
+.card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.75), rgba(10, 6, 16, 0.75));
+  border: 1px solid var(--accent-soft);
+  padding: 1.8rem 2rem;
+  margin: 1.4rem 0;
+  backdrop-filter: blur(3px);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.card h2 {
+  color: var(--accent);
+  font-size: 1.45rem;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 0 8px var(--accent-soft);
+}
+.card h3 {
+  color: var(--text);
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.card p + p { margin-top: 0.8rem; }
+
+.card ul { list-style: none; margin: 0.6rem 0; }
+.card li {
+  padding-left: 1.4rem;
+  position: relative;
+  margin: 0.35rem 0;
+}
+.card li::before {
+  content: "⬡";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  top: 0.2rem;
+  text-shadow: 0 0 6px var(--accent);
+}
+
+blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.6rem 1.2rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #fff4dc;
+  background: var(--accent-soft);
+}
+
+/* Grille d'éléments (bestiaire, runes…) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.tile {
+  border: 1px solid var(--accent-soft);
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s;
+}
+.tile:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+.tile .tile-sym {
+  font-size: 2rem;
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.tile h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.tile .tag {
+  display: inline-block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid var(--accent-soft);
+  padding: 0 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.tile p { font-size: 1.05rem; color: var(--text-dim); }
+
+/* Navigation précédent / suivant */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.pager a {
+  font-family: "Cinzel", Georgia, serif;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid rgba(255, 220, 150, 0.2);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+.pager a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(255, 212, 107, 0.3);
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  padding: 2rem 1rem;
+  font-style: italic;
+}
+
+/* ==========================================================
+   Responsive & accessibilité
+   ========================================================== */
+
+@media (max-width: 600px) {
+  body { font-size: 1.08rem; }
+  .card { padding: 1.3rem 1.2rem; }
+  .crystal .label { font-size: 19px; }
+  .topnav { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ==========================================================
+   Bestiaire — galerie & fiches d'entités
+   ========================================================== */
+.page.wide { max-width: 1320px; }
+.bst { margin: 0.5rem 0 1.5rem; --sun: #ffd84a; --moon: #b9c8ff; }
+
+.bst-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.bst-bar input, .bst-bar select {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.4rem 0.6rem;
+}
+.bst-bar input { flex: 1 1 220px; }
+.bst-bar input:focus, .bst-bar select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 8px var(--accent-soft); }
+.bst-bar select option { background: #120a1c; }
+.bst-astre { display: flex; border: 1px solid var(--accent-soft); }
+.bst-astre button {
+  background: none;
+  border: 0;
+  color: var(--text-dim);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+.bst-astre button + button { border-left: 1px solid var(--accent-soft); }
+.bst-astre button.on { color: #120a1c; background: var(--accent); }
+.bst-astre button[data-astre="soleil"].on { background: var(--sun); }
+.bst-astre button[data-astre="lunaire"].on { background: var(--moon); }
+.bst-new {
+  background: var(--accent);
+  color: #120a1c;
+  border: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 14px var(--accent-soft);
+}
+.bst-count { color: var(--text-dim); font-style: italic; font-size: 0.98rem; margin-bottom: 0.8rem; }
+
+/* Grille */
+.bst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+.bst-card {
+  --ac: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.85), rgba(10, 6, 16, 0.85));
+  border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent);
+  color: var(--text);
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.bst-card.soleil { --ac: var(--sun); }
+.bst-card.lunaire { --ac: var(--moon); }
+.bst-card:hover, .bst-card:focus-visible {
+  outline: none;
+  transform: translateY(-3px);
+  border-color: var(--ac);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--ac) 35%, transparent);
+}
+.bst-img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 65%), #07040c;
+  border-bottom: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+}
+.bst-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.bst-card:hover .bst-img img { transform: scale(1.05); }
+.bst-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bst-ph svg { width: 46%; overflow: visible; filter: drop-shadow(0 0 8px var(--ac)); animation: phPulse 3.4s ease-in-out infinite; }
+.bst-ph polygon { fill: color-mix(in srgb, var(--ac) 10%, transparent); stroke: var(--ac); stroke-width: 1.2; }
+.bst-ph text { fill: var(--ac); font-family: "Cinzel", Georgia, serif; font-size: 22px; text-anchor: middle; dominant-baseline: central; }
+@keyframes phPulse { 0%,100% { filter: drop-shadow(0 0 4px var(--ac)); } 50% { filter: drop-shadow(0 0 14px var(--ac)); } }
+
+.astre-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ac);
+  background: rgba(8, 5, 14, 0.85);
+  border: 1px solid var(--ac);
+  padding: 0.1rem 0.5rem;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ac) 40%, transparent);
+}
+.bst-body { padding: 0.8rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.bst-body h3 { font-size: 1.05rem; color: var(--ac); text-shadow: 0 0 8px color-mix(in srgb, var(--ac) 40%, transparent); }
+.bst-sub { color: var(--text-dim); font-size: 0.98rem; font-style: italic; }
+.bst-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; align-items: center; }
+.bst-tag {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--accent-soft);
+  color: var(--accent);
+  padding: 0 0.45rem;
+}
+.stade { display: inline-flex; gap: 2px; align-items: center; }
+.stade i {
+  width: 9px; height: 10px;
+  background: color-mix(in srgb, var(--ac) 18%, transparent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.stade i.on { background: var(--ac); box-shadow: 0 0 6px var(--ac); }
+.bst-empty { grid-column: 1 / -1; text-align: center; color: var(--text-dim); font-style: italic; padding: 2rem; }
+
+/* Fiche & formulaire (dialog) */
+.bst-dialog {
+  --ac: var(--accent);
+  border: 1px solid var(--ac);
+  background: linear-gradient(160deg, #1b1027, #08050d);
+  color: var(--text);
+  padding: 0;
+  width: min(940px, 94vw);
+  max-height: 90vh;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--ac) 30%, transparent), 0 0 120px rgba(0,0,0,0.8);
+}
+.bst-dialog.soleil { --ac: var(--sun, #ffd84a); }
+.bst-dialog.lunaire { --ac: var(--moon, #b9c8ff); }
+.bst-dialog::backdrop { background: rgba(3, 2, 6, 0.78); backdrop-filter: blur(3px); }
+.bst-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  z-index: 2;
+  background: rgba(8,5,14,0.8);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  width: 34px; height: 34px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.bst-close:hover { border-color: var(--ac); color: var(--ac); }
+.fiche { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.fiche .bst-img { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); }
+.fiche .bst-img img { object-fit: contain; max-height: 90vh; background: #07040c; }
+.fiche-txt { padding: 1.6rem 1.8rem 1.8rem; overflow-y: auto; max-height: 90vh; }
+.fiche-txt h2 { color: var(--ac); font-size: 1.7rem; text-shadow: 0 0 12px color-mix(in srgb, var(--ac) 50%, transparent); margin-right: 2rem; }
+.fiche-txt .astre-badge { position: static; margin: 0.3rem 0 1rem; }
+.fiche-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.fiche-table th, .fiche-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid rgba(255, 220, 150, 0.1); text-align: left; vertical-align: top; }
+.fiche-table th { font-family: "Cinzel", Georgia, serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-dim); font-weight: 600; width: 38%; }
+.fiche-txt h4 { font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.14em; color: var(--ac); margin: 1.1rem 0 0.3rem; }
+.fiche-txt p { margin: 0.3rem 0; }
+.fiche-actions { display: flex; gap: 0.5rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.fiche-actions button, .bst-form .row button {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255, 220, 150, 0.25);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.fiche-actions button:hover, .bst-form .row button:hover { border-color: var(--ac); }
+button.danger { color: #ff7b93 !important; border-color: rgba(255, 45, 85, 0.4) !important; }
+button.primary { background: var(--accent) !important; color: #120a1c !important; border: 0 !important; font-weight: 600; }
+.fiche-nav { display: flex; justify-content: space-between; margin-top: 1rem; }
+.fiche-nav button { background: none; border: 0; color: var(--text-dim); cursor: pointer; font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.06em; }
+.fiche-nav button:hover { color: var(--ac); }
+
+.bst-form { padding: 1.5rem 1.8rem; overflow-y: auto; max-height: 90vh; }
+.bst-form h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 0.8rem; }
+.bst-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.bst-form label { display: block; font-size: 0.92rem; color: var(--text-dim); margin: 0.45rem 0; }
+.bst-form input:not([type=checkbox]):not([type=radio]), .bst-form select, .bst-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.15rem;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,220,150,0.2);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.5rem;
+}
+.bst-form input[type=file] { display: none !important; }
+.bst-form textarea { resize: vertical; }
+.bst-form input:focus, .bst-form select:focus, .bst-form textarea:focus { outline: none; border-color: var(--accent); }
+.bst-form fieldset { border: 1px solid var(--accent-soft); padding: 0.4rem 0.9rem 0.7rem; margin: 0.7rem 0; }
+.bst-form legend { font-family: "Cinzel", Georgia, serif; font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); padding: 0 0.4rem; }
+.bst-form .check { display: flex; gap: 0.5rem; align-items: center; color: var(--text); }
+.bst-form .radios { display: flex; gap: 1.2rem; margin-top: 0.2rem; color: var(--text); }
+.bst-form .radios label { display: flex; gap: 0.35rem; align-items: center; margin: 0; color: var(--text); }
+.bst-form .imgpick { display: flex; gap: 1rem; align-items: center; }
+.bst-form .imgpick .thumb { width: 84px; height: 105px; flex: none; position: relative; border: 1px solid var(--accent-soft); background: #07040c; overflow: hidden; }
+.bst-form .imgpick .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bst-form .imgpick .file-btn { display: inline-block; color: var(--accent); border: 1px solid var(--accent-soft); padding: 0.3rem 0.7rem; cursor: pointer; margin: 0; }
+.bst-form .row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.bst-form .req { color: var(--accent); }
+
+.bst-pub { margin-top: 1.5rem; text-align: center; }
+
+@media (max-width: 760px) {
+  .fiche { grid-template-columns: 1fr; }
+  .fiche .bst-img { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); }
+  .fiche-txt { max-height: none; }
+  .bst-dialog { max-height: 94vh; overflow-y: auto; }
+  .bst-form .grid2 { grid-template-columns: 1fr; }
+  .bst-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.7rem; }
+}
+
+.carto-editlink {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.carto-editlink a { color: var(--text-dim); text-decoration: none; opacity: 0.6; }
+.carto-editlink a:hover { opacity: 1; color: var(--accent); }
+
+
+/* Bandeau brouillon */
+.carto-draft {
+  border: 1px solid #ffd46b;
+  background: rgba(255, 212, 107, 0.08);
+  box-shadow: 0 0 14px rgba(255, 212, 107, 0.2);
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.carto-draft strong { color: #ffd46b; font-family: "Cinzel", Georgia, serif; font-weight: 600; letter-spacing: 0.03em; }
+.carto-draft code { font-size: 0.85rem; color: #fff1c4; background: rgba(0,0,0,0.4); padding: 0 0.3rem; }
+.carto-draft button {
+  background: #ffd46b; color: #120a1c; border: 0; padding: 0.2rem 0.7rem;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; cursor: pointer; margin: 0 0.2rem;
+}
+.carto-draft a { color: #ffd46b; }
+
+/* Correctifs : centrage de la fenêtre et image au-dessus du motif */
+.bst-dialog { margin: auto; }
+.bst-img img { position: relative; z-index: 1; }
+.bst-img .astre-badge { z-index: 2; }
+
+/* ==========================================================
+   Malédictions & Afflictions
+   ========================================================== */
+.mal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.1rem;
+}
+.mal-card {
+  --dc: #ff2d55;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  padding: 1.1rem 1.2rem 1.1rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--dc) 16%, transparent), transparent 60%),
+    linear-gradient(160deg, rgba(30, 14, 26, 0.88), rgba(10, 5, 12, 0.9));
+  border: 1px solid color-mix(in srgb, var(--dc) 35%, transparent);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.mal-card::before {
+  content: "";
+  position: absolute;
+  left: 16px; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dc), transparent);
+  box-shadow: 0 0 10px var(--dc);
+}
+.mal-card:hover, .mal-card:focus-visible {
+  outline: none;
+  transform: translateY(-3px);
+  border-color: var(--dc);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--dc) 35%, transparent);
+}
+.mal-card.d5 { animation: dangerGlow 2.8s ease-in-out infinite; }
+@keyframes dangerGlow {
+  0%, 100% { box-shadow: 0 0 8px color-mix(in srgb, var(--dc) 30%, transparent); }
+  50%      { box-shadow: 0 0 26px color-mix(in srgb, var(--dc) 60%, transparent); }
+}
+.mal-head { display: flex; align-items: center; gap: 0.75rem; }
+.mal-sigil { width: 38px; height: 44px; flex: none; overflow: visible; }
+.mal-sigil polygon { fill: color-mix(in srgb, var(--dc) 12%, transparent); stroke: var(--dc); stroke-width: 1.4; }
+.mal-sigil path { fill: none; stroke: #fff0f3; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--dc)); }
+.mal-card .mal-sigil { animation: sigilPulse 3.2s ease-in-out infinite; }
+@keyframes sigilPulse { 0%,100% { filter: drop-shadow(0 0 3px var(--dc)); } 50% { filter: drop-shadow(0 0 10px var(--dc)); } }
+.mal-head h3 { font-size: 1.08rem; color: var(--dc); text-shadow: 0 0 8px color-mix(in srgb, var(--dc) 45%, transparent); line-height: 1.25; }
+.mal-type { display: block; font-style: italic; color: var(--text-dim); font-size: 0.98rem; }
+.mal-excerpt { color: #e9dccb; font-size: 1.02rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mal-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; border-top: 1px solid color-mix(in srgb, var(--dc) 20%, transparent); flex-wrap: wrap; }
+
+.danger { display: inline-flex; align-items: center; gap: 0.4rem; font-family: "Cinzel", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.08em; color: var(--dc); }
+.danger .pips { display: inline-flex; gap: 3px; }
+.danger .pips i {
+  width: 10px; height: 12px;
+  background: color-mix(in srgb, var(--dc) 15%, transparent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.danger .pips i.on { background: var(--dc); box-shadow: 0 0 6px var(--dc); }
+
+.spread {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-dim);
+}
+.spread.yes { color: #ffd0d9; border-color: #ff2d55; background: rgba(255, 45, 85, 0.15); box-shadow: 0 0 8px rgba(255, 45, 85, 0.35); }
+
+/* Fiche */
+.mal-fiche { padding: 1.8rem 2rem 1.8rem; max-height: 90vh; overflow-y: auto; }
+.mal-fiche .mal-head { margin-bottom: 0.9rem; margin-right: 2.5rem; }
+.mal-fiche .mal-sigil { width: 56px; height: 64px; }
+.mal-fiche h2 { color: var(--dc); font-size: 1.7rem; text-shadow: 0 0 12px color-mix(in srgb, var(--dc) 50%, transparent); }
+.mal-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid color-mix(in srgb, var(--dc) 25%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--dc) 25%, transparent); margin-bottom: 0.4rem; }
+.mal-meta .danger { font-size: 0.8rem; }
+.mal-sections { display: grid; gap: 0.2rem; }
+.mal-sec h4 { font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.14em; color: var(--dc); margin: 1rem 0 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+.mal-sec h4::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--dc) 40%, transparent), transparent); }
+.mal-sec p { margin: 0.25rem 0; }
+.mal-sec.solution h4 { color: #7dffb5; }
+.mal-sec.solution h4::after { background: linear-gradient(90deg, rgba(125, 255, 181, 0.4), transparent); }
+.mal-dialog { --ac: var(--dc, #ff2d55); }
+
+/* Formulaire : échelle de dangerosité */
+.danger-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+.danger-pick label { margin: 0 !important; }
+.danger-pick input { display: none; }
+.danger-pick span {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--dc) 40%, transparent);
+  color: var(--dc);
+  cursor: pointer;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78rem;
+}
+.danger-pick input:checked + span { background: var(--dc); color: #12060a; box-shadow: 0 0 10px var(--dc); }
+
+/* ==========================================================
+   Sorts — compléments (s'appuie sur les styles du grimoire)
+   ========================================================== */
+.mal-card.m5 { animation: dangerGlow 2.8s ease-in-out infinite; }
+.sort-line { font-size: 1rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sort-line b { font-family: "Cinzel", Georgia, serif; font-size: 0.68rem; letter-spacing: 0.1em; font-weight: 600; margin-right: 0.3rem; }
+.sort-line.effet { color: #f1e4cf; }
+.sort-line.effet b { color: var(--dc); }
+.sort-line.contre { color: #ffb3c0; }
+.sort-line.contre b { color: #ff4d6d; }
+.mal-sec.contre h4 { color: #ff4d6d; }
+.mal-sec.contre h4::after { background: linear-gradient(90deg, rgba(255, 77, 109, 0.45), transparent); }
+.mastery-note { color: var(--text-dim); font-style: italic; font-size: 0.95rem; }
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
+</head>
+<body style="--accent:#ff8a1f;--accent-soft:rgba(255,138,31,0.2)">
+<canvas id="starfield"></canvas>
+<div class="page wide">
+  <nav class="topnav">
+    <a class="home-link" href="index.html">⬡ Les Sept Cristaux</a>
+    <ul class="mini-crystals"><li><a href="priere.html" style="--c:#ffd84a" title="Prière et Invocation" aria-label="Prière et Invocation"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="sorts.html" class="active" style="--c:#ff8a1f" title="Sorts" aria-label="Sorts"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="bestiaire.html" style="--c:#4dff9a" title="Bestiaire et Entités" aria-label="Bestiaire et Entités"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="cartographie.html" style="--c:#3fd2ff" title="Cartographie" aria-label="Cartographie"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="malediction.html" style="--c:#ff2d55" title="Malédiction et Affliction" aria-label="Malédiction et Affliction"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="divination-runique.html" style="--c:#4d7bff" title="Divination Runique" aria-label="Divination Runique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="scellage.html" style="--c:#c15cff" title="Magie et Technique de Scellage" aria-label="Magie et Technique de Scellage"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li></ul>
+  </nav>
+
+  <header class="page-header">
+    <svg class="big-crystal crystal" viewBox="-40 -100 80 200" aria-hidden="true">
+      <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><g class="crystal-body">
+      <polygon class="backplate" points="0.0,-96.0 25.6,-48.0 25.6,48.0 0.0,96.0 -25.6,48.0 -25.6,-48.0" fill="#07040c"/>
+      <ellipse class="halo" rx="32" ry="44" filter="url(#blur)"/>
+      <polygon class="hex-outer" points="0.0,-96.0 25.6,-48.0 25.6,48.0 0.0,96.0 -25.6,48.0 -25.6,-48.0"/>
+      <polygon class="hex-inner" points="0.0,-70.4 18.4,-35.2 18.4,35.2 0.0,70.4 -18.4,35.2 -18.4,-35.2"/>
+      <g class="hex-facets"><line x1="0" y1="0" x2="0" y2="-35.2"/><line x1="0" y1="0" x2="18.400000000000002" y2="-17.6"/><line x1="0" y1="0" x2="18.400000000000002" y2="17.6"/><line x1="0" y1="0" x2="0" y2="35.2"/><line x1="0" y1="0" x2="-18.400000000000002" y2="17.6"/><line x1="0" y1="0" x2="-18.400000000000002" y2="-17.6"/></g>
+      <g class="glyph" transform="scale(0.8)"><path d="M5,-23 L-11,2 L-1,2 L-5,23 L11,-4 L1,-4 Z"/></g>
+    </g>
+    </svg>
+    <span class="page-num">CRISTAL 2 · PAGE 3</span>
+    <h1>Sorts</h1>
+    <p class="intro">Les sorts connus, le niveau de maîtrise atteint, ce qu’ils accomplissent… et le prix qu’ils exigent.</p>
+  </header>
+
+
+  <section class="bst mal srt" id="srt" aria-label="Sorts">
+    <div class="bst-bar">
+      <input type="search" id="srtSearch" placeholder="Rechercher un sort, un effet, un contrecoup…" aria-label="Rechercher">
+      <select id="srtCat" aria-label="Catégorie"></select>
+      <select id="srtNiveau" aria-label="Niveau de maîtrise">
+        <option value="">Tous les niveaux</option>
+        <option value="1">1 · Novice</option><option value="2">2 · Apprenti</option><option value="3">3 · Adepte</option>
+        <option value="4">4 · Expert</option><option value="5">5 · Maître</option>
+      </select>
+      <select id="srtSort" aria-label="Trier">
+        <option value="">Ordre du grimoire</option>
+        <option value="danger">Mieux maîtrisés d'abord</option>
+        <option value="nom">Ordre alphabétique</option>
+      </select>
+      <button type="button" class="bst-new" id="srtNew" hidden>+ Nouveau sort</button>
+    </div>
+    <p class="bst-count" id="srtCount"></p>
+    <div class="mal-grid" id="srtGrid"></div>
+    <p class="carto-editlink"><a id="srtEditLink" href="?edit">✎ Mode éditeur</a></p>
+  </section>
+  <dialog class="bst-dialog mal-dialog" id="srtDialog"></dialog>
+
+  
+
+  
+
+  <nav class="pager"><a href="priere.html">← Prière et Invocation</a><a href="bestiaire.html">Bestiaire et Entités →</a></nav>
+</div>
+<footer>ϟ &nbsp; Les Sept Cristaux &nbsp; ϟ</footer>
+<script>
+/* Fond stellaire animé : étoiles scintillantes + étoiles filantes */
+(function () {
+  const canvas = document.getElementById("starfield");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const palette = ["#ffffff", "#fff4d6", "#ffe3a3", "#d6e6ff", "#ffd1e8"];
+  let stars = [];
+  let shooters = [];
+  let w, h, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.floor((w * h) / 2600);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() < 0.08 ? Math.random() * 1.4 + 1 : Math.random() * 0.9 + 0.2,
+      a: Math.random(),
+      s: Math.random() * 0.02 + 0.004,
+      c: palette[Math.floor(Math.random() * palette.length)],
+      drift: Math.random() * 0.05 + 0.01,
+    }));
+  }
+
+  function spawnShooter() {
+    shooters.push({
+      x: Math.random() * w * 0.8,
+      y: Math.random() * h * 0.4,
+      vx: 6 + Math.random() * 4,
+      vy: 2 + Math.random() * 2,
+      life: 0,
+      max: 50 + Math.random() * 30,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const st of stars) {
+      st.a += st.s;
+      const alpha = 0.35 + Math.abs(Math.sin(st.a)) * 0.65;
+      st.y -= st.drift;
+      if (st.y < -2) st.y = h + 2;
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = st.c;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (st.r > 1) {
+        // halo + croix lumineuse pour les étoiles brillantes
+        ctx.globalAlpha = alpha * 0.25;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = alpha * 0.5;
+        ctx.fillRect(st.x - st.r * 5, st.y - 0.3, st.r * 10, 0.6);
+        ctx.fillRect(st.x - 0.3, st.y - st.r * 5, 0.6, st.r * 10);
+      }
+    }
+
+    if (Math.random() < 0.004) spawnShooter();
+    shooters = shooters.filter((s) => s.life < s.max);
+    for (const s of shooters) {
+      s.life++;
+      s.x += s.vx;
+      s.y += s.vy;
+      const fade = 1 - s.life / s.max;
+      const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
+      grad.addColorStop(0, "rgba(255,240,200," + fade + ")");
+      grad.addColorStop(1, "rgba(255,200,120,0)");
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12);
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 1;
+    if (!reduced) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  draw();
+})();
+
+</script>
+<script>window.SORTS_DEFAUT = {
+  "sorts": [
+    {"nom": "Lance Solaire", "categorie": "Feu", "niveau": 3,
+     "effet": "Projette un rayon de lumière concentrée qui traverse jusqu'à trois cibles alignées et brûle les créatures d'ombre.",
+     "contrecoup": "Paumes brûlées pendant une heure ; impossible de lancer un autre sort de feu durant ce temps."},
+    {"nom": "Voile de Lune", "categorie": "Illusion", "niveau": 1,
+     "effet": "Rend le lanceur flou et difficile à viser pendant quelques secondes.",
+     "contrecoup": "Vision trouble et légère nausée après usage."},
+    {"nom": "Rempart de Cristal", "categorie": "Protection", "niveau": 4,
+     "effet": "Fait surgir un mur hexagonal de cristal capable d'arrêter une charge de Golem.",
+     "contrecoup": "Le lanceur perd toute sensation dans les jambes jusqu'à ce que le mur se brise."},
+    {"nom": "Souffle de Vie", "categorie": "Soin", "niveau": 5,
+     "effet": "Referme les blessures graves et purge les afflictions mineures d'un allié.",
+     "contrecoup": "Le lanceur reçoit une part de la douleur soignée, et vieillit d'un jour par blessure refermée."}
+  ]
+}
+;</script>
+<script>document.write('<script src="sorts-data.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+/* ==========================================================
+   Sorts — fiches
+   Les données viennent de sorts-data.js (window.SORTS).
+   Mode éditeur : ajouter ?edit à l'adresse de la page.
+   ========================================================== */
+(function () {
+  "use strict";
+
+  const root = document.getElementById("srt");
+  if (!root) return;
+
+  const DEFAULT = window.SORTS_DEFAUT || { sorts: [] };
+  const EDIT = new URLSearchParams(location.search).has("edit");
+  const LS_KEY = "sept-cristaux-sorts-brouillon";
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const valid = (d) => d && Array.isArray(d.sorts);
+  const published = () => (valid(window.SORTS) ? window.SORTS : DEFAULT);
+
+  let data = clone(published());
+  if (EDIT) {
+    try {
+      const d = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if (valid(d)) data = d;
+    } catch (e) { /* */ }
+  }
+
+  const NIVEAUX = {
+    1: { nom: "Novice",    c: "#c9a27a" },
+    2: { nom: "Apprenti",  c: "#ffc46b" },
+    3: { nom: "Adepte",    c: "#ffa53d" },
+    4: { nom: "Expert",    c: "#ff8a1f" },
+    5: { nom: "Maître",    c: "#ffd84a" },
+  };
+  const SIGIL = '<polygon points="0,-20 17.3,-10 17.3,10 0,20 -17.3,10 -17.3,-10"/>' +
+    '<path d="M3,-13 L-7,1 L-1,1 L-3,13 L7,-2 L1,-2 Z"/>';
+
+  const $ = (id) => document.getElementById(id);
+  const grid = $("srtGrid"), count = $("srtCount"), dlg = $("srtDialog"),
+        q = $("srtSearch"), fType = $("srtCat"), fDanger = $("srtNiveau"), fSort = $("srtSort"), editLink = $("srtEditLink");
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const paras = (s) => (s ? esc(s).split(/\n{2,}/).map((p) => "<p>" + p.replace(/\n/g, "<br>") + "</p>").join("") : "");
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const niv = (a) => NIVEAUX[+a.niveau] || null;
+  const color = (a) => (niv(a) ? niv(a).c : "#b89a80");
+
+  function save() {
+    if (!EDIT) return;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) { /* */ }
+    banner();
+  }
+
+  function dangerHTML(a) {
+    const n = niv(a);
+    if (!n) return "";
+    let s = '<span class="danger" title="Maîtrise ' + a.niveau + ' sur 5"><span class="pips">';
+    for (let i = 1; i <= 5; i++) s += '<i class="' + (i <= a.niveau ? "on" : "") + '"></i>';
+    return s + "</span>NIVEAU " + a.niveau + " · " + n.nom.toUpperCase() + "</span>";
+  }
+  function spreadHTML() { return ""; }
+
+  /* ---------- Liste ---------- */
+  function fillType() {
+    const v = fType.value;
+    const vals = [...new Set(data.sorts.map((a) => (a.categorie || "").trim()).filter(Boolean))].sort((x, y) => x.localeCompare(y, "fr"));
+    fType.innerHTML = '<option value="">Toutes les catégories</option>' + vals.map((x) => '<option value="' + esc(x) + '"' + (x === v ? " selected" : "") + ">" + esc(x) + "</option>").join("");
+  }
+  function filtered() {
+    const t = norm(q.value);
+    const list = data.sorts.map((a, i) => ({ a: a, i: i })).filter(({ a }) =>
+      (!t || norm([a.nom, a.categorie, a.effet, a.contrecoup].join(" ")).includes(t)) &&
+      (!fType.value || (a.categorie || "").trim() === fType.value) &&
+      (!fDanger.value || +a.niveau === +fDanger.value));
+    if (fSort.value === "danger") list.sort((x, y) => (+y.a.niveau || 0) - (+x.a.niveau || 0) || x.a.nom.localeCompare(y.a.nom, "fr"));
+    else if (fSort.value === "nom") list.sort((x, y) => (x.a.nom || "").localeCompare(y.a.nom || "", "fr"));
+    return list;
+  }
+  function render() {
+    fillType();
+    const list = filtered();
+    const n = data.sorts.length;
+    count.textContent = list.length + (list.length > 1 ? " sorts" : " sort") + (list.length !== n ? " sur " + n : "");
+    grid.innerHTML = list.length ? list.map(({ a, i }) =>
+      '<button class="mal-card m' + (+a.niveau || 0) + '" data-i="' + i + '" style="--dc:' + color(a) + '">' +
+      '<div class="mal-head"><svg class="mal-sigil" viewBox="-20 -22 40 44" aria-hidden="true">' + SIGIL + "</svg>" +
+      "<div><h3>" + esc(a.nom || "Sans nom") + "</h3>" + (a.categorie ? '<span class="mal-type">' + esc(a.categorie) + "</span>" : "") + "</div></div>" +
+      (a.effet ? '<p class="sort-line effet"><b>EFFET</b>' + esc(a.effet) + "</p>" : "") +
+      (a.contrecoup ? '<p class="sort-line contre"><b>⚠ CONTRECOUP</b>' + esc(a.contrecoup) + "</p>" : "") +
+      '<div class="mal-foot">' + dangerHTML(a) + spreadHTML(a) + "</div></button>"
+    ).join("") : '<p class="bst-empty">' + (n ? "Aucun sort ne correspond à ces filtres." :
+      EDIT ? "Aucun sort. Cliquez sur « + Nouveau sort »." : "Aucun sort recensé pour l'instant.") + "</p>";
+  }
+
+  /* ---------- Fiche ---------- */
+  let current = -1;
+  function openFiche(i) {
+    const a = data.sorts[i];
+    if (!a) return;
+    current = i;
+    const list = filtered().map((o) => o.i), pos = list.indexOf(i);
+    const sec = (cls, title, txt) => (txt ? '<div class="mal-sec ' + cls + '"><h4>' + title + "</h4>" + paras(txt) + "</div>" : "");
+    dlg.className = "bst-dialog mal-dialog";
+    dlg.style.setProperty("--dc", color(a));
+    dlg.innerHTML =
+      '<button class="bst-close" data-act="close" aria-label="Fermer">✕</button>' +
+      '<div class="mal-fiche">' +
+      '<div class="mal-head"><svg class="mal-sigil" viewBox="-20 -22 40 44" aria-hidden="true">' + SIGIL + "</svg>" +
+      "<div><h2>" + esc(a.nom || "Sans nom") + "</h2>" + (a.categorie ? '<span class="mal-type">' + esc(a.categorie) + "</span>" : "") + "</div></div>" +
+      '<div class="mal-meta">' + (dangerHTML(a) || '<span class="mal-type">Niveau de maîtrise non précisé</span>') + "</div>" +
+      '<div class="mal-sections">' +
+      sec("", "EFFET DU NIVEAU ACTUEL", a.effet) + sec("contre", "⚠ CONTRECOUP ACTUEL", a.contrecoup) +
+      "</div>" +
+      (EDIT ? '<div class="fiche-actions"><button class="primary" data-act="edit">✎ Modifier</button><button class="danger" data-act="delete">Supprimer</button></div>' : "") +
+      '<div class="fiche-nav">' +
+      (pos > 0 ? '<button data-act="go" data-i="' + list[pos - 1] + '">← ' + esc(data.sorts[list[pos - 1]].nom) + "</button>" : "<span></span>") +
+      (pos >= 0 && pos < list.length - 1 ? '<button data-act="go" data-i="' + list[pos + 1] + '">' + esc(data.sorts[list[pos + 1]].nom) + " →</button>" : "<span></span>") +
+      "</div></div>";
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
+  /* ---------- Formulaire (éditeur) ---------- */
+  function openForm(i) {
+    const isNew = i < 0;
+    const a = isNew ? { nom: "", categorie: "", niveau: "", effet: "", contrecoup: "" } : data.sorts[i];
+    current = i;
+    const cats = [...new Set(data.sorts.map((x) => (x.categorie || "").trim()).filter(Boolean))].map((x) => '<option value="' + esc(x) + '">').join("");
+    dlg.className = "bst-dialog mal-dialog";
+    dlg.style.setProperty("--dc", "#ff8a1f");
+    dlg.innerHTML =
+      '<button class="bst-close" data-act="close" aria-label="Fermer">✕</button>' +
+      '<form class="bst-form" id="srtForm" autocomplete="off">' +
+      "<h2>" + (isNew ? "Nouveau sort" : "Modifier : " + esc(a.nom)) + "</h2>" +
+      '<div class="grid2">' +
+      '<label>Nom <span class="req">*</span><input name="nom" required value="' + esc(a.nom) + '"></label>' +
+      '<label>Catégorie<input name="categorie" list="dlCat" value="' + esc(a.categorie) + '" placeholder="ex. Feu, Soin, Protection…"></label>' +
+      '</div><datalist id="dlCat">' + cats + "</datalist>" +
+      "<label>Niveau de maîtrise</label><div class=\"danger-pick\">" +
+      [1, 2, 3, 4, 5].map((n) => '<label style="--dc:' + NIVEAUX[n].c + '"><input type="radio" name="niveau" value="' + n + '"' + (+a.niveau === n ? " checked" : "") + "><span>" + n + " · " + NIVEAUX[n].nom + "</span></label>").join("") +
+      "</div>" +
+      '<label>Effet du niveau actuel<textarea name="effet" rows="4">' + esc(a.effet) + "</textarea></label>" +
+      '<label>Contrecoup actuel<textarea name="contrecoup" rows="3">' + esc(a.contrecoup) + "</textarea></label>" +
+      '<p class="mastery-note">Quand le niveau monte, pensez à mettre à jour l\'effet et le contrecoup.</p>' +
+      '<div class="row"><button type="button" data-act="close">Annuler</button><button type="submit" class="primary">Enregistrer</button></div>' +
+      "</form>";
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    const f = $("srtForm");
+    f.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const out = {
+        nom: f.nom.value.trim(),
+        categorie: f.categorie.value.trim(),
+        niveau: f.niveau.value ? +f.niveau.value : "",
+        effet: f.effet.value.trim(),
+        contrecoup: f.contrecoup.value.trim(),
+      };
+      let idx = current;
+      if (current < 0) { data.sorts.push(out); idx = data.sorts.length - 1; }
+      else data.sorts[current] = out;
+      save();
+      render();
+      openFiche(idx);
+    });
+    setTimeout(() => f.nom.focus(), 50);
+  }
+
+  /* ---------- Événements ---------- */
+  grid.addEventListener("click", (e) => {
+    const c = e.target.closest(".mal-card");
+    if (c) openFiche(+c.dataset.i);
+  });
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) return dlg.close();
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    switch (b.dataset.act) {
+      case "close": dlg.close(); break;
+      case "go": openFiche(+b.dataset.i); break;
+      case "edit": openForm(current); break;
+      case "delete":
+        if (confirm("Supprimer le sort « " + data.sorts[current].nom + " » ?")) {
+          data.sorts.splice(current, 1); save(); render(); dlg.close();
+        }
+        break;
+    }
+  });
+  dlg.addEventListener("keydown", (e) => {
+    if (dlg.querySelector("form")) return;
+    const nav = [...dlg.querySelectorAll('[data-act="go"]')];
+    if (e.key === "ArrowLeft") { const b = nav.find((x) => x.textContent.startsWith("←")); if (b) b.click(); }
+    if (e.key === "ArrowRight") { const b = nav.find((x) => x.textContent.endsWith("→")); if (b) b.click(); }
+  });
+  [q, fType, fDanger, fSort].forEach((el) => el.addEventListener("input", render));
+  const nb = $("srtNew");
+  if (nb) {
+    if (EDIT) nb.hidden = false;
+    nb.addEventListener("click", () => openForm(-1));
+  }
+  if (editLink) {
+    editLink.href = EDIT ? location.pathname : location.pathname + "?edit";
+    editLink.textContent = EDIT ? "Quitter le mode éditeur" : "✎ Mode éditeur";
+  }
+
+  /* ---------- Bandeau de publication ---------- */
+  function exportFile() {
+    const txt = "/* Sorts — fichier généré par l'éditeur.\n   Envoyez-le à la racine du dépôt GitHub sous le nom exact : sorts-data.js */\n" +
+      "window.SORTS = " + JSON.stringify(data, null, 2) + ";\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/javascript" }));
+    a.download = "sorts-data.js";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function banner() {
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { /* */ }
+    const differs = valid(draft) && JSON.stringify(draft) !== JSON.stringify(published());
+    const old = $("srtDraft");
+    if (old) old.remove();
+    if (!differs) return;
+    const div = document.createElement("div");
+    div.id = "srtDraft";
+    div.className = "carto-draft";
+    div.innerHTML = EDIT
+      ? "<strong>Vos modifications ne sont pas encore en ligne.</strong> Pour les publier : " +
+        '<button type="button" data-draft="export">⬇ Télécharger sorts-data.js</button> puis envoyez ce fichier à la racine du dépôt GitHub. ' +
+        "S'il a été renommé <code>sorts-data (1).js</code>, renommez-le en <code>sorts-data.js</code>."
+      : "<strong>Vous voyez la version publiée.</strong> Vous avez des modifications non publiées dans ce navigateur. " +
+        '<a href="' + location.pathname + '?edit">Ouvrir le mode éditeur</a> pour les voir et les publier.';
+    root.insertBefore(div, root.firstChild);
+    const b = div.querySelector('[data-draft="export"]');
+    if (b) b.addEventListener("click", exportFile);
+  }
+
+  render();
+  banner();
+})();
+
+</script>
+
+</body>
+</html>
