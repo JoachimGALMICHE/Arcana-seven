@@ -527,12 +527,278 @@ footer {
   }
 }
 
+/* ==========================================================
+   Bestiaire — galerie & fiches d'entités
+   ========================================================== */
+.page.wide { max-width: 1320px; }
+.bst { margin: 0.5rem 0 1.5rem; --sun: #ffd84a; --moon: #b9c8ff; }
+
+.bst-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.bst-bar input, .bst-bar select {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.4rem 0.6rem;
+}
+.bst-bar input { flex: 1 1 220px; }
+.bst-bar input:focus, .bst-bar select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 8px var(--accent-soft); }
+.bst-bar select option { background: #120a1c; }
+.bst-astre { display: flex; border: 1px solid var(--accent-soft); }
+.bst-astre button {
+  background: none;
+  border: 0;
+  color: var(--text-dim);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+.bst-astre button + button { border-left: 1px solid var(--accent-soft); }
+.bst-astre button.on { color: #120a1c; background: var(--accent); }
+.bst-astre button[data-astre="soleil"].on { background: var(--sun); }
+.bst-astre button[data-astre="lunaire"].on { background: var(--moon); }
+.bst-new {
+  background: var(--accent);
+  color: #120a1c;
+  border: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 14px var(--accent-soft);
+}
+.bst-count { color: var(--text-dim); font-style: italic; font-size: 0.98rem; margin-bottom: 0.8rem; }
+
+/* Grille */
+.bst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+.bst-card {
+  --ac: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.85), rgba(10, 6, 16, 0.85));
+  border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent);
+  color: var(--text);
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.bst-card.soleil { --ac: var(--sun); }
+.bst-card.lunaire { --ac: var(--moon); }
+.bst-card:hover, .bst-card:focus-visible {
+  outline: none;
+  transform: translateY(-3px);
+  border-color: var(--ac);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--ac) 35%, transparent);
+}
+.bst-img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 65%), #07040c;
+  border-bottom: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+}
+.bst-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.bst-card:hover .bst-img img { transform: scale(1.05); }
+.bst-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bst-ph svg { width: 46%; overflow: visible; filter: drop-shadow(0 0 8px var(--ac)); animation: phPulse 3.4s ease-in-out infinite; }
+.bst-ph polygon { fill: color-mix(in srgb, var(--ac) 10%, transparent); stroke: var(--ac); stroke-width: 1.2; }
+.bst-ph text { fill: var(--ac); font-family: "Cinzel", Georgia, serif; font-size: 22px; text-anchor: middle; dominant-baseline: central; }
+@keyframes phPulse { 0%,100% { filter: drop-shadow(0 0 4px var(--ac)); } 50% { filter: drop-shadow(0 0 14px var(--ac)); } }
+
+.astre-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ac);
+  background: rgba(8, 5, 14, 0.85);
+  border: 1px solid var(--ac);
+  padding: 0.1rem 0.5rem;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ac) 40%, transparent);
+}
+.bst-body { padding: 0.8rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.bst-body h3 { font-size: 1.05rem; color: var(--ac); text-shadow: 0 0 8px color-mix(in srgb, var(--ac) 40%, transparent); }
+.bst-sub { color: var(--text-dim); font-size: 0.98rem; font-style: italic; }
+.bst-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; align-items: center; }
+.bst-tag {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--accent-soft);
+  color: var(--accent);
+  padding: 0 0.45rem;
+}
+.stade { display: inline-flex; gap: 2px; align-items: center; }
+.stade i {
+  width: 9px; height: 10px;
+  background: color-mix(in srgb, var(--ac) 18%, transparent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.stade i.on { background: var(--ac); box-shadow: 0 0 6px var(--ac); }
+.bst-empty { grid-column: 1 / -1; text-align: center; color: var(--text-dim); font-style: italic; padding: 2rem; }
+
+/* Fiche & formulaire (dialog) */
+.bst-dialog {
+  --ac: var(--accent);
+  border: 1px solid var(--ac);
+  background: linear-gradient(160deg, #1b1027, #08050d);
+  color: var(--text);
+  padding: 0;
+  width: min(940px, 94vw);
+  max-height: 90vh;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--ac) 30%, transparent), 0 0 120px rgba(0,0,0,0.8);
+}
+.bst-dialog.soleil { --ac: var(--sun, #ffd84a); }
+.bst-dialog.lunaire { --ac: var(--moon, #b9c8ff); }
+.bst-dialog::backdrop { background: rgba(3, 2, 6, 0.78); backdrop-filter: blur(3px); }
+.bst-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  z-index: 2;
+  background: rgba(8,5,14,0.8);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  width: 34px; height: 34px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.bst-close:hover { border-color: var(--ac); color: var(--ac); }
+.fiche { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.fiche .bst-img { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); }
+.fiche .bst-img img { object-fit: contain; max-height: 90vh; background: #07040c; }
+.fiche-txt { padding: 1.6rem 1.8rem 1.8rem; overflow-y: auto; max-height: 90vh; }
+.fiche-txt h2 { color: var(--ac); font-size: 1.7rem; text-shadow: 0 0 12px color-mix(in srgb, var(--ac) 50%, transparent); margin-right: 2rem; }
+.fiche-txt .astre-badge { position: static; margin: 0.3rem 0 1rem; }
+.fiche-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.fiche-table th, .fiche-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid rgba(255, 220, 150, 0.1); text-align: left; vertical-align: top; }
+.fiche-table th { font-family: "Cinzel", Georgia, serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-dim); font-weight: 600; width: 38%; }
+.fiche-txt h4 { font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.14em; color: var(--ac); margin: 1.1rem 0 0.3rem; }
+.fiche-txt p { margin: 0.3rem 0; }
+.fiche-actions { display: flex; gap: 0.5rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.fiche-actions button, .bst-form .row button {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255, 220, 150, 0.25);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.fiche-actions button:hover, .bst-form .row button:hover { border-color: var(--ac); }
+button.danger { color: #ff7b93 !important; border-color: rgba(255, 45, 85, 0.4) !important; }
+button.primary { background: var(--accent) !important; color: #120a1c !important; border: 0 !important; font-weight: 600; }
+.fiche-nav { display: flex; justify-content: space-between; margin-top: 1rem; }
+.fiche-nav button { background: none; border: 0; color: var(--text-dim); cursor: pointer; font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.06em; }
+.fiche-nav button:hover { color: var(--ac); }
+
+.bst-form { padding: 1.5rem 1.8rem; overflow-y: auto; max-height: 90vh; }
+.bst-form h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 0.8rem; }
+.bst-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.bst-form label { display: block; font-size: 0.92rem; color: var(--text-dim); margin: 0.45rem 0; }
+.bst-form input:not([type=checkbox]):not([type=radio]), .bst-form select, .bst-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.15rem;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,220,150,0.2);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.5rem;
+}
+.bst-form input[type=file] { display: none !important; }
+.bst-form textarea { resize: vertical; }
+.bst-form input:focus, .bst-form select:focus, .bst-form textarea:focus { outline: none; border-color: var(--accent); }
+.bst-form fieldset { border: 1px solid var(--accent-soft); padding: 0.4rem 0.9rem 0.7rem; margin: 0.7rem 0; }
+.bst-form legend { font-family: "Cinzel", Georgia, serif; font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); padding: 0 0.4rem; }
+.bst-form .check { display: flex; gap: 0.5rem; align-items: center; color: var(--text); }
+.bst-form .radios { display: flex; gap: 1.2rem; margin-top: 0.2rem; color: var(--text); }
+.bst-form .radios label { display: flex; gap: 0.35rem; align-items: center; margin: 0; color: var(--text); }
+.bst-form .imgpick { display: flex; gap: 1rem; align-items: center; }
+.bst-form .imgpick .thumb { width: 84px; height: 105px; flex: none; position: relative; border: 1px solid var(--accent-soft); background: #07040c; overflow: hidden; }
+.bst-form .imgpick .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bst-form .imgpick .file-btn { display: inline-block; color: var(--accent); border: 1px solid var(--accent-soft); padding: 0.3rem 0.7rem; cursor: pointer; margin: 0; }
+.bst-form .row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.bst-form .req { color: var(--accent); }
+
+.bst-pub { margin-top: 1.5rem; text-align: center; }
+
+@media (max-width: 760px) {
+  .fiche { grid-template-columns: 1fr; }
+  .fiche .bst-img { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); }
+  .fiche-txt { max-height: none; }
+  .bst-dialog { max-height: 94vh; overflow-y: auto; }
+  .bst-form .grid2 { grid-template-columns: 1fr; }
+  .bst-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.7rem; }
+}
+
+.carto-editlink {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.carto-editlink a { color: var(--text-dim); text-decoration: none; opacity: 0.6; }
+.carto-editlink a:hover { opacity: 1; color: var(--accent); }
+
+
+/* Bandeau brouillon */
+.carto-draft {
+  border: 1px solid #ffd46b;
+  background: rgba(255, 212, 107, 0.08);
+  box-shadow: 0 0 14px rgba(255, 212, 107, 0.2);
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.carto-draft strong { color: #ffd46b; font-family: "Cinzel", Georgia, serif; font-weight: 600; letter-spacing: 0.03em; }
+.carto-draft code { font-size: 0.85rem; color: #fff1c4; background: rgba(0,0,0,0.4); padding: 0 0.3rem; }
+.carto-draft button {
+  background: #ffd46b; color: #120a1c; border: 0; padding: 0.2rem 0.7rem;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; cursor: pointer; margin: 0 0.2rem;
+}
+.carto-draft a { color: #ffd46b; }
+
+/* Correctifs : centrage de la fenêtre et image au-dessus du motif */
+.bst-dialog { margin: auto; }
+.bst-img img { position: relative; z-index: 1; }
+.bst-img .astre-badge { z-index: 2; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
 <body style="--accent:#4dff9a;--accent-soft:rgba(77,255,154,0.2)">
 <canvas id="starfield"></canvas>
-<div class="page">
+<div class="page wide">
   <nav class="topnav">
     <a class="home-link" href="index.html">⬡ Les Sept Cristaux</a>
     <ul class="mini-crystals"><li><a href="priere.html" style="--c:#ffd84a" title="Prière et Invocation" aria-label="Prière et Invocation"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="maitrise-energetique.html" style="--c:#ff8a1f" title="Maîtrise Énergétique" aria-label="Maîtrise Énergétique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="bestiaire.html" class="active" style="--c:#4dff9a" title="Bestiaire et Entités" aria-label="Bestiaire et Entités"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="cartographie.html" style="--c:#3fd2ff" title="Cartographie" aria-label="Cartographie"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="malediction.html" style="--c:#ff2d55" title="Malédiction et Affliction" aria-label="Malédiction et Affliction"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="divination-runique.html" style="--c:#4d7bff" title="Divination Runique" aria-label="Divination Runique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="scellage.html" style="--c:#c15cff" title="Magie et Technique de Scellage" aria-label="Magie et Technique de Scellage"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li></ul>
@@ -555,9 +821,27 @@ footer {
   </header>
 
 
-  <ul class="toc"><li><a href="#classes">Classification</a></li><li><a href="#creatures">Créatures Connues</a></li><li><a href="#rencontre">En Cas de Rencontre</a></li></ul>
+  <section class="bst" id="bst" aria-label="Bestiaire">
+    <div class="bst-bar">
+      <input type="search" id="bstSearch" placeholder="Rechercher une entité, une espèce, un habitat…" aria-label="Rechercher">
+      <select id="bstFamille" aria-label="Famille"></select>
+      <select id="bstElement" aria-label="Élément"></select>
+      <div class="bst-astre" role="group" aria-label="Astre associé">
+        <button type="button" data-astre="" class="on">Tous</button>
+        <button type="button" data-astre="soleil">☀ Solaire</button>
+        <button type="button" data-astre="lunaire">☾ Lunaire</button>
+      </div>
+      <button type="button" class="bst-new" id="bstNew" hidden>+ Nouvelle entité</button>
+    </div>
+    <p class="bst-count" id="bstCount"></p>
+    <div class="bst-grid" id="bstGrid"></div>
+    <p class="carto-editlink"><a id="bstEditLink" href="?edit">✎ Mode éditeur</a></p>
+  </section>
+  <dialog class="bst-dialog" id="bstDialog"></dialog>
 
-  <section class="card" id="classes"><h2>Classification</h2><p>Les entités sont classées selon leur origine : <strong>terrestres</strong> (nées du monde matériel), <strong>astrales</strong> (venues d’au-delà du voile) et <strong>hybrides</strong> (nées de la rencontre des deux).</p></section><div class="divider"><span>◉</span></div><section class="card" id="creatures"><h2>Créatures Connues</h2><div class="grid"><div class="tile"><span class="tile-sym">🜂</span><span class="tag">Astral · Bienveillant</span><h3>Phénix d’Ambre</h3><p>Oiseau de flamme qui renaît à chaque solstice. Ses plumes guérissent les brûlures.</p></div><div class="tile"><span class="tile-sym">🜄</span><span class="tag">Terrestre · Neutre</span><h3>Serpent des Marais</h3><p>Gardien des eaux stagnantes. Ne s’attaque qu’à ceux qui troublent son sommeil.</p></div><div class="tile"><span class="tile-sym">🜃</span><span class="tag">Hybride · Hostile</span><h3>Golem de Cristal</h3><p>Né d’un cristal corrompu. Insensible aux lames, vulnérable aux sons purs.</p></div><div class="tile"><span class="tile-sym">🜁</span><span class="tag">Astral · Hostile</span><h3>Ombre Errante</h3><p>Se nourrit de la lumière intérieure. Fuit le soleil de midi.</p></div><div class="tile"><span class="tile-sym">☿</span><span class="tag">Hybride · Neutre</span><h3>Sylphe Lunaire</h3><p>Esprit du vent nocturne, messager entre les mondes.</p></div><div class="tile"><span class="tile-sym">♄</span><span class="tag">Astral · Inconnu</span><h3>Le Veilleur</h3><p>Entité ancienne aperçue près des cercles de pierres. Aucun contact connu.</p></div></div></section><div class="divider"><span>◉</span></div><section class="card" id="rencontre"><h2>En Cas de Rencontre</h2><ul><li>Ne jamais fixer une entité astrale dans les yeux.</li><li>Garder un cristal lumineux à portée de main.</li><li>Noter le lieu, l’heure et la phase de la lune.</li></ul></section>
+  
+
+  
 
   <nav class="pager"><a href="maitrise-energetique.html">← Maîtrise Énergétique</a><a href="cartographie.html">Cartographie →</a></nav>
 </div>
@@ -659,6 +943,355 @@ footer {
   window.addEventListener("resize", resize);
   resize();
   draw();
+})();
+
+</script>
+<script>window.BESTIAIRE_DEFAUT = {
+  "entites": [
+    {"nom": "Phénix d'Ambre", "image": "", "espece": "Phénix", "famille": "Oiseaux de feu", "element": "Feu", "astre": "soleil",
+     "evolution": {"nom": "Phénix Solaire", "stade": 3},
+     "description": "Oiseau de flamme qui renaît de ses cendres à chaque solstice d'été. Ses plumes, encore tièdes des années après la mue, guérissent les brûlures.",
+     "habitat": "Cratères des Forges de Braise, toujours à proximité d'une source de chaleur."},
+    {"nom": "Golem de Cristal", "image": "", "espece": "Golem", "famille": "Artificiels", "element": "Terre", "astre": "lunaire",
+     "evolution": null,
+     "description": "Né d'un cristal corrompu par une malédiction ancienne. Insensible aux lames, il se fissure au contact des sons purs.",
+     "habitat": "Galeries profondes de la Grotte des Échos."},
+    {"nom": "Sylphe Lunaire", "image": "", "espece": "Sylphe", "famille": "Esprits", "element": "Air", "astre": "lunaire",
+     "evolution": {"nom": "Sylphe d'Argent", "stade": 2},
+     "description": "Esprit du vent nocturne, messager entre les mondes. Il ne se montre qu'aux nuits de pleine lune.",
+     "habitat": "Cimes de la Sylve Profonde."},
+    {"nom": "Serpent des Marais", "image": "", "espece": "Serpent", "famille": "Reptiles", "element": "Eau", "astre": "soleil",
+     "evolution": {"nom": "Hydre des Marais", "stade": 1},
+     "description": "Gardien des eaux stagnantes. Il ne s'attaque qu'à ceux qui troublent son sommeil.",
+     "habitat": "Marais et lacs de l'Archipel des Brumes."}
+  ]
+}
+;</script>
+<script>document.write('<script src="bestiaire.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+/* ==========================================================
+   Bestiaire — fiches d'entités
+   Les données viennent de bestiaire.js (window.BESTIAIRE).
+   Mode éditeur : ajouter ?edit à l'adresse de la page.
+   ========================================================== */
+(function () {
+  "use strict";
+
+  const root = document.getElementById("bst");
+  if (!root) return;
+
+  const DEFAULT = window.BESTIAIRE_DEFAUT || { entites: [] };
+  const EDIT = new URLSearchParams(location.search).has("edit");
+  const LS_KEY = "sept-cristaux-bestiaire-brouillon";
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const valid = (d) => d && Array.isArray(d.entites);
+  const published = () => (valid(window.BESTIAIRE) ? window.BESTIAIRE : DEFAULT);
+
+  let data = clone(published());
+  if (EDIT) {
+    try {
+      const d = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if (valid(d)) data = d;
+    } catch (e) { /* */ }
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const grid = $("bstGrid"), count = $("bstCount"), dlg = $("bstDialog"),
+        q = $("bstSearch"), fFam = $("bstFamille"), fEl = $("bstElement"), editLink = $("bstEditLink");
+  let astreFilter = "";
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const paras = (s) => (s ? esc(s).split(/\n{2,}/).map((p) => "<p>" + p.replace(/\n/g, "<br>") + "</p>").join("") : "");
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const astreLabel = { soleil: "☀ Solaire", lunaire: "☾ Lunaire" };
+
+  /* ---------- Images importées (éditeur) ---------- */
+  const idb = {
+    p: null,
+    open() {
+      if (this.p) return this.p;
+      this.p = new Promise((res) => {
+        try {
+          const r = indexedDB.open("sept-cristaux-bestiaire-images", 1);
+          r.onupgradeneeded = () => r.result.createObjectStore("img");
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => res(null);
+        } catch (e) { res(null); }
+      });
+      return this.p;
+    },
+    async get(k) {
+      const db = await this.open();
+      if (!db) return null;
+      return new Promise((res) => {
+        try { const g = db.transaction("img").objectStore("img").get(k); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); }
+        catch (e) { res(null); }
+      });
+    },
+    async put(k, v) {
+      const db = await this.open();
+      if (!db) return;
+      return new Promise((res) => {
+        try { const t = db.transaction("img", "readwrite"); t.objectStore("img").put(v, k); t.oncomplete = res; t.onerror = res; }
+        catch (e) { res(); }
+      });
+    },
+  };
+  const urls = {};
+  async function preload() {
+    if (!EDIT) return;
+    await Promise.all(data.entites.map(async (e) => {
+      if (e.image && !urls[e.image]) {
+        const b = await idb.get(e.image);
+        if (b) urls[e.image] = URL.createObjectURL(b);
+      }
+    }));
+  }
+  const src = (name) => (name ? urls[name] || name : "");
+
+  function save() {
+    if (!EDIT) return;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) { /* */ }
+    banner();
+  }
+
+  /* ---------- Rendu ---------- */
+  function initial(nom) { return esc((String(nom || "?").trim()[0] || "?").toUpperCase()); }
+  function imgBlock(e) {
+    const ph = '<div class="bst-ph"><svg viewBox="-30 -34 60 68"><polygon points="0,-32 27.7,-16 27.7,16 0,32 -27.7,16 -27.7,-16"/><text>' + initial(e.nom) + "</text></svg></div>";
+    const img = e.image ? '<img src="' + esc(src(e.image)) + '" alt="' + esc(e.nom) + '" loading="lazy" onerror="this.remove()">' : "";
+    return '<div class="bst-img">' + ph + img +
+      (e.astre ? '<span class="astre-badge">' + astreLabel[e.astre] + "</span>" : "") + "</div>";
+  }
+  function stade(n) {
+    n = +n || 0;
+    if (!n) return "";
+    let s = '<span class="stade" title="Stade ' + n + ' sur 5">';
+    for (let i = 1; i <= 5; i++) s += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+    return s + "</span>";
+  }
+  const hasEvo = (e) => e.evolution && (e.evolution.nom || e.evolution.stade);
+
+  function fillFilters() {
+    const keep = (sel, key, label) => {
+      const v = sel.value;
+      const vals = [...new Set(data.entites.map((e) => (e[key] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+      sel.innerHTML = '<option value="">' + label + "</option>" + vals.map((x) => '<option value="' + esc(x) + '"' + (x === v ? " selected" : "") + ">" + esc(x) + "</option>").join("");
+    };
+    keep(fFam, "famille", "Toutes les familles");
+    keep(fEl, "element", "Tous les éléments");
+  }
+
+  function filtered() {
+    const t = norm(q.value);
+    return data.entites.map((e, i) => ({ e: e, i: i })).filter(({ e }) =>
+      (!t || norm([e.nom, e.espece, e.famille, e.element, e.habitat, e.evolution && e.evolution.nom].join(" ")).includes(t)) &&
+      (!fFam.value || (e.famille || "").trim() === fFam.value) &&
+      (!fEl.value || (e.element || "").trim() === fEl.value) &&
+      (!astreFilter || e.astre === astreFilter));
+  }
+
+  function render() {
+    fillFilters();
+    const list = filtered();
+    count.textContent = list.length + (list.length > 1 ? " entités" : " entité") +
+      (list.length !== data.entites.length ? " sur " + data.entites.length : "");
+    grid.innerHTML = list.length ? list.map(({ e, i }) =>
+      '<button class="bst-card ' + (e.astre || "") + '" data-i="' + i + '">' + imgBlock(e) +
+      '<div class="bst-body"><h3>' + esc(e.nom || "Sans nom") + "</h3>" +
+      '<span class="bst-sub">' + esc([e.espece, e.famille].filter(Boolean).join(" · ")) + "</span>" +
+      '<div class="bst-tags">' + (e.element ? '<span class="bst-tag">' + esc(e.element) + "</span>" : "") +
+      (hasEvo(e) ? stade(e.evolution.stade) : "") + "</div></div></button>"
+    ).join("") : '<p class="bst-empty">' + (data.entites.length ? "Aucune entité ne correspond à ces filtres." :
+      EDIT ? "Le bestiaire est vide. Cliquez sur « + Nouvelle entité »." : "Le bestiaire est encore vide.") + "</p>";
+  }
+
+  /* ---------- Fiche ---------- */
+  let current = -1;
+  function openFiche(i) {
+    const e = data.entites[i];
+    if (!e) return;
+    current = i;
+    const rows = [
+      ["Espèce", e.espece], ["Famille", e.famille], ["Élément", e.element],
+      ["Astre associé", e.astre ? astreLabel[e.astre] : ""],
+    ].filter((r) => r[1]);
+    if (hasEvo(e)) rows.push(["Niveau d'évolution", (e.evolution.nom ? esc(e.evolution.nom) + "<br>" : "") + (e.evolution.stade ? "Stade " + e.evolution.stade + " / 5 &nbsp;" + stade(e.evolution.stade) : ""), true]);
+    const list = filtered().map((o) => o.i), pos = list.indexOf(i);
+    dlg.className = "bst-dialog " + (e.astre || "");
+    dlg.innerHTML =
+      '<button class="bst-close" data-act="close" aria-label="Fermer">✕</button>' +
+      '<div class="fiche">' + imgBlock(e) + '<div class="fiche-txt">' +
+      "<h2>" + esc(e.nom || "Sans nom") + "</h2>" +
+      (e.astre ? '<span class="astre-badge">' + astreLabel[e.astre] + "</span>" : "") +
+      (rows.length ? '<table class="fiche-table">' + rows.map((r) => "<tr><th>" + r[0].toUpperCase() + "</th><td>" + (r[2] ? r[1] : esc(r[1])) + "</td></tr>").join("") + "</table>" : "") +
+      (e.description ? "<h4>DESCRIPTION</h4>" + paras(e.description) : "") +
+      (e.habitat ? "<h4>HABITAT</h4>" + paras(e.habitat) : "") +
+      (EDIT ? '<div class="fiche-actions"><button class="primary" data-act="edit">✎ Modifier</button><button class="danger" data-act="delete">Supprimer</button></div>' : "") +
+      '<div class="fiche-nav">' +
+      (pos > 0 ? '<button data-act="go" data-i="' + list[pos - 1] + '">← ' + esc(data.entites[list[pos - 1]].nom) + "</button>" : "<span></span>") +
+      (pos >= 0 && pos < list.length - 1 ? '<button data-act="go" data-i="' + list[pos + 1] + '">' + esc(data.entites[list[pos + 1]].nom) + " →</button>" : "<span></span>") +
+      "</div></div></div>";
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
+  /* ---------- Formulaire (éditeur) ---------- */
+  let pendingFile = null;
+  function openForm(i) {
+    const isNew = i < 0;
+    const e = isNew ? { nom: "", image: "", espece: "", famille: "", element: "", astre: "", evolution: null, description: "", habitat: "" } : data.entites[i];
+    current = i;
+    pendingFile = null;
+    const ev = e.evolution || {};
+    const list = (key) => [...new Set(data.entites.map((x) => (x[key] || "").trim()).filter(Boolean))].map((x) => '<option value="' + esc(x) + '">').join("");
+    dlg.className = "bst-dialog";
+    dlg.innerHTML =
+      '<button class="bst-close" data-act="close" aria-label="Fermer">✕</button>' +
+      '<form class="bst-form" id="bstForm" autocomplete="off">' +
+      "<h2>" + (isNew ? "Nouvelle entité" : "Modifier : " + esc(e.nom)) + "</h2>" +
+      '<fieldset><legend>IMAGE (OPTIONNELLE)</legend><div class="imgpick">' +
+      '<div class="thumb" id="bstThumb">' + (e.image ? '<img src="' + esc(src(e.image)) + '" alt="">' : "") + "</div><div>" +
+      '<label class="file-btn">🖼 Choisir une illustration…<input type="file" accept="image/*" name="file"></label>' +
+      '<label>Nom du fichier<input name="image" value="' + esc(e.image) + '" placeholder="ex. golem.png"></label>' +
+      "</div></div></fieldset>" +
+      '<div class="grid2">' +
+      '<label>Nom <span class="req">*</span><input name="nom" required value="' + esc(e.nom) + '"></label>' +
+      '<label>Espèce<input name="espece" list="dlEsp" value="' + esc(e.espece) + '"></label>' +
+      '<label>Famille<input name="famille" list="dlFam" value="' + esc(e.famille) + '"></label>' +
+      '<label>Élément<input name="element" list="dlEl" value="' + esc(e.element) + '"></label>' +
+      "</div>" +
+      '<datalist id="dlEsp">' + list("espece") + '</datalist><datalist id="dlFam">' + list("famille") + '</datalist><datalist id="dlEl">' + list("element") + "</datalist>" +
+      '<label>Astre associé</label><div class="radios">' +
+      '<label><input type="radio" name="astre" value="soleil"' + (e.astre === "soleil" ? " checked" : "") + "> ☀ Solaire</label>" +
+      '<label><input type="radio" name="astre" value="lunaire"' + (e.astre === "lunaire" ? " checked" : "") + "> ☾ Lunaire</label>" +
+      '<label><input type="radio" name="astre" value=""' + (!e.astre ? " checked" : "") + "> Aucun</label></div>" +
+      '<fieldset><legend>NIVEAU D\'ÉVOLUTION (OPTIONNEL)</legend>' +
+      '<label class="check"><input type="checkbox" name="hasEvo"' + (hasEvo(e) ? " checked" : "") + "> Cette entité a un niveau d'évolution</label>" +
+      '<div class="grid2" id="bstEvo"' + (hasEvo(e) ? "" : " hidden") + ">" +
+      '<label>Nom de l\'évolution<input name="evoNom" value="' + esc(ev.nom) + '"></label>' +
+      '<label>Stade<select name="evoStade"><option value="">—</option>' + [1, 2, 3, 4, 5].map((n) => '<option value="' + n + '"' + (+ev.stade === n ? " selected" : "") + ">" + n + "</option>").join("") + "</select></label>" +
+      "</div></fieldset>" +
+      '<label>Description<textarea name="description" rows="5">' + esc(e.description) + "</textarea></label>" +
+      '<label>Habitat<textarea name="habitat" rows="3">' + esc(e.habitat) + "</textarea></label>" +
+      '<div class="row"><button type="button" data-act="close">Annuler</button><button type="submit" class="primary">Enregistrer</button></div>' +
+      "</form>";
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    const f = $("bstForm");
+    f.hasEvo.addEventListener("change", () => { $("bstEvo").hidden = !f.hasEvo.checked; });
+    f.file.addEventListener("change", () => {
+      const file = f.file.files[0];
+      if (!file) return;
+      pendingFile = file;
+      f.image.value = file.name;
+      $("bstThumb").innerHTML = '<img src="' + URL.createObjectURL(file) + '" alt="">';
+    });
+    f.addEventListener("submit", async (ev2) => {
+      ev2.preventDefault();
+      const out = {
+        nom: f.nom.value.trim(),
+        image: f.image.value.trim(),
+        espece: f.espece.value.trim(),
+        famille: f.famille.value.trim(),
+        element: f.element.value.trim(),
+        astre: f.astre.value,
+        evolution: f.hasEvo.checked ? { nom: f.evoNom.value.trim(), stade: f.evoStade.value ? +f.evoStade.value : "" } : null,
+        description: f.description.value.trim(),
+        habitat: f.habitat.value.trim(),
+      };
+      if (pendingFile) {
+        await idb.put(pendingFile.name, pendingFile);
+        if (urls[pendingFile.name]) URL.revokeObjectURL(urls[pendingFile.name]);
+        urls[pendingFile.name] = URL.createObjectURL(pendingFile);
+      }
+      let idx = current;
+      if (current < 0) { data.entites.push(out); idx = data.entites.length - 1; }
+      else data.entites[current] = out;
+      save();
+      render();
+      openFiche(idx);
+    });
+    setTimeout(() => f.nom.focus(), 50);
+  }
+
+  /* ---------- Événements ---------- */
+  grid.addEventListener("click", (e) => {
+    const c = e.target.closest(".bst-card");
+    if (c) openFiche(+c.dataset.i);
+  });
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) return dlg.close(); // clic sur le fond
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    switch (b.dataset.act) {
+      case "close": dlg.close(); break;
+      case "go": openFiche(+b.dataset.i); break;
+      case "edit": openForm(current); break;
+      case "delete":
+        if (confirm("Supprimer « " + data.entites[current].nom + " » du bestiaire ?")) {
+          data.entites.splice(current, 1); save(); render(); dlg.close();
+        }
+        break;
+    }
+  });
+  dlg.addEventListener("keydown", (e) => {
+    if (dlg.querySelector("form")) return;
+    const nav = dlg.querySelectorAll('[data-act="go"]');
+    if (e.key === "ArrowLeft" && nav[0] && nav[0].textContent.startsWith("←")) nav[0].click();
+    if (e.key === "ArrowRight") { const n = [...nav].find((b) => b.textContent.endsWith("→")); if (n) n.click(); }
+  });
+  [q, fFam, fEl].forEach((el) => el.addEventListener("input", render));
+  root.querySelectorAll("[data-astre]").forEach((b) => b.addEventListener("click", () => {
+    astreFilter = b.dataset.astre;
+    root.querySelectorAll("[data-astre]").forEach((x) => x.classList.toggle("on", x === b));
+    render();
+  }));
+  const nb = $("bstNew");
+  if (nb) {
+    if (EDIT) nb.hidden = false;
+    nb.addEventListener("click", () => openForm(-1));
+  }
+  if (editLink) {
+    editLink.href = EDIT ? location.pathname : location.pathname + "?edit";
+    editLink.textContent = EDIT ? "Quitter le mode éditeur" : "✎ Mode éditeur";
+  }
+
+  /* ---------- Bandeau de publication ---------- */
+  function exportFile() {
+    const txt = "/* Bestiaire du site — fichier généré par l'éditeur.\n   Envoyez-le à la racine du dépôt GitHub sous le nom exact : bestiaire.js */\n" +
+      "window.BESTIAIRE = " + JSON.stringify(data, null, 2) + ";\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/javascript" }));
+    a.download = "bestiaire.js";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function banner() {
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { /* */ }
+    const differs = valid(draft) && JSON.stringify(draft) !== JSON.stringify(published());
+    const old = $("bstDraft");
+    if (old) old.remove();
+    if (!differs) return;
+    const images = [...new Set(draft.entites.map((e) => e.image).filter(Boolean))];
+    const div = document.createElement("div");
+    div.id = "bstDraft";
+    div.className = "carto-draft";
+    div.innerHTML = EDIT
+      ? "<strong>Vos modifications ne sont pas encore en ligne.</strong> Pour les publier : " +
+        '<button type="button" data-draft="export">⬇ Télécharger bestiaire.js</button> puis envoyez sur GitHub, à la racine du dépôt : ' +
+        "<code>bestiaire.js</code>" + images.map((n) => " · <code>" + esc(n) + "</code>").join("") +
+        ". Si votre navigateur l'a renommé <code>bestiaire (1).js</code>, renommez-le en <code>bestiaire.js</code>."
+      : "<strong>Vous voyez la version publiée.</strong> Vous avez des modifications non publiées dans ce navigateur. " +
+        '<a href="' + location.pathname + '?edit">Ouvrir le mode éditeur</a> pour les voir et les publier.';
+    root.insertBefore(div, root.firstChild);
+    const b = div.querySelector('[data-draft="export"]');
+    if (b) b.addEventListener("click", exportFile);
+  }
+
+  preload().then(() => { render(); banner(); });
 })();
 
 </script>
