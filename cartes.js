@@ -32,7 +32,7 @@ window.CARTES = {
           "x": 10.87,
           "y": 19.16,
           "description": "Longue grotte labyrinthique permettant l'echange entre les sanctuaire d'idal et de funhir ",
-          "lien": "",
+          "lien": "grotte-vers-le-nord",
           "region": "nouvelle-region-3"
         },
         {
@@ -41,7 +41,7 @@ window.CARTES = {
           "x": 10.57,
           "y": 23.54,
           "description": "Petite grotte servant de repaire a l'esprit de l'ours ",
-          "lien": "",
+          "lien": "grotte-de-l-ours",
           "region": "nouvelle-region-3"
         },
         {
@@ -61,6 +61,47 @@ window.CARTES = {
           "description": "Ruine Dans lequel avais étée sceller un spectre du néant source de la corruption dans la foret",
           "lien": "",
           "region": "nouvelle-region-4"
+        }
+      ]
+    },
+    "grotte-vers-le-nord": {
+      "nom": "Grotte vers le nord",
+      "image": "Grotte vers le nord.png",
+      "description": "",
+      "points": [
+        {
+          "nom": "Vers Le Sanctuaire D'idal",
+          "type": "passage",
+          "x": 25.72,
+          "y": 90.33,
+          "description": "Sortit Vers La Foret D'idal",
+          "lien": "nouvelle-carte",
+          "region": "nouvelle-region"
+        },
+        {
+          "nom": "Vers Le Sanctuaire Du Loup",
+          "type": "passage",
+          "x": 51.94,
+          "y": 7.87,
+          "description": "Mene a la foret De Funhir",
+          "lien": "nouvelle-carte",
+          "region": "nouvelle-region-2"
+        }
+      ]
+    },
+    "grotte-de-l-ours": {
+      "nom": "grotte de l'ours",
+      "image": "Grotte De L'ours.png",
+      "description": "",
+      "points": [
+        {
+          "nom": "Sanctuaire de L'ours",
+          "type": "temple",
+          "x": 41.84,
+          "y": 53.13,
+          "description": "Sanctuaire sacrée de l'esprit de l'ours brun",
+          "lien": "nouvelle-carte",
+          "region": "nouvelle-region-3"
         }
       ]
     }
