@@ -1,5 +1,4 @@
-/* Bestiaire du site — fichier généré par l'éditeur.
-   Envoyez-le à la racine du dépôt GitHub sous le nom exact : bestiaire.js */
+/* Bestiaire — publié depuis le site par le bouton soleil. */
 window.BESTIAIRE = {
   "entites": [
     {
@@ -104,6 +103,20 @@ window.BESTIAIRE = {
       },
       "description": "Kitsune De Lumière il est Sage et as de formidable talent de guérison.\n\nplus proche d'idal que des entités humanoïdes il en demeure pas moins protecteur envers le sanctuaire",
       "habitat": "Foret Automnal"
+    },
+    {
+      "nom": "Nissira",
+      "image": "1000352309.jpg",
+      "espece": "Spectre Néantique Mineur",
+      "famille": "Spectre",
+      "element": "Tous",
+      "astre": "soleil",
+      "evolution": {
+        "nom": "Forme mineur",
+        "stade": 1
+      },
+      "description": "Une entitée sombre et malsaine capable de ravager une region entiere DANGER ELEVER",
+      "habitat": "Foret d’obsidienne"
     }
   ]
 };
