@@ -1,5 +1,4 @@
-/* Cartes du site — fichier généré par l'éditeur de cartographie.
-   Envoyez-le à la racine du dépôt GitHub, à côté de cartographie.html. */
+/* Cartographie — publié depuis le site par le bouton soleil. */
 window.CARTES = {
   "depart": "nouvelle-carte",
   "cartes": {
@@ -59,7 +58,7 @@ window.CARTES = {
           "x": 11.74,
           "y": 28.29,
           "description": "Ruine Dans lequel avais étée sceller un spectre du néant source de la corruption dans la foret",
-          "lien": "",
+          "lien": "nouvelle-carte-2",
           "region": "nouvelle-region-4"
         }
       ]
@@ -102,6 +101,31 @@ window.CARTES = {
           "description": "Sanctuaire sacrée de l'esprit de l'ours brun",
           "lien": "nouvelle-carte",
           "region": "nouvelle-region-3"
+        }
+      ]
+    },
+    "nouvelle-carte-2": {
+      "nom": "Ruine d'obsidienne",
+      "image": "ruine d'obsidienne .jpg",
+      "description": "",
+      "points": [
+        {
+          "nom": "Vers L'Astral",
+          "type": "passage",
+          "x": 20.13,
+          "y": 42.55,
+          "description": "",
+          "lien": "nouvelle-carte",
+          "region": "nouvelle-region-4"
+        },
+        {
+          "nom": "Miroir Brisée Du Spectre",
+          "type": "danger",
+          "x": 40.55,
+          "y": 50.14,
+          "description": "",
+          "lien": "",
+          "region": "nouvelle-region-4"
         }
       ]
     }
