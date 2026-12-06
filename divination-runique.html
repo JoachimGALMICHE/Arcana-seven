@@ -527,12 +527,563 @@ footer {
   }
 }
 
+/* ==========================================================
+   Bestiaire — galerie & fiches d'entités
+   ========================================================== */
+.page.wide { max-width: 1320px; }
+.bst { margin: 0.5rem 0 1.5rem; --sun: #ffd84a; --moon: #b9c8ff; }
+
+.bst-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.bst-bar input, .bst-bar select {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.4rem 0.6rem;
+}
+.bst-bar input { flex: 1 1 220px; }
+.bst-bar input:focus, .bst-bar select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 8px var(--accent-soft); }
+.bst-bar select option { background: #120a1c; }
+.bst-astre { display: flex; border: 1px solid var(--accent-soft); }
+.bst-astre button {
+  background: none;
+  border: 0;
+  color: var(--text-dim);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+.bst-astre button + button { border-left: 1px solid var(--accent-soft); }
+.bst-astre button.on { color: #120a1c; background: var(--accent); }
+.bst-astre button[data-astre="soleil"].on { background: var(--sun); }
+.bst-astre button[data-astre="lunaire"].on { background: var(--moon); }
+.bst-new {
+  background: var(--accent);
+  color: #120a1c;
+  border: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 14px var(--accent-soft);
+}
+.bst-count { color: var(--text-dim); font-style: italic; font-size: 0.98rem; margin-bottom: 0.8rem; }
+
+/* Grille */
+.bst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+.bst-card {
+  --ac: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: linear-gradient(160deg, rgba(30, 18, 40, 0.85), rgba(10, 6, 16, 0.85));
+  border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent);
+  color: var(--text);
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.bst-card.soleil { --ac: var(--sun); }
+.bst-card.lunaire { --ac: var(--moon); }
+.bst-card:hover, .bst-card:focus-visible {
+  outline: none;
+  transform: translateY(-3px);
+  border-color: var(--ac);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--ac) 35%, transparent);
+}
+.bst-img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 65%), #07040c;
+  border-bottom: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+}
+.bst-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.bst-card:hover .bst-img img { transform: scale(1.05); }
+.bst-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bst-ph svg { width: 46%; overflow: visible; filter: drop-shadow(0 0 8px var(--ac)); animation: phPulse 3.4s ease-in-out infinite; }
+.bst-ph polygon { fill: color-mix(in srgb, var(--ac) 10%, transparent); stroke: var(--ac); stroke-width: 1.2; }
+.bst-ph text { fill: var(--ac); font-family: "Cinzel", Georgia, serif; font-size: 22px; text-anchor: middle; dominant-baseline: central; }
+@keyframes phPulse { 0%,100% { filter: drop-shadow(0 0 4px var(--ac)); } 50% { filter: drop-shadow(0 0 14px var(--ac)); } }
+
+.astre-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ac);
+  background: rgba(8, 5, 14, 0.85);
+  border: 1px solid var(--ac);
+  padding: 0.1rem 0.5rem;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ac) 40%, transparent);
+}
+.bst-body { padding: 0.8rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.bst-body h3 { font-size: 1.05rem; color: var(--ac); text-shadow: 0 0 8px color-mix(in srgb, var(--ac) 40%, transparent); }
+.bst-sub { color: var(--text-dim); font-size: 0.98rem; font-style: italic; }
+.bst-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; align-items: center; }
+.bst-tag {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--accent-soft);
+  color: var(--accent);
+  padding: 0 0.45rem;
+}
+.stade { display: inline-flex; gap: 2px; align-items: center; }
+.stade i {
+  width: 9px; height: 10px;
+  background: color-mix(in srgb, var(--ac) 18%, transparent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.stade i.on { background: var(--ac); box-shadow: 0 0 6px var(--ac); }
+.bst-empty { grid-column: 1 / -1; text-align: center; color: var(--text-dim); font-style: italic; padding: 2rem; }
+
+/* Fiche & formulaire (dialog) */
+.bst-dialog {
+  --ac: var(--accent);
+  border: 1px solid var(--ac);
+  background: linear-gradient(160deg, #1b1027, #08050d);
+  color: var(--text);
+  padding: 0;
+  width: min(940px, 94vw);
+  max-height: 90vh;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--ac) 30%, transparent), 0 0 120px rgba(0,0,0,0.8);
+}
+.bst-dialog.soleil { --ac: var(--sun, #ffd84a); }
+.bst-dialog.lunaire { --ac: var(--moon, #b9c8ff); }
+.bst-dialog::backdrop { background: rgba(3, 2, 6, 0.78); backdrop-filter: blur(3px); }
+.bst-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  z-index: 2;
+  background: rgba(8,5,14,0.8);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  width: 34px; height: 34px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.bst-close:hover { border-color: var(--ac); color: var(--ac); }
+.fiche { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.fiche .bst-img { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); }
+.fiche .bst-img img { object-fit: contain; max-height: 90vh; background: #07040c; }
+.fiche-txt { padding: 1.6rem 1.8rem 1.8rem; overflow-y: auto; max-height: 90vh; }
+.fiche-txt h2 { color: var(--ac); font-size: 1.7rem; text-shadow: 0 0 12px color-mix(in srgb, var(--ac) 50%, transparent); margin-right: 2rem; }
+.fiche-txt .astre-badge { position: static; margin: 0.3rem 0 1rem; }
+.fiche-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.fiche-table th, .fiche-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid rgba(255, 220, 150, 0.1); text-align: left; vertical-align: top; }
+.fiche-table th { font-family: "Cinzel", Georgia, serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-dim); font-weight: 600; width: 38%; }
+.fiche-txt h4 { font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.14em; color: var(--ac); margin: 1.1rem 0 0.3rem; }
+.fiche-txt p { margin: 0.3rem 0; }
+.fiche-actions { display: flex; gap: 0.5rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.fiche-actions button, .bst-form .row button {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255, 220, 150, 0.25);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.fiche-actions button:hover, .bst-form .row button:hover { border-color: var(--ac); }
+button.danger { color: #ff7b93 !important; border-color: rgba(255, 45, 85, 0.4) !important; }
+button.primary { background: var(--accent) !important; color: #120a1c !important; border: 0 !important; font-weight: 600; }
+.fiche-nav { display: flex; justify-content: space-between; margin-top: 1rem; }
+.fiche-nav button { background: none; border: 0; color: var(--text-dim); cursor: pointer; font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.06em; }
+.fiche-nav button:hover { color: var(--ac); }
+
+.bst-form { padding: 1.5rem 1.8rem; overflow-y: auto; max-height: 90vh; }
+.bst-form h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 0.8rem; }
+.bst-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.bst-form label { display: block; font-size: 0.92rem; color: var(--text-dim); margin: 0.45rem 0; }
+.bst-form input:not([type=checkbox]):not([type=radio]), .bst-form select, .bst-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.15rem;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,220,150,0.2);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.5rem;
+}
+.bst-form input[type=file] { display: none !important; }
+.bst-form textarea { resize: vertical; }
+.bst-form input:focus, .bst-form select:focus, .bst-form textarea:focus { outline: none; border-color: var(--accent); }
+.bst-form fieldset { border: 1px solid var(--accent-soft); padding: 0.4rem 0.9rem 0.7rem; margin: 0.7rem 0; }
+.bst-form legend { font-family: "Cinzel", Georgia, serif; font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); padding: 0 0.4rem; }
+.bst-form .check { display: flex; gap: 0.5rem; align-items: center; color: var(--text); }
+.bst-form .radios { display: flex; gap: 1.2rem; margin-top: 0.2rem; color: var(--text); }
+.bst-form .radios label { display: flex; gap: 0.35rem; align-items: center; margin: 0; color: var(--text); }
+.bst-form .imgpick { display: flex; gap: 1rem; align-items: center; }
+.bst-form .imgpick .thumb { width: 84px; height: 105px; flex: none; position: relative; border: 1px solid var(--accent-soft); background: #07040c; overflow: hidden; }
+.bst-form .imgpick .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bst-form .imgpick .file-btn { display: inline-block; color: var(--accent); border: 1px solid var(--accent-soft); padding: 0.3rem 0.7rem; cursor: pointer; margin: 0; }
+.bst-form .row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.bst-form .req { color: var(--accent); }
+
+.bst-pub { margin-top: 1.5rem; text-align: center; }
+
+@media (max-width: 760px) {
+  .fiche { grid-template-columns: 1fr; }
+  .fiche .bst-img { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); }
+  .fiche-txt { max-height: none; }
+  .bst-dialog { max-height: 94vh; overflow-y: auto; }
+  .bst-form .grid2 { grid-template-columns: 1fr; }
+  .bst-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.7rem; }
+}
+
+.carto-editlink {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.carto-editlink a { color: var(--text-dim); text-decoration: none; opacity: 0.6; }
+.carto-editlink a:hover { opacity: 1; color: var(--accent); }
+
+
+/* Bandeau brouillon */
+.carto-draft {
+  border: 1px solid #ffd46b;
+  background: rgba(255, 212, 107, 0.08);
+  box-shadow: 0 0 14px rgba(255, 212, 107, 0.2);
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.carto-draft strong { color: #ffd46b; font-family: "Cinzel", Georgia, serif; font-weight: 600; letter-spacing: 0.03em; }
+.carto-draft code { font-size: 0.85rem; color: #fff1c4; background: rgba(0,0,0,0.4); padding: 0 0.3rem; }
+.carto-draft button {
+  background: #ffd46b; color: #120a1c; border: 0; padding: 0.2rem 0.7rem;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; cursor: pointer; margin: 0 0.2rem;
+}
+.carto-draft a { color: #ffd46b; }
+
+/* Correctifs : centrage de la fenêtre et image au-dessus du motif */
+.bst-dialog { margin: auto; }
+.bst-img img { position: relative; z-index: 1; }
+.bst-img .astre-badge { z-index: 2; }
+
+/* ==========================================================
+   Divination runique & Futhark ancien
+   ========================================================== */
+
+/* ---------- Tirage ---------- */
+.div { margin: 0.5rem 0 1.5rem; }
+.div-controls { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+.div-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.div-tabs button {
+  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  min-width: 130px;
+  padding: 0.55rem 1rem;
+  background: rgba(8, 5, 14, 0.7);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-family: "Cinzel", Georgia, serif;
+  transition: all 0.3s;
+}
+.div-tabs button b { font-size: 1.5rem; color: var(--accent); line-height: 1.1; text-shadow: 0 0 8px var(--accent-soft); }
+.div-tabs button span { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--text-dim); }
+.div-tabs button:hover { border-color: var(--accent); }
+.div-tabs button.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); box-shadow: 0 0 18px var(--accent-soft); }
+.div-tabs button.on span { color: var(--text); }
+.div-q { width: min(560px, 100%); }
+.div-q input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  padding: 0.5rem 0.8rem;
+  text-align: center;
+}
+.div-q input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px var(--accent-soft); }
+.div-intro { text-align: center; max-width: 680px; margin: 0 auto; }
+.div-intro h2 { color: var(--accent); font-size: 1.5rem; text-shadow: 0 0 10px var(--accent-soft); }
+.div-intro p { color: var(--text-dim); font-style: italic; }
+.div-qshow { text-align: center; color: var(--text); margin-top: 0.4rem; }
+.div-qshow em { color: #dfe6ff; }
+.div-buttons { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+.div-buttons button {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 1.6rem;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  background: rgba(8, 5, 14, 0.7);
+  color: var(--accent);
+  transition: all 0.3s;
+}
+.div-buttons button.main { background: var(--accent); color: #0b0716; box-shadow: 0 0 20px var(--accent-soft); }
+.div-buttons button:hover { box-shadow: 0 0 26px var(--accent); }
+
+.div-stage {
+  position: relative;
+  width: 100%;
+  margin: 0.5rem auto 1rem;
+  --sw: clamp(58px, 9vw, 92px);
+}
+.div-stage.n7 { width: min(680px, 100%); aspect-ratio: 1 / 1; }
+.div-stage.n5 { width: min(720px, 100%); }
+.div-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.div-lines line { stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.div-lines .outer { stroke: rgba(160, 185, 255, 0.45); stroke-width: 1.4; }
+.div-lines .inner { stroke: rgba(160, 185, 255, 0.16); stroke-width: 1; }
+.div-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, rgba(140, 170, 255, 0.35), transparent 70%);
+  color: #dfe6ff; font-size: 1.6rem;
+  text-shadow: 0 0 12px #8fa8ff;
+  animation: sunPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.stone {
+  position: absolute;
+  width: var(--sw);
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--pc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 600px;
+}
+.stone:disabled { cursor: default; }
+.stone-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 72 / 124;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(.3, 1.4, .5, 1);
+}
+.stone.revealed .stone-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.front { transform: rotateY(180deg); }
+.face polygon { stroke: var(--pc); stroke-width: 1.6; }
+.face.back polygon { fill: #0b0716; stroke-opacity: 0.75; }
+.face.back .sig { fill: none; stroke: var(--pc); stroke-width: 1.2; opacity: 0.45; }
+.face.front polygon { fill: color-mix(in srgb, var(--pc) 14%, #0b0716); }
+.rune-glyph path { fill: none; stroke: #ffffff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.stone.revealed .face.front { filter: drop-shadow(0 0 6px var(--pc)) drop-shadow(0 0 18px var(--pc)); animation: runeGlow 3s ease-in-out infinite; }
+.stone.revealed .rune-glyph { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--pc)); }
+@keyframes runeGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px var(--pc)) drop-shadow(0 0 12px var(--pc)); }
+  50%      { filter: drop-shadow(0 0 9px var(--pc)) drop-shadow(0 0 26px var(--pc)); }
+}
+.stone.placed:not(.revealed):hover .stone-inner { transform: translateY(-4px) rotateY(12deg); }
+.stone.placed:not(.revealed) .face.back { filter: drop-shadow(0 0 5px var(--pc)); }
+.stone.empty .face.back polygon { fill: none; stroke-dasharray: 4 5; stroke-opacity: 0.55; }
+.stone.empty .face.back .sig { opacity: 0.15; }
+.dealing .stone.placed { animation: deal 0.6s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: var(--d); }
+@keyframes deal {
+  from { opacity: 0; transform: translate(-50%, -110%) scale(0.6); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.stone-num {
+  position: absolute;
+  top: -6px; left: -6px;
+  z-index: 2;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #0b0716;
+  border: 1px solid var(--pc);
+  color: var(--pc);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72rem;
+  line-height: 20px;
+  text-align: center;
+}
+.stone-label {
+  margin-top: 0.35rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--pc);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(0,0,0,0.9);
+  display: flex; flex-direction: column; align-items: center;
+}
+.stone-label b { color: #fff; font-weight: 600; font-size: 0.8rem; text-shadow: 0 0 8px var(--pc); }
+
+/* Lectures */
+.div-readings { list-style: none; display: grid; gap: 0.9rem; margin: 1rem 0 0; padding: 0; }
+.div-readings li {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(160deg, rgba(20, 16, 40, 0.8), rgba(8, 6, 16, 0.85));
+  border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent);
+  border-left: 3px solid var(--pc);
+}
+.rd-num {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--pc); color: var(--pc);
+  font-family: "Cinzel", Georgia, serif; text-align: center; line-height: 30px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 40%, transparent);
+}
+.rd-body { flex: 1; min-width: 0; }
+.rd-body h3 { color: var(--pc); font-size: 1.05rem; }
+.rd-cristal { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; letter-spacing: 0; color: var(--text-dim); font-weight: 400; }
+.rd-place { color: var(--text-dim); font-style: italic; margin: 0.1rem 0 0.4rem; }
+.rd-wait { color: var(--text-dim); font-size: 0.98rem; opacity: 0.75; }
+.rd-rune { display: flex; gap: 1rem; align-items: flex-start; padding-top: 0.5rem; border-top: 1px solid color-mix(in srgb, var(--pc) 20%, transparent); animation: fadeUp 0.5s ease both; }
+.rd-rune > svg { width: 44px; height: 76px; flex: none; overflow: visible; }
+.rd-rune > svg path, .fut-glyph path, .mini path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-rune > svg { filter: drop-shadow(0 0 4px var(--pc)) drop-shadow(0 0 10px var(--pc)); }
+.rd-rune h4 { font-size: 1.15rem; color: #fff; }
+.rd-sens { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; color: var(--text-dim); letter-spacing: 0; }
+.rd-orient {
+  display: inline-block;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.68rem; letter-spacing: 0.1em;
+  border: 1px solid var(--pc); color: var(--pc); padding: 0 0.45rem; margin: 0.2rem 0;
+}
+.rd-orient.rev { border-color: #ff4d6d; color: #ff8fa3; }
+.rd-mots { font-family: "Cinzel", Georgia, serif; font-size: 0.74rem; letter-spacing: 0.08em; color: var(--accent); margin: 0.2rem 0 0.3rem; text-transform: uppercase; }
+.rd-link { display: inline-block; margin-top: 0.3rem; font-size: 0.95rem; color: var(--accent); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.div-futhark-link { text-align: center; margin: 1.8rem 0 0.5rem; }
+.div-futhark-link a {
+  display: inline-block;
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.7rem 1.6rem;
+  box-shadow: 0 0 16px var(--accent-soft);
+  transition: box-shadow 0.3s;
+}
+.div-futhark-link a:hover { box-shadow: 0 0 28px var(--accent); }
+
+/* ---------- Futhark ---------- */
+.fut-bar { display: flex; justify-content: center; margin-bottom: 1rem; }
+.fut-bar input {
+  width: min(520px, 100%);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  padding: 0.45rem 0.8rem;
+}
+.fut-bar input:focus { outline: none; border-color: var(--accent); }
+.aett { margin: 1.6rem 0 2rem; }
+.aett header { text-align: center; margin-bottom: 1rem; }
+.aett h2 { color: var(--accent); font-size: 1.4rem; text-shadow: 0 0 10px var(--accent-soft); }
+.aett header p { color: var(--text-dim); font-style: italic; max-width: 620px; margin: 0.2rem auto 0; }
+.fut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.9rem; }
+.fut-tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  padding: 1rem 0.7rem 0.9rem;
+  background: linear-gradient(160deg, rgba(20, 16, 40, 0.85), rgba(8, 6, 16, 0.85));
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.fut-tile:hover, .fut-tile:focus-visible { outline: none; transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 0 20px var(--accent-soft); }
+.fut-num { position: absolute; top: 6px; left: 10px; font-family: "Cinzel", Georgia, serif; font-size: 0.68rem; color: var(--text-dim); }
+.fut-glyph { width: 40px; height: 68px; overflow: visible; filter: drop-shadow(0 0 4px var(--accent)) drop-shadow(0 0 10px var(--accent)); transition: filter 0.3s; }
+.fut-tile:hover .fut-glyph { filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 20px var(--accent)); }
+.fut-tile h3 { font-size: 1rem; color: var(--accent); margin-top: 0.3rem; }
+.fut-sens { font-style: italic; color: var(--text-dim); font-size: 0.95rem; text-align: center; line-height: 1.25; }
+.fut-mots { font-family: "Cinzel", Georgia, serif; font-size: 0.62rem; letter-spacing: 0.06em; color: var(--text-dim); text-transform: uppercase; text-align: center; margin-top: 0.2rem; }
+
+.fut-dialog { --ac: var(--accent); }
+.fut-fiche { display: grid; grid-template-columns: 240px 1fr; }
+.fut-big {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), #07050e;
+  border-right: 1px solid var(--accent-soft);
+  padding: 2rem 1rem;
+}
+.fut-glyph.big { width: 110px; height: 190px; animation: runeGlowA 3.2s ease-in-out infinite; }
+.fut-glyph.big path { stroke-width: 2; }
+@keyframes runeGlowA {
+  0%, 100% { filter: drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent)); }
+  50%      { filter: drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 32px var(--accent)); }
+}
+.fut-son { font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--text-dim); }
+.fut-txt { padding: 1.6rem 1.8rem; max-height: 90vh; overflow-y: auto; }
+.fut-aett { font-family: "Cinzel", Georgia, serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-dim); }
+.fut-txt h2 { color: var(--accent); font-size: 2rem; text-shadow: 0 0 12px var(--accent-soft); margin-right: 2rem; }
+.fut-sens-l { font-style: italic; color: var(--text-dim); font-size: 1.15rem; margin-top: -0.2rem; }
+.fut-txt h4 { font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.14em; color: var(--accent); margin: 1rem 0 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+.fut-txt h4.rev { color: #ff8fa3; }
+.fut-txt h4 .mini { width: 12px; height: 20px; }
+.fut-txt h4 .mini path { stroke: #ff8fa3; stroke-width: 3; }
+.fut-note { font-size: 0.95rem; color: var(--text-dim); font-style: italic; }
+
+@media (max-width: 700px) {
+  .div-tabs button { min-width: 0; flex: 1 1 40%; }
+  .div-stage { --sw: 54px; }
+  .stone-label { font-size: 0.6rem; white-space: normal; max-width: 90px; }
+  .stone-label b { font-size: 0.7rem; }
+  .div-readings li { padding: 0.8rem; gap: 0.6rem; }
+  .fut-fiche { grid-template-columns: 1fr; }
+  .fut-big { border-right: 0; border-bottom: 1px solid var(--accent-soft); padding: 1.2rem; }
+  .fut-glyph.big { width: 70px; height: 120px; }
+  .fut-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+/* Futhark : 8 runes par famille → 4 par ligne */
+.fut-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 900px; margin: 0 auto; }
+@media (max-width: 700px) {
+  .fut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .div-stage.n7 { --sw: 44px; }
+  .div-stage.n7 .stone-label { font-size: 0.55rem; }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
 <body style="--accent:#4d7bff;--accent-soft:rgba(77,123,255,0.2)">
 <canvas id="starfield"></canvas>
-<div class="page">
+<div class="page wide">
   <nav class="topnav">
     <a class="home-link" href="index.html">⬡ Les Sept Cristaux</a>
     <ul class="mini-crystals"><li><a href="priere.html" style="--c:#ffd84a" title="Prière et Invocation" aria-label="Prière et Invocation"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="sorts.html" style="--c:#ff8a1f" title="Sorts" aria-label="Sorts"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="bestiaire.html" style="--c:#4dff9a" title="Bestiaire et Entités" aria-label="Bestiaire et Entités"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="cartographie.html" style="--c:#3fd2ff" title="Cartographie" aria-label="Cartographie"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="malediction.html" style="--c:#ff2d55" title="Malédiction et Affliction" aria-label="Malédiction et Affliction"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="divination-runique.html" class="active" style="--c:#4d7bff" title="Divination Runique" aria-label="Divination Runique"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li><li><a href="scellage.html" style="--c:#c15cff" title="Magie et Technique de Scellage" aria-label="Magie et Technique de Scellage"><svg viewBox="-17 -30 34 60"><polygon points="0.0,-56.0 15.0,-28.0 15.0,28.0 0.0,56.0 -15.0,28.0 -15.0,-28.0"/></svg></a></li></ul>
@@ -555,9 +1106,30 @@ footer {
   </header>
 
 
-  <ul class="toc"><li><a href="#principes">Principes de Lecture</a></li><li><a href="#runes">Runes Principales</a></li><li><a href="#tirages">Tirages</a></li></ul>
+  <section class="div" id="div" aria-label="Tirage des runes">
+    <div class="div-controls">
+      <div class="div-tabs" role="group" aria-label="Nombre de runes">
+        <button type="button" data-n="1" aria-pressed="false"><b>1</b><span>La Rune d'Odin</span></button>
+        <button type="button" data-n="3" aria-pressed="true" class="on"><b>3</b><span>Les Trois Nornes</span></button>
+        <button type="button" data-n="5" aria-pressed="false"><b>5</b><span>La Croix des Runes</span></button>
+        <button type="button" data-n="7" aria-pressed="false"><b>7</b><span>Les Sept Cristaux</span></button>
+      </div>
+      <div class="div-intro"><h2 id="divTitle"></h2><p id="divDesc"></p></div>
+      <div class="div-q"><input id="divQuestion" type="text" placeholder="Votre question (facultatif)…" aria-label="Votre question"></div>
+      <div class="div-buttons">
+        <button type="button" class="main" id="divDraw">Tirer les runes</button>
+        <button type="button" id="divAll" hidden>Révéler toutes les runes</button>
+      </div>
+      <p class="div-qshow" id="divQShow" hidden></p>
+    </div>
+    <div class="div-stage" id="divStage"></div>
+    <ol class="div-readings" id="divReadings"></ol>
+    <p class="div-futhark-link"><a href="futhark.html">⬡ Le Futhark ancien : signification des 24 runes →</a></p>
+  </section>
 
-  <section class="card" id="principes"><h2>Principes de Lecture</h2><p>Chaque rune porte une idée, une force et une ombre. Lue à l’endroit, elle montre sa force ; renversée, elle révèle son ombre. Le sens final dépend toujours de la question posée.</p></section><div class="divider"><span>ᛉ</span></div><section class="card" id="runes"><h2>Runes Principales</h2><div class="grid"><div class="tile"><span class="tile-sym">ᚠ</span><span class="tag">Fehu</span><h3>Richesse</h3><p>Abondance, réussite, énergie en mouvement.</p></div><div class="tile"><span class="tile-sym">ᚢ</span><span class="tag">Uruz</span><h3>Force</h3><p>Vitalité, courage, santé retrouvée.</p></div><div class="tile"><span class="tile-sym">ᚦ</span><span class="tag">Thurisaz</span><h3>Épreuve</h3><p>Obstacle, protection, conflit nécessaire.</p></div><div class="tile"><span class="tile-sym">ᚨ</span><span class="tag">Ansuz</span><h3>Message</h3><p>Parole divine, conseil, inspiration.</p></div><div class="tile"><span class="tile-sym">ᛉ</span><span class="tag">Algiz</span><h3>Protection</h3><p>Bouclier, présence bienveillante, éveil.</p></div><div class="tile"><span class="tile-sym">ᛊ</span><span class="tag">Sowilo</span><h3>Soleil</h3><p>Victoire, clarté, lumière sur le chemin.</p></div><div class="tile"><span class="tile-sym">ᛟ</span><span class="tag">Othala</span><h3>Héritage</h3><p>Racines, foyer, savoir transmis.</p></div><div class="tile"><span class="tile-sym">ᛞ</span><span class="tag">Dagaz</span><h3>Aube</h3><p>Transformation, renouveau, percée.</p></div></div></section><div class="divider"><span>ᛉ</span></div><section class="card" id="tirages"><h2>Tirages</h2><h3>Tirage à une rune</h3><p>Pour une réponse rapide ou un conseil du jour.</p><h3>Tirage des Trois Soleils</h3><p>Passé, présent, devenir — les trois runes sont posées de gauche à droite.</p><h3>Tirage des Sept Cristaux</h3><p>Sept runes disposées en cercle, chacune lue selon le domaine du cristal qu’elle occupe.</p></section>
+  
+
+  
 
   <nav class="pager"><a href="malediction.html">← Malédiction et Affliction</a><a href="scellage.html">Magie et Technique de Scellage →</a></nav>
 </div>
@@ -659,6 +1231,371 @@ footer {
   window.addEventListener("resize", resize);
   resize();
   draw();
+})();
+
+</script>
+<script>
+/* ==========================================================
+   Le Futhark ancien — 24 runes
+   Tracés dessinés en SVG (aucune police runique nécessaire).
+   renverse: null → rune symétrique, qui ne peut pas être renversée.
+   ========================================================== */
+window.FUTHARK = {
+  aetts: [
+    { id: "freyr",    nom: "L'Ætt de Freyr",    desc: "La première famille : la vie matérielle, la création, les forces qui font naître et grandir." },
+    { id: "heimdall", nom: "L'Ætt de Heimdall", desc: "La deuxième famille, aussi appelée Ætt de Hagal : les épreuves, le destin, les forces qu'on ne contrôle pas." },
+    { id: "tyr",      nom: "L'Ætt de Tyr",      desc: "La troisième famille : l'humain, ses liens, son honneur et ce qu'il transmet." },
+  ],
+  runes: [
+    { id: "fehu", nom: "Fehu", son: "F", aett: "freyr", sens: "Le bétail, la richesse",
+      trace: "M-4,-20 V20 M-4,-11 L8,-19 M-4,-1 L8,-9",
+      mots: ["abondance", "prospérité", "énergie", "gain"],
+      endroit: "Richesse acquise ou à venir, réussite matérielle, énergie créatrice qui circule. Ce qui est gagné doit circuler pour rester.",
+      renverse: "Perte ou gaspillage, avidité, énergie bloquée. Prenez garde à ce que vous possédez… ou à ce qui vous possède.",
+      assoc: "Freyr et Freyja" },
+    { id: "uruz", nom: "Uruz", son: "U", aett: "freyr", sens: "L'aurochs",
+      trace: "M-7,20 V-20 L7,-8 V20",
+      mots: ["force", "vitalité", "santé", "endurance"],
+      endroit: "Force brute et vitalité, santé retrouvée, courage d'affronter un changement. Une énergie sauvage à canaliser.",
+      renverse: "Faiblesse, maladie, force mal dirigée ou violence. Une occasion qui file faute d'élan.",
+      assoc: "L'aurochs, la terre sauvage" },
+    { id: "thurisaz", nom: "Thurisaz", son: "Th", aett: "freyr", sens: "Le géant, l'épine",
+      trace: "M-5,-20 V20 M-5,-9 L6,0 L-5,9",
+      mots: ["protection", "défense", "conflit", "réflexion"],
+      endroit: "Force défensive, obstacle qui protège, seuil à franchir. Réfléchir avant d'agir : la décision mérite d'être pesée.",
+      renverse: "Danger, impulsivité, trahison, décision hâtive. Ne forcez pas le passage.",
+      assoc: "Thor et les géants (thurses)" },
+    { id: "ansuz", nom: "Ansuz", son: "A", aett: "freyr", sens: "Le dieu, la bouche",
+      trace: "M-5,-20 V20 M-5,-20 L7,-11 M-5,-8 L7,1",
+      mots: ["message", "sagesse", "parole", "inspiration"],
+      endroit: "Message ou conseil important, sagesse transmise, parole juste. Le moment d'écouter — et de bien parler.",
+      renverse: "Malentendu, mensonge, manipulation, mauvais conseil. Méfiez-vous des belles paroles.",
+      assoc: "Odin" },
+    { id: "raidho", nom: "Raidho", son: "R", aett: "freyr", sens: "La chevauchée, le voyage",
+      trace: "M-6,20 V-20 L6,-12 L-6,-3 L6,20",
+      mots: ["voyage", "chemin", "rythme", "juste ordre"],
+      endroit: "Voyage, déplacement ou évolution. Vous êtes sur le bon chemin ; la décision prise est juste.",
+      renverse: "Retard, voyage contrarié, direction perdue, rigidité. Le chemin doit être repensé.",
+      assoc: "Le chariot du soleil" },
+    { id: "kenaz", nom: "Kenaz", son: "K", aett: "freyr", sens: "La torche",
+      trace: "M6,-13 L-6,0 L6,13",
+      mots: ["lumière", "connaissance", "créativité", "révélation"],
+      endroit: "Clarté, inspiration, talent créatif, compréhension soudaine. Le feu de la forge qui transforme la matière.",
+      renverse: "Obscurité, perte d'inspiration, fin d'un projet ou d'une relation, vérité encore cachée.",
+      assoc: "Le feu de la forge" },
+    { id: "gebo", nom: "Gebo", son: "G", aett: "freyr", sens: "Le don",
+      trace: "M-9,-16 L9,16 M9,-16 L-9,16",
+      mots: ["échange", "alliance", "générosité", "équilibre"],
+      endroit: "Don, alliance, union, échange équilibré. Ce qui est donné revient ; un lien se noue.",
+      renverse: null,
+      ombre: "Dépendance, dette, sacrifice excessif : un échange qui ne va que dans un sens.",
+      assoc: "Odin, les serments" },
+    { id: "wunjo", nom: "Wunjo", son: "W", aett: "freyr", sens: "La joie",
+      trace: "M-5,20 V-20 L6,-11 L-5,-2",
+      mots: ["joie", "harmonie", "réussite", "communauté"],
+      endroit: "Joie, bien-être, harmonie dans le groupe, souhait exaucé. Le travail porte ses fruits.",
+      renverse: "Tristesse, isolement, conflit au sein du groupe. La joie est différée, pas perdue.",
+      assoc: "La bannière du clan" },
+
+    { id: "hagalaz", nom: "Hagalaz", son: "H", aett: "heimdall", sens: "La grêle",
+      trace: "M-7,-20 V20 M7,-20 V20 M-7,-6 L7,6",
+      mots: ["perturbation", "épreuve", "nature", "transformation"],
+      endroit: "Événement imprévu et inévitable. L'épreuve détruit pour permettre de reconstruire, plus solide.",
+      renverse: null,
+      ombre: "Catastrophe subie, stagnation après la crise, refus du changement.",
+      assoc: "La grêle, graine de glace" },
+    { id: "naudhiz", nom: "Naudhiz", son: "N", aett: "heimdall", sens: "Le besoin, la nécessité",
+      trace: "M0,-20 V20 M-7,-6 L7,6",
+      mots: ["besoin", "contrainte", "patience", "résilience"],
+      endroit: "Manque ou contrainte qui oblige à se dépasser. Patience et endurance : faites avec ce que vous avez.",
+      renverse: null,
+      ombre: "Privation, désir inassouvi, angoisse ; le besoin qui gouverne tout.",
+      assoc: "Les Nornes, le feu de détresse" },
+    { id: "isa", nom: "Isa", son: "I", aett: "heimdall", sens: "La glace",
+      trace: "M0,-20 V20",
+      mots: ["immobilité", "attente", "concentration", "gel"],
+      endroit: "Pause, situation figée, temps de réflexion. Ne forcez rien : la glace fondra en son temps.",
+      renverse: null,
+      ombre: "Blocage, froideur, isolement, égoïsme.",
+      assoc: "La glace primordiale" },
+    { id: "jera", nom: "Jera", son: "J (Y)", aett: "heimdall", sens: "L'année, la récolte",
+      trace: "M-2,-14 L-9,-4 L-2,6 M2,-6 L9,4 L2,14",
+      mots: ["cycle", "récolte", "patience", "juste retour"],
+      endroit: "Récolte de ce qui a été semé, cycle qui s'achève, résultat juste au bon moment.",
+      renverse: null,
+      ombre: "Mauvais moment, récolte maigre, impatience qui gâche le fruit.",
+      assoc: "La roue des saisons" },
+    { id: "eihwaz", nom: "Eihwaz", son: "Ei", aett: "heimdall", sens: "L'if",
+      trace: "M0,-20 V20 M0,-20 L7,-13 M0,20 L-7,13",
+      mots: ["endurance", "protection", "passage", "transformation"],
+      endroit: "Endurance, fiabilité, protection. Un passage entre deux états : tenez bon, l'arbre ne rompt pas.",
+      renverse: null,
+      ombre: "Confusion, faiblesse face à l'épreuve, peur de la fin.",
+      assoc: "Yggdrasil, l'arbre-monde" },
+    { id: "perthro", nom: "Perthro", son: "P", aett: "heimdall", sens: "Le cornet à dés, le mystère",
+      trace: "M-6,-20 V20 M-6,-14 L3,-6 L8,-14 M-6,14 L3,6 L8,14",
+      mots: ["destin", "secret", "hasard", "initiation"],
+      endroit: "Mystère, chance, secret qui se révèle, part du destin. Une connaissance cachée attend d'être trouvée.",
+      renverse: "Secret mal gardé, mauvaise surprise, stagnation, perte de foi.",
+      assoc: "Les Nornes, Frigg" },
+    { id: "algiz", nom: "Algiz", son: "Z", aett: "heimdall", sens: "L'élan, la protection",
+      trace: "M0,20 V-20 M0,-5 L-9,-17 M0,-5 L9,-17",
+      mots: ["protection", "bouclier", "présence", "éveil"],
+      endroit: "Protection, défense, présence divine ou alliée. Écoutez votre instinct : il vous garde.",
+      renverse: "Vulnérabilité, danger caché, protection retirée. Prudence.",
+      assoc: "Heimdall, les Valkyries" },
+    { id: "sowilo", nom: "Sowilo", son: "S", aett: "heimdall", sens: "Le soleil",
+      trace: "M6,-18 L-6,-6 L6,6 L-6,18",
+      mots: ["victoire", "réussite", "énergie", "clarté"],
+      endroit: "Succès, vitalité, victoire, lumière sur le chemin. La force du soleil vous accompagne.",
+      renverse: null,
+      ombre: "Orgueil, épuisement, objectifs illusoires : se brûler à trop de lumière.",
+      assoc: "Sól, le soleil" },
+
+    { id: "tiwaz", nom: "Tiwaz", son: "T", aett: "tyr", sens: "Le dieu Tyr",
+      trace: "M0,-20 V20 M-9,-10 L0,-20 L9,-10",
+      mots: ["justice", "honneur", "courage", "sacrifice"],
+      endroit: "Victoire juste, courage, honneur. Un sacrifice consenti pour le bien commun.",
+      renverse: "Injustice, lâcheté, conflit perdu, énergie dispersée.",
+      assoc: "Tyr" },
+    { id: "berkano", nom: "Berkano", son: "B", aett: "tyr", sens: "Le bouleau",
+      trace: "M-6,-20 V20 M-6,-20 L6,-10 L-6,0 L6,10 L-6,20",
+      mots: ["naissance", "croissance", "fertilité", "renouveau"],
+      endroit: "Naissance, nouveau départ, croissance, soin maternel. Un projet qui grandit doucement.",
+      renverse: "Croissance bloquée, soucis familiaux, inquiétude, stérilité d'un projet.",
+      assoc: "Frigg, la déesse mère" },
+    { id: "ehwaz", nom: "Ehwaz", son: "E", aett: "tyr", sens: "Le cheval",
+      trace: "M-7,20 V-20 L0,-9 L7,-20 V20",
+      mots: ["mouvement", "confiance", "partenariat", "progrès"],
+      endroit: "Progrès, déplacement, collaboration loyale. Confiance mutuelle entre le cavalier et sa monture.",
+      renverse: "Désaccord, méfiance, changement contrarié, agitation sans but.",
+      assoc: "Sleipnir, le cheval d'Odin" },
+    { id: "mannaz", nom: "Mannaz", son: "M", aett: "tyr", sens: "L'humain",
+      trace: "M-7,20 V-20 L7,-5 M7,20 V-20 L-7,-5",
+      mots: ["humanité", "soi", "entraide", "intelligence"],
+      endroit: "Soi et les autres, entraide, conscience de sa place. Le moment de regarder en soi.",
+      renverse: "Isolement, égoïsme, illusion sur soi-même, adversaire parmi les proches.",
+      assoc: "Heimdall (Rígr), père des hommes" },
+    { id: "laguz", nom: "Laguz", son: "L", aett: "tyr", sens: "L'eau, le lac",
+      trace: "M-4,20 V-20 L7,-10",
+      mots: ["intuition", "émotions", "flux", "rêves"],
+      endroit: "Intuition, rêves, émotions. Laissez-vous porter par le courant ; l'eau guérit.",
+      renverse: "Confusion, peur, mauvais jugement ; se noyer dans ses émotions.",
+      assoc: "Njörd, les eaux" },
+    { id: "ingwaz", nom: "Ingwaz", son: "Ng", aett: "tyr", sens: "Le dieu Ing",
+      trace: "M0,-12 L8,0 L0,12 L-8,0 Z",
+      mots: ["gestation", "achèvement", "paix", "potentiel"],
+      endroit: "Fin d'une étape et repos fertile. Le potentiel est prêt à éclore ; paix du foyer.",
+      renverse: null,
+      ombre: "Impuissance, mouvement sans résultat, enfermement sur soi.",
+      assoc: "Ing (Freyr)" },
+    { id: "dagaz", nom: "Dagaz", son: "D", aett: "tyr", sens: "Le jour, l'aube",
+      trace: "M-8,-15 V15 L8,-15 V15 Z",
+      mots: ["éveil", "percée", "transformation", "espoir"],
+      endroit: "Aube, percée, transformation radicale et lumineuse. La clarté arrive d'un coup.",
+      renverse: null,
+      ombre: "Aveuglement, fin d'un cycle subie, désespoir avant l'aube.",
+      assoc: "Dagr, le jour" },
+    { id: "othala", nom: "Othala", son: "O", aett: "tyr", sens: "Le domaine ancestral",
+      trace: "M-8,-6 L0,-18 L8,-6 M8,-6 L-9,17 M-8,-6 L9,17",
+      mots: ["héritage", "foyer", "racines", "transmission"],
+      endroit: "Héritage, foyer, appartenance, valeurs transmises. Un bien durable, matériel ou spirituel.",
+      renverse: "Rupture avec ses racines, conflit familial, perte de biens, préjugés hérités.",
+      assoc: "Odin, les ancêtres" },
+  ],
+};
+
+</script>
+<script>
+/* ==========================================================
+   Divination runique — tirages à 1, 3, 5 et 7 runes
+   ========================================================== */
+(function () {
+  "use strict";
+  const root = document.getElementById("div");
+  if (!root || !window.FUTHARK) return;
+
+  const RUNES = window.FUTHARK.runes;
+  const CRISTAUX = ["#ffd84a", "#ff8a1f", "#4dff9a", "#3fd2ff", "#ff2d55", "#4d7bff", "#c15cff"];
+  const BLEU = "#4d7bff";
+
+  const TIRAGES = {
+    1: {
+      nom: "La Rune d'Odin",
+      desc: "Une seule rune, pour une réponse directe ou le conseil du jour. Concentrez-vous sur une question précise.",
+      hauteur: 300,
+      places: [
+        { nom: "Le Conseil", sens: "La réponse des runes à votre question, ou le conseil à suivre en ce moment.", x: 50, y: 45, c: BLEU },
+      ],
+    },
+    3: {
+      nom: "Les Trois Nornes",
+      desc: "Urd, Verdandi et Skuld tissent le destin au pied d'Yggdrasil. Ce tirage lit le passé, le présent et ce qui en découle.",
+      hauteur: 320,
+      places: [
+        { nom: "Urd — Ce qui a été", sens: "Le passé : les racines de la situation, ce qui l'a fait naître.", x: 20, y: 45, c: "#8fa8ff" },
+        { nom: "Verdandi — Ce qui est", sens: "Le présent : les forces en jeu en ce moment.", x: 50, y: 45, c: BLEU },
+        { nom: "Skuld — Ce qui doit être", sens: "L'avenir : l'issue probable si rien ne change.", x: 80, y: 45, c: "#c15cff" },
+      ],
+    },
+    5: {
+      nom: "La Croix des Runes",
+      desc: "Cinq runes en croix pour examiner une situation en profondeur : son cœur, d'où elle vient, où elle va, ce qui aide et ce qui freine.",
+      hauteur: 620,
+      places: [
+        { nom: "Le Cœur", sens: "La situation présente, ce qui est au centre de la question.", x: 50, y: 48, c: BLEU },
+        { nom: "Les Racines", sens: "Le passé et les influences qui ont mené jusqu'ici.", x: 17, y: 48, c: "#8fa8ff" },
+        { nom: "Le Devenir", sens: "L'évolution à venir, la direction que prennent les choses.", x: 83, y: 48, c: "#c15cff" },
+        { nom: "L'Appui", sens: "Ce qui aide : les forces favorables, les alliés, les ressources.", x: 50, y: 14, c: "#ffd84a" },
+        { nom: "L'Épreuve", sens: "L'obstacle à affronter, ce qui freine ou met à l'épreuve.", x: 50, y: 82, c: "#ff2d55" },
+      ],
+    },
+    7: {
+      nom: "Les Sept Cristaux",
+      desc: "Le grand tirage : une rune pour chacun des sept cristaux, disposées en cercle. Chaque emplacement éclaire un domaine de votre vie.",
+      hauteur: 0, // carré
+      places: [
+        { nom: "L'Esprit", cristal: "Prière", sens: "Ce que demande votre âme, la guidance des puissances qui veillent sur vous." },
+        { nom: "La Volonté", cristal: "Sorts", sens: "La force dont vous disposez, ce que vous maîtrisez et ce qu'il vous en coûte." },
+        { nom: "Les Autres", cristal: "Bestiaire", sens: "Les alliés et les adversaires, ceux qui croisent votre route." },
+        { nom: "Le Chemin", cristal: "Cartographie", sens: "La direction à prendre, le voyage à venir." },
+        { nom: "L'Ombre", cristal: "Malédiction", sens: "Ce qui ronge en secret, le danger caché, la peur à regarder en face." },
+        { nom: "Le Destin", cristal: "Divination", sens: "Ce que les Nornes ont tissé : l'issue du tirage." },
+        { nom: "Le Sceau", cristal: "Scellage", sens: "Ce qu'il faut protéger… ou refermer pour de bon." },
+      ].map((p, k) => {
+        const a = (-90 + (k * 360) / 7) * (Math.PI / 180);
+        return Object.assign(p, { x: 50 + 37 * Math.cos(a), y: 50 + 37 * Math.sin(a), c: CRISTAUX[k] });
+      }),
+    },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $("divStage"), readings = $("divReadings"), title = $("divTitle"), desc = $("divDesc"),
+        btnDraw = $("divDraw"), btnAll = $("divAll"), qInput = $("divQuestion"), qShow = $("divQShow");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let n = 3;
+  let tirage = null;   // [{rune, renversee, revelee}]
+
+  function rand(max) {
+    try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }
+    catch (e) { return Math.floor(Math.random() * max); }
+  }
+  function draw(k) {
+    const pool = RUNES.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = rand(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    return pool.slice(0, k).map((r) => ({ rune: r, renversee: r.renverse !== null && rand(2) === 1, revelee: false }));
+  }
+
+  const HEX = "0,-58 32,-30 32,30 0,58 -32,30 -32,-30";
+  function stoneSVG(t, c) {
+    return '<span class="stone-inner">' +
+      '<svg class="face back" viewBox="-36 -62 72 124"><polygon points="' + HEX + '"/><g class="sig"><circle r="9"/><path d="M0,-16 V16 M-14,-8 L14,8 M14,-8 L-14,8"/></g></svg>' +
+      '<svg class="face front" viewBox="-36 -62 72 124"><polygon points="' + HEX + '"/>' +
+      (t ? '<g class="rune-glyph"' + (t.renversee ? ' transform="rotate(180)"' : "") + '><path d="' + t.rune.trace + '" transform="scale(1.25)"/></g>' : "") +
+      "</svg></span>";
+  }
+
+  function lines(places) {
+    // liens entre les pierres du grand tirage (cercle + étoiles intérieures)
+    let s = "";
+    for (let i = 0; i < 7; i++) for (const step of [1, 2, 3]) {
+      const j = (i + step) % 7, a = places[i], b = places[j];
+      s += '<line class="' + (step === 1 ? "outer" : "inner") + '" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>';
+    }
+    return '<svg class="div-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + s + "</svg>" +
+      '<div class="div-center" aria-hidden="true"><span>✦</span></div>';
+  }
+
+  function renderStage() {
+    const T = TIRAGES[n];
+    title.textContent = T.nom;
+    desc.textContent = T.desc;
+    stage.className = "div-stage n" + n + (tirage ? " drawn" : "");
+    stage.style.height = T.hauteur ? T.hauteur + "px" : "";
+    stage.innerHTML = (n === 7 ? lines(T.places) : "") + T.places.map((p, k) => {
+      const t = tirage && tirage[k];
+      return '<button type="button" class="stone' + (t ? " placed" : " empty") + (t && t.revelee ? " revealed" : "") + (t && t.renversee ? " reversed" : "") +
+        '" data-k="' + k + '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + p.c + ";--d:" + (k * 0.12) + 's"' +
+        (t ? ' aria-label="' + esc(p.nom) + (t.revelee ? " : " + esc(t.rune.nom) : " — cliquer pour révéler") + '"' : " disabled") + ">" +
+        '<span class="stone-num">' + (k + 1) + "</span>" + stoneSVG(t, p.c) +
+        '<span class="stone-label">' + esc(p.cristal || p.nom.split(" — ")[0]) +
+        (t && t.revelee ? "<b>" + esc(t.rune.nom) + (t.renversee ? " ↻" : "") + "</b>" : "") + "</span></button>";
+    }).join("");
+  }
+
+  function renderReadings() {
+    const T = TIRAGES[n];
+    readings.innerHTML = T.places.map((p, k) => {
+      const t = tirage && tirage[k];
+      let body;
+      if (!t) body = '<p class="rd-wait">Tirez les runes pour découvrir la pierre de cet emplacement.</p>';
+      else if (!t.revelee) body = '<p class="rd-wait">Pierre face cachée — cliquez dessus pour la retourner.</p>';
+      else {
+        const r = t.rune;
+        const txt = t.renversee ? r.renverse : r.endroit;
+        body = '<div class="rd-rune">' +
+          '<svg viewBox="-14 -24 28 48" aria-hidden="true"><path d="' + r.trace + '"' + (t.renversee ? ' transform="rotate(180)"' : "") + "/></svg>" +
+          "<div><h4>" + esc(r.nom) + ' <span class="rd-sens">— ' + esc(r.sens) + "</span></h4>" +
+          '<span class="rd-orient' + (t.renversee ? " rev" : "") + '">' + (t.renversee ? "↻ Renversée" : (r.renverse === null ? "Rune symétrique" : "À l'endroit")) + "</span>" +
+          '<p class="rd-mots">' + r.mots.map(esc).join(" · ") + "</p>" +
+          "<p>" + esc(txt) + "</p>" +
+          '<a class="rd-link" href="futhark.html#' + r.id + '">Voir ' + esc(r.nom) + " dans le Futhark →</a></div></div>";
+      }
+      return '<li style="--pc:' + p.c + '"><span class="rd-num">' + (k + 1) + "</span><div class=\"rd-body\">" +
+        '<h3>' + esc(p.nom) + (p.cristal ? ' <span class="rd-cristal">· cristal ' + esc(p.cristal) + "</span>" : "") + "</h3>" +
+        '<p class="rd-place">' + esc(p.sens) + "</p>" + body + "</div></li>";
+    }).join("");
+  }
+
+  function updateButtons() {
+    const all = tirage && tirage.every((t) => t.revelee);
+    btnDraw.textContent = tirage ? "↺ Nouveau tirage" : "Tirer les runes";
+    btnAll.hidden = !tirage || all;
+    const q = qInput.value.trim();
+    qShow.hidden = !(tirage && q);
+    qShow.innerHTML = q ? "Question posée : <em>« " + esc(q) + " »</em>" : "";
+  }
+
+  function render() { renderStage(); renderReadings(); updateButtons(); }
+
+  function reveal(k) {
+    const t = tirage && tirage[k];
+    if (!t || t.revelee) return;
+    t.revelee = true;
+    const el = stage.querySelector('.stone[data-k="' + k + '"]');
+    if (el) {
+      el.classList.add("revealed");
+      const lab = el.querySelector(".stone-label");
+      if (lab) lab.insertAdjacentHTML("beforeend", "<b>" + esc(t.rune.nom) + (t.renversee ? " ↻" : "") + "</b>");
+      el.setAttribute("aria-label", TIRAGES[n].places[k].nom + " : " + t.rune.nom);
+    }
+    renderReadings();
+    updateButtons();
+  }
+
+  root.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => {
+    n = +b.dataset.n;
+    tirage = null;
+    root.querySelectorAll("[data-n]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    render();
+  }));
+  btnDraw.addEventListener("click", () => {
+    tirage = draw(TIRAGES[n].places.length);
+    render();
+    stage.classList.add("dealing");
+    setTimeout(() => stage.classList.remove("dealing"), 1400);
+  });
+  btnAll.addEventListener("click", () => {
+    tirage.forEach((t, k) => { if (!t.revelee) setTimeout(() => reveal(k), k * 220); });
+  });
+  stage.addEventListener("click", (e) => {
+    const s = e.target.closest(".stone");
+    if (s) reveal(+s.dataset.k);
+  });
+  qInput.addEventListener("input", updateButtons);
+
+  render();
 })();
 
 </script>
