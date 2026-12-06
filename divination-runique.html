@@ -1078,6 +1078,70 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
   .div-stage.n7 .stone-label { font-size: 0.55rem; }
 }
 
+/* ---------- Mode « Mon tirage » ---------- */
+.div-mode { display: flex; border: 1px solid var(--accent); box-shadow: 0 0 14px var(--accent-soft); }
+.div-mode button {
+  background: none; border: 0; cursor: pointer;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.9rem; letter-spacing: 0.06em;
+  color: var(--text-dim); padding: 0.55rem 1.3rem;
+}
+.div-mode button + button { border-left: 1px solid var(--accent); }
+.div-mode button.on { background: var(--accent); color: #0b0716; }
+.div-mode-hint { color: var(--text-dim); font-size: 1rem; text-align: center; margin-top: -0.4rem; }
+
+.stone.pick .face.back polygon { stroke-opacity: 0.85; stroke-dasharray: 5 5; animation: pickPulse 2.4s ease-in-out infinite; }
+.stone.pick:hover .face.back polygon { fill: color-mix(in srgb, var(--pc) 15%, transparent); stroke-dasharray: none; }
+.stone.pick:hover .stone-inner { transform: translateY(-3px); }
+.pick-hint { font-style: normal; font-family: "Cinzel", Georgia, serif; font-size: 0.68rem; color: #fff; opacity: 0.75; }
+@keyframes pickPulse { 0%, 100% { filter: drop-shadow(0 0 2px var(--pc)); } 50% { filter: drop-shadow(0 0 9px var(--pc)); } }
+.stone.just .stone-inner { animation: placeIn 0.8s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes placeIn { from { transform: rotateY(0deg) scale(0.8); } to { transform: rotateY(180deg) scale(1); } }
+
+.rd-pick, .rd-change {
+  font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer;
+  background: none; color: var(--pc); border: 1px dashed var(--pc); padding: 0.35rem 0.9rem;
+}
+.rd-pick:hover, .rd-change:hover { border-style: solid; box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 40%, transparent); }
+.rd-change { margin-left: 0.6rem; padding: 0.15rem 0.6rem; font-size: 0.7rem; }
+
+/* Fenêtre de choix de la rune */
+.div-picker { --ac: var(--pc, var(--accent)); width: min(760px, 94vw); }
+.pk { padding: 1.5rem 1.7rem 1.6rem; max-height: 90vh; overflow-y: auto; }
+.pk-pos { font-family: "Cinzel", Georgia, serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-dim); }
+.pk h2 { color: var(--pc); font-size: 1.5rem; text-shadow: 0 0 10px color-mix(in srgb, var(--pc) 50%, transparent); margin-right: 2rem; }
+.pk-sens { color: var(--text-dim); font-style: italic; margin-bottom: 0.8rem; }
+.pk-orient { display: inline-flex; border: 1px solid var(--pc); margin-bottom: 0.6rem; }
+.pk-orient button { background: none; border: 0; color: var(--text-dim); font-family: "Cinzel", Georgia, serif; font-size: 0.82rem; padding: 0.4rem 1rem; cursor: pointer; }
+.pk-orient button + button { border-left: 1px solid var(--pc); }
+.pk-orient button.on { background: var(--pc); color: #0b0716; }
+.pk-help { font-size: 0.98rem; color: var(--text); margin-bottom: 0.3rem; }
+.pk-aett { margin-top: 0.7rem; }
+.pk-aett > span { font-family: "Cinzel", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--text-dim); }
+.pk-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.3rem; }
+.pk-rune {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  background: rgba(8, 6, 16, 0.8); border: 1px solid rgba(160, 185, 255, 0.2);
+  color: var(--text); cursor: pointer; padding: 0.45rem 0.2rem 0.35rem; font-family: inherit;
+  transition: all 0.2s;
+}
+.pk-rune svg { width: 22px; height: 38px; overflow: visible; }
+.pk-rune svg path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pk-rune span { font-family: "Cinzel", Georgia, serif; font-size: 0.6rem; letter-spacing: 0.03em; }
+.pk-rune.sym::after { content: "◇"; position: absolute; top: 2px; right: 4px; font-size: 0.55rem; color: var(--text-dim); }
+.pk-rune:hover:not(:disabled) { border-color: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 40%, transparent); }
+.pk-rune:hover:not(:disabled) svg { filter: drop-shadow(0 0 4px var(--pc)); }
+.pk-rune.on { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 20%, #0b0716); }
+.pk-rune:disabled { opacity: 0.25; cursor: not-allowed; }
+.pk-note { font-size: 0.88rem; color: var(--text-dim); font-style: italic; margin-top: 0.7rem; }
+.pk .row { display: flex; justify-content: flex-end; margin-top: 0.6rem; }
+.pk .row button { font-family: inherit; font-size: 0.98rem; padding: 0.35rem 0.9rem; cursor: pointer; background: none; }
+@media (max-width: 700px) {
+  .pk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pk { padding: 1.2rem 1rem; }
+  .div-mode button { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -1114,6 +1178,11 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
         <button type="button" data-n="5" aria-pressed="false"><b>5</b><span>La Croix des Runes</span></button>
         <button type="button" data-n="7" aria-pressed="false"><b>7</b><span>Les Sept Cristaux</span></button>
       </div>
+      <div class="div-mode" role="group" aria-label="Mode de tirage">
+        <button type="button" data-mode="reel" class="on" aria-pressed="true">✋ Mon tirage</button>
+        <button type="button" data-mode="virtuel" aria-pressed="false">✦ Tirage virtuel</button>
+      </div>
+      <p class="div-mode-hint" id="divModeHint"></p>
       <div class="div-intro"><h2 id="divTitle"></h2><p id="divDesc"></p></div>
       <div class="div-q"><input id="divQuestion" type="text" placeholder="Votre question (facultatif)…" aria-label="Votre question"></div>
       <div class="div-buttons">
@@ -1124,6 +1193,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
     </div>
     <div class="div-stage" id="divStage"></div>
     <ol class="div-readings" id="divReadings"></ol>
+    <dialog class="bst-dialog div-picker" id="divPicker"></dialog>
     <p class="div-futhark-link"><a href="futhark.html">⬡ Le Futhark ancien : signification des 24 runes →</a></p>
   </section>
 
@@ -1475,7 +1545,10 @@ window.FUTHARK = {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let n = 3;
-  let tirage = null;   // [{rune, renversee, revelee}]
+  let mode = "reel";   // "reel" : je saisis mon tirage · "virtuel" : le site tire au hasard
+  let tirage = null;   // [{rune, renversee, revelee}] ou null par emplacement (mode réel)
+  const picker = $("divPicker");
+  const fresh = () => (mode === "reel" ? TIRAGES[n].places.map(() => null) : null);
 
   function rand(max) {
     try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }
@@ -1511,16 +1584,18 @@ window.FUTHARK = {
     const T = TIRAGES[n];
     title.textContent = T.nom;
     desc.textContent = T.desc;
-    stage.className = "div-stage n" + n + (tirage ? " drawn" : "");
+    stage.className = "div-stage n" + n + (tirage ? " drawn" : "") + " mode-" + mode;
     stage.style.height = T.hauteur ? T.hauteur + "px" : "";
     stage.innerHTML = (n === 7 ? lines(T.places) : "") + T.places.map((p, k) => {
       const t = tirage && tirage[k];
-      return '<button type="button" class="stone' + (t ? " placed" : " empty") + (t && t.revelee ? " revealed" : "") + (t && t.renversee ? " reversed" : "") +
+      const pick = mode === "reel";
+      return '<button type="button" class="stone' + (t ? " placed" : " empty") + (pick && !t ? " pick" : "") + (t && t.revelee ? " revealed" : "") + (t && t.renversee ? " reversed" : "") +
         '" data-k="' + k + '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + p.c + ";--d:" + (k * 0.12) + 's"' +
-        (t ? ' aria-label="' + esc(p.nom) + (t.revelee ? " : " + esc(t.rune.nom) : " — cliquer pour révéler") + '"' : " disabled") + ">" +
+        (t ? ' aria-label="' + esc(p.nom) + (t.revelee ? " : " + esc(t.rune.nom) + (pick ? " — cliquer pour changer" : "") : " — cliquer pour révéler") + '"'
+           : pick ? ' aria-label="' + esc(p.nom) + ' — choisir la rune tirée"' : " disabled") + ">" +
         '<span class="stone-num">' + (k + 1) + "</span>" + stoneSVG(t, p.c) +
         '<span class="stone-label">' + esc(p.cristal || p.nom.split(" — ")[0]) +
-        (t && t.revelee ? "<b>" + esc(t.rune.nom) + (t.renversee ? " ↻" : "") + "</b>" : "") + "</span></button>";
+        (t && t.revelee ? "<b>" + esc(t.rune.nom) + (t.renversee ? " ↻" : "") + "</b>" : pick ? '<i class="pick-hint">+ choisir</i>' : "") + "</span></button>";
     }).join("");
   }
 
@@ -1529,7 +1604,9 @@ window.FUTHARK = {
     readings.innerHTML = T.places.map((p, k) => {
       const t = tirage && tirage[k];
       let body;
-      if (!t) body = '<p class="rd-wait">Tirez les runes pour découvrir la pierre de cet emplacement.</p>';
+      if (!t) body = mode === "reel"
+        ? '<p class="rd-wait"><button type="button" class="rd-pick" data-pick="' + k + '">+ Indiquer la rune tirée</button></p>'
+        : '<p class="rd-wait">Tirez les runes pour découvrir la pierre de cet emplacement.</p>';
       else if (!t.revelee) body = '<p class="rd-wait">Pierre face cachée — cliquez dessus pour la retourner.</p>';
       else {
         const r = t.rune;
@@ -1540,7 +1617,8 @@ window.FUTHARK = {
           '<span class="rd-orient' + (t.renversee ? " rev" : "") + '">' + (t.renversee ? "↻ Renversée" : (r.renverse === null ? "Rune symétrique" : "À l'endroit")) + "</span>" +
           '<p class="rd-mots">' + r.mots.map(esc).join(" · ") + "</p>" +
           "<p>" + esc(txt) + "</p>" +
-          '<a class="rd-link" href="futhark.html#' + r.id + '">Voir ' + esc(r.nom) + " dans le Futhark →</a></div></div>";
+          '<a class="rd-link" href="futhark.html#' + r.id + '">Voir ' + esc(r.nom) + " dans le Futhark →</a>" +
+          (mode === "reel" ? ' <button type="button" class="rd-change" data-pick="' + k + '">Changer</button>' : "") + "</div></div>";
       }
       return '<li style="--pc:' + p.c + '"><span class="rd-num">' + (k + 1) + "</span><div class=\"rd-body\">" +
         '<h3>' + esc(p.nom) + (p.cristal ? ' <span class="rd-cristal">· cristal ' + esc(p.cristal) + "</span>" : "") + "</h3>" +
@@ -1549,11 +1627,17 @@ window.FUTHARK = {
   }
 
   function updateButtons() {
-    const all = tirage && tirage.every((t) => t.revelee);
-    btnDraw.textContent = tirage ? "↺ Nouveau tirage" : "Tirer les runes";
-    btnAll.hidden = !tirage || all;
+    const reel = mode === "reel";
+    const any = tirage && tirage.some((t) => t);
+    const all = tirage && tirage.every((t) => t && t.revelee);
+    btnDraw.textContent = reel ? "↺ Effacer mon tirage" : tirage ? "↺ Nouveau tirage" : "Tirer les runes";
+    btnDraw.hidden = reel && !any;
+    btnAll.hidden = reel || !tirage || all;
+    $("divModeHint").textContent = reel
+      ? "Tirez vos runes en vrai, puis cliquez sur chaque emplacement pour indiquer la rune obtenue."
+      : "Le site tire les runes au hasard. Cliquez ensuite sur chaque pierre pour la retourner.";
     const q = qInput.value.trim();
-    qShow.hidden = !(tirage && q);
+    qShow.hidden = !(any && q);
     qShow.innerHTML = q ? "Question posée : <em>« " + esc(q) + " »</em>" : "";
   }
 
@@ -1576,25 +1660,97 @@ window.FUTHARK = {
 
   root.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => {
     n = +b.dataset.n;
-    tirage = null;
+    tirage = fresh();
     root.querySelectorAll("[data-n]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
     render();
   }));
   btnDraw.addEventListener("click", () => {
+    if (mode === "reel") { tirage = fresh(); return render(); }
     tirage = draw(TIRAGES[n].places.length);
     render();
     stage.classList.add("dealing");
     setTimeout(() => stage.classList.remove("dealing"), 1400);
   });
   btnAll.addEventListener("click", () => {
-    tirage.forEach((t, k) => { if (!t.revelee) setTimeout(() => reveal(k), k * 220); });
+    tirage.forEach((t, k) => { if (t && !t.revelee) setTimeout(() => reveal(k), k * 220); });
   });
   stage.addEventListener("click", (e) => {
     const s = e.target.closest(".stone");
-    if (s) reveal(+s.dataset.k);
+    if (!s) return;
+    if (mode === "reel") openPicker(+s.dataset.k);
+    else reveal(+s.dataset.k);
+  });
+  readings.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pick]");
+    if (b) openPicker(+b.dataset.pick);
+  });
+
+  /* ---------- Mode « Mon tirage » : choisir la rune tirée en vrai ---------- */
+  root.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    root.querySelectorAll("[data-mode]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    tirage = fresh();
+    render();
+  }));
+
+  let pickK = -1;
+  function openPicker(k) {
+    pickK = k;
+    const p = TIRAGES[n].places[k], cur = tirage[k];
+    const used = new Set(tirage.filter((t, i) => t && i !== k).map((t) => t.rune.id));
+    picker.style.setProperty("--pc", p.c);
+    picker.innerHTML =
+      '<button class="bst-close" data-act="close" aria-label="Fermer">✕</button>' +
+      '<div class="pk">' +
+      '<span class="pk-pos">Emplacement ' + (k + 1) + (p.cristal ? " · cristal " + esc(p.cristal) : "") + "</span>" +
+      "<h2>" + esc(p.nom) + "</h2>" +
+      '<p class="pk-sens">' + esc(p.sens) + "</p>" +
+      '<div class="pk-orient" role="group" aria-label="Sens de la rune">' +
+      '<button type="button" data-rev="0" class="' + (cur && cur.renversee ? "" : "on") + '">À l\'endroit</button>' +
+      '<button type="button" data-rev="1" class="' + (cur && cur.renversee ? "on" : "") + '">↻ Renversée</button></div>' +
+      '<p class="pk-help">Choisissez la rune tombée à cet emplacement.</p>' +
+      window.FUTHARK.aetts.map((a) =>
+        '<div class="pk-aett"><span>' + esc(a.nom) + '</span><div class="pk-grid">' +
+        RUNES.filter((r) => r.aett === a.id).map((r) => {
+          const taken = used.has(r.id);
+          return '<button type="button" class="pk-rune' + (cur && cur.rune.id === r.id ? " on" : "") + (r.renverse === null ? " sym" : "") + '" data-rune="' + r.id + '"' +
+            (taken ? ' disabled title="Déjà placée dans ce tirage"' : ' title="' + esc(r.nom + " — " + r.sens) + '"') + ">" +
+            '<svg viewBox="-14 -24 28 48" aria-hidden="true"><path d="' + r.trace + '"/></svg><span>' + esc(r.nom) + "</span></button>";
+        }).join("") + "</div></div>").join("") +
+      '<p class="pk-note">Les runes symétriques (marquées ◇) ne peuvent pas être renversées.</p>' +
+      (cur ? '<div class="row"><button type="button" class="danger" data-act="clear">Retirer la rune</button></div>' : "") +
+      "</div>";
+    if (!picker.open) picker.showModal();
+    picker.scrollTop = 0;
+  }
+  picker.addEventListener("click", (e) => {
+    if (e.target === picker) return picker.close();
+    const rev = e.target.closest("[data-rev]");
+    if (rev) {
+      picker.querySelectorAll("[data-rev]").forEach((x) => x.classList.toggle("on", x === rev));
+      const t = tirage[pickK];
+      if (t && t.rune.renverse !== null) { t.renversee = rev.dataset.rev === "1"; render(); }
+      return;
+    }
+    const rb = e.target.closest("[data-rune]");
+    if (rb) {
+      const r = RUNES.find((x) => x.id === rb.dataset.rune);
+      const wantRev = !!picker.querySelector('[data-rev="1"].on');
+      tirage[pickK] = { rune: r, renversee: wantRev && r.renverse !== null, revelee: true };
+      picker.close();
+      render();
+      const el = stage.querySelector('.stone[data-k="' + pickK + '"]');
+      if (el) { el.classList.add("just"); setTimeout(() => el.classList.remove("just"), 900); }
+      return;
+    }
+    const act = e.target.closest("[data-act]");
+    if (!act) return;
+    if (act.dataset.act === "close") picker.close();
+    if (act.dataset.act === "clear") { tirage[pickK] = null; picker.close(); render(); }
   });
   qInput.addEventListener("input", updateButtons);
 
+  tirage = fresh();
   render();
 })();
 
