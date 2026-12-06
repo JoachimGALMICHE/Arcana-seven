@@ -106,7 +106,7 @@ window.BESTIAIRE = {
     },
     {
       "nom": "Nissira",
-      "image": "1000352309.jpg",
+      "image": "1000352310.png",
       "espece": "Spectre Néantique Mineur",
       "famille": "Spectre",
       "element": "Tous",
