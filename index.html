@@ -527,6 +527,85 @@ footer {
   }
 }
 
+/* ==========================================================
+   Bouton soleil — publication GitHub
+   ========================================================== */
+#sunButton { cursor: pointer; outline: none; }
+#sunButton:hover .sun-core, #sunButton:focus-visible .sun-core { filter: drop-shadow(0 0 14px #ffd46b) drop-shadow(0 0 30px #ff9a2a); }
+#sunButton.pending .sun-core { animation: sunPending 1.8s ease-in-out infinite; }
+#sunButton.published .sun-core { animation: sunDone 1.2s ease-out 3; }
+@keyframes sunPending {
+  0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 6px #ffd46b); }
+  50%      { transform: scale(1.14); filter: drop-shadow(0 0 22px #ffd46b) drop-shadow(0 0 40px #ff9a2a); }
+}
+@keyframes sunDone {
+  0%   { filter: drop-shadow(0 0 0 #fff); }
+  50%  { filter: drop-shadow(0 0 40px #fffbe8) drop-shadow(0 0 80px #ffd46b); }
+  100% { filter: drop-shadow(0 0 0 #fff); }
+}
+.sun-hint {
+  margin-top: 0.4rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 200, 80, 0.7);
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+#pubDialog {
+  margin: auto;
+  width: min(620px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--gold);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 190, 80, 0.16), transparent 60%), linear-gradient(170deg, #1c1226, #08050d);
+  color: var(--text);
+  box-shadow: 0 0 50px rgba(255, 180, 60, 0.3), 0 0 140px rgba(0, 0, 0, 0.8);
+}
+#pubDialog::backdrop { background: rgba(3, 2, 6, 0.8); backdrop-filter: blur(3px); }
+.pub { padding: 1.6rem 1.8rem 1.8rem; overflow-y: auto; max-height: 92vh; }
+.pub-close { position: absolute; top: 0.6rem; right: 0.7rem; width: 34px; height: 34px; background: rgba(8,5,14,0.8); border: 1px solid rgba(255,212,107,0.3); color: var(--text); cursor: pointer; font-size: 1.1rem; z-index: 2; }
+.pub-sun { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 0.6rem; background: radial-gradient(circle, #fffbe8, #ffe08a 45%, #ff9a2a); box-shadow: 0 0 24px #ffd46b, 0 0 60px rgba(255, 154, 42, 0.6); animation: sunPulse 5s ease-in-out infinite; }
+.pub h2 { text-align: center; color: var(--gold); font-size: 1.5rem; text-shadow: 0 0 12px rgba(255, 200, 80, 0.6); margin-bottom: 0.6rem; }
+.pub-intro { color: var(--text-dim); font-style: italic; text-align: center; }
+.pub-list { list-style: none; margin: 0.8rem 0 1rem; padding: 0; display: grid; gap: 0.35rem; }
+.pub-list li { border: 1px solid rgba(255, 212, 107, 0.2); padding: 0.4rem 0.7rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; }
+.pub-list b { font-family: "Cinzel", Georgia, serif; font-size: 0.82rem; letter-spacing: 0.06em; color: var(--gold); margin-right: 0.3rem; }
+.pub-file { font-family: monospace; font-size: 0.78rem; background: rgba(0,0,0,0.4); padding: 0 0.35rem; color: #fff1c4; }
+.pub-form label { display: block; font-size: 0.95rem; color: var(--text-dim); margin: 0.55rem 0; }
+.pub-form input:not([type=checkbox]) {
+  display: block; width: 100%; margin-top: 0.15rem;
+  background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 212, 107, 0.25);
+  color: var(--text); font-family: monospace; font-size: 0.95rem; padding: 0.45rem 0.6rem;
+}
+.pub-form input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 212, 107, 0.3); }
+.pub-check { display: flex !important; gap: 0.5rem; align-items: center; color: var(--text) !important; }
+.pub-help { margin: 0.6rem 0 1rem; font-size: 0.98rem; }
+.pub-help summary { cursor: pointer; color: var(--gold); font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; letter-spacing: 0.04em; }
+.pub-help ol { margin: 0.5rem 0 0.4rem 1.3rem; }
+.pub-help li { margin: 0.25rem 0; }
+.pub-help p { color: var(--text-dim); font-style: italic; font-size: 0.92rem; }
+.pub-help code { font-size: 0.85rem; color: #fff1c4; }
+.pub-go {
+  display: block; width: 100%;
+  padding: 0.8rem 1rem; margin-top: 0.4rem;
+  font-family: "Cinzel", Georgia, serif; font-size: 1.05rem; letter-spacing: 0.06em; font-weight: 600;
+  color: #1a0f05; background: linear-gradient(90deg, #ffd46b, #ffb347); border: 0; cursor: pointer;
+  box-shadow: 0 0 22px rgba(255, 190, 80, 0.5); transition: box-shadow 0.3s;
+}
+.pub-go:hover:not(:disabled) { box-shadow: 0 0 36px rgba(255, 210, 110, 0.9); }
+.pub-go:disabled { opacity: 0.4; cursor: not-allowed; }
+.pub-forget { display: block; margin: 0.6rem auto 0; background: none; border: 0; color: var(--text-dim); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: 0.95rem; }
+.pub-log { list-style: none; margin: 1rem 0 0; padding: 0.7rem 0.9rem; border: 1px solid rgba(255, 212, 107, 0.2); background: rgba(0,0,0,0.35); font-size: 0.98rem; max-height: 220px; overflow-y: auto; }
+.pub-log li { padding: 0.15rem 0 0.15rem 1.3rem; position: relative; color: var(--text-dim); }
+.pub-log li::before { content: "…"; position: absolute; left: 0; color: var(--text-dim); }
+.pub-log li.ok::before { content: "✓"; color: #7dffb5; }
+.pub-log li.err { color: #ff8fa3; }
+.pub-log li.err::before { content: "✕"; color: #ff4d6d; }
+.pub-log li.done { color: #7dffb5; font-weight: 600; }
+.pub-log a { color: var(--gold); }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -545,7 +624,7 @@ footer {
     </defs>
     <circle class="ring-circle" cx="400" cy="400" r="290"/>
     <line class="link link-outer" x1="400.0" y1="110.0" x2="626.7" y2="219.2"/><line class="link link-flow" x1="400.0" y1="110.0" x2="626.7" y2="219.2"/><line class="link link-inner" x1="400.0" y1="110.0" x2="682.7" y2="464.5"/><line class="link link-flow inner" x1="400.0" y1="110.0" x2="682.7" y2="464.5"/><line class="link link-inner" x1="400.0" y1="110.0" x2="525.8" y2="661.3"/><line class="link link-flow inner" x1="400.0" y1="110.0" x2="525.8" y2="661.3"/><line class="link link-outer" x1="626.7" y1="219.2" x2="682.7" y2="464.5"/><line class="link link-flow" x1="626.7" y1="219.2" x2="682.7" y2="464.5"/><line class="link link-inner" x1="626.7" y1="219.2" x2="525.8" y2="661.3"/><line class="link link-flow inner" x1="626.7" y1="219.2" x2="525.8" y2="661.3"/><line class="link link-inner" x1="626.7" y1="219.2" x2="274.2" y2="661.3"/><line class="link link-flow inner" x1="626.7" y1="219.2" x2="274.2" y2="661.3"/><line class="link link-outer" x1="682.7" y1="464.5" x2="525.8" y2="661.3"/><line class="link link-flow" x1="682.7" y1="464.5" x2="525.8" y2="661.3"/><line class="link link-inner" x1="682.7" y1="464.5" x2="274.2" y2="661.3"/><line class="link link-flow inner" x1="682.7" y1="464.5" x2="274.2" y2="661.3"/><line class="link link-inner" x1="682.7" y1="464.5" x2="117.3" y2="464.5"/><line class="link link-flow inner" x1="682.7" y1="464.5" x2="117.3" y2="464.5"/><line class="link link-outer" x1="525.8" y1="661.3" x2="274.2" y2="661.3"/><line class="link link-flow" x1="525.8" y1="661.3" x2="274.2" y2="661.3"/><line class="link link-inner" x1="525.8" y1="661.3" x2="117.3" y2="464.5"/><line class="link link-flow inner" x1="525.8" y1="661.3" x2="117.3" y2="464.5"/><line class="link link-inner" x1="525.8" y1="661.3" x2="173.3" y2="219.2"/><line class="link link-flow inner" x1="525.8" y1="661.3" x2="173.3" y2="219.2"/><line class="link link-outer" x1="274.2" y1="661.3" x2="117.3" y2="464.5"/><line class="link link-flow" x1="274.2" y1="661.3" x2="117.3" y2="464.5"/><line class="link link-inner" x1="274.2" y1="661.3" x2="173.3" y2="219.2"/><line class="link link-flow inner" x1="274.2" y1="661.3" x2="173.3" y2="219.2"/><line class="link link-inner" x1="274.2" y1="661.3" x2="400.0" y2="110.0"/><line class="link link-flow inner" x1="274.2" y1="661.3" x2="400.0" y2="110.0"/><line class="link link-outer" x1="117.3" y1="464.5" x2="173.3" y2="219.2"/><line class="link link-flow" x1="117.3" y1="464.5" x2="173.3" y2="219.2"/><line class="link link-inner" x1="117.3" y1="464.5" x2="400.0" y2="110.0"/><line class="link link-flow inner" x1="117.3" y1="464.5" x2="400.0" y2="110.0"/><line class="link link-inner" x1="117.3" y1="464.5" x2="626.7" y2="219.2"/><line class="link link-flow inner" x1="117.3" y1="464.5" x2="626.7" y2="219.2"/><line class="link link-outer" x1="173.3" y1="219.2" x2="400.0" y2="110.0"/><line class="link link-flow" x1="173.3" y1="219.2" x2="400.0" y2="110.0"/><line class="link link-inner" x1="173.3" y1="219.2" x2="626.7" y2="219.2"/><line class="link link-flow inner" x1="173.3" y1="219.2" x2="626.7" y2="219.2"/><line class="link link-inner" x1="173.3" y1="219.2" x2="682.7" y2="464.5"/><line class="link link-flow inner" x1="173.3" y1="219.2" x2="682.7" y2="464.5"/>
-    <g class="sun">
+    <g class="sun" id="sunButton" role="button" tabindex="0" aria-label="Publier mes modifications sur GitHub"><title>Publier mes modifications sur GitHub</title>
       <circle cx="400" cy="400" r="120" fill="url(#sunGlow)"/>
       <g class="sun-rays"><line x1="452.0" y1="400.0" x2="495.0" y2="400.0"/><line x1="450.2" y1="413.5" x2="472.4" y2="419.4"/><line x1="445.0" y1="426.0" x2="482.3" y2="447.5"/><line x1="436.8" y1="436.8" x2="453.0" y2="453.0"/><line x1="426.0" y1="445.0" x2="447.5" y2="482.3"/><line x1="413.5" y1="450.2" x2="419.4" y2="472.4"/><line x1="400.0" y1="452.0" x2="400.0" y2="495.0"/><line x1="386.5" y1="450.2" x2="380.6" y2="472.4"/><line x1="374.0" y1="445.0" x2="352.5" y2="482.3"/><line x1="363.2" y1="436.8" x2="347.0" y2="453.0"/><line x1="355.0" y1="426.0" x2="317.7" y2="447.5"/><line x1="349.8" y1="413.5" x2="327.6" y2="419.4"/><line x1="348.0" y1="400.0" x2="305.0" y2="400.0"/><line x1="349.8" y1="386.5" x2="327.6" y2="380.6"/><line x1="355.0" y1="374.0" x2="317.7" y2="352.5"/><line x1="363.2" y1="363.2" x2="347.0" y2="347.0"/><line x1="374.0" y1="355.0" x2="352.5" y2="317.7"/><line x1="386.5" y1="349.8" x2="380.6" y2="327.6"/><line x1="400.0" y1="348.0" x2="400.0" y2="305.0"/><line x1="413.5" y1="349.8" x2="419.4" y2="327.6"/><line x1="426.0" y1="355.0" x2="447.5" y2="317.7"/><line x1="436.8" y1="363.2" x2="453.0" y2="347.0"/><line x1="445.0" y1="374.0" x2="482.3" y2="352.5"/><line x1="450.2" y1="386.5" x2="472.4" y2="380.6"/></g>
       <g class="sun-core">
@@ -618,7 +697,9 @@ footer {
     </g><text class="label" y="128"><tspan x="0">Magie &amp;</tspan><tspan x="0" dy="18">Scellage</tspan></text></g>
     </a>
   </svg>
+  <p class="sun-hint" id="sunHint" hidden></p>
 </main>
+<dialog id="pubDialog"></dialog>
 <script>
 /* Fond stellaire animé : étoiles scintillantes + étoiles filantes */
 (function () {
@@ -716,6 +797,251 @@ footer {
   window.addEventListener("resize", resize);
   resize();
   draw();
+})();
+
+</script>
+<script>
+document.write('<script src="cartes.js?v=' + Date.now() + '"><\/script><script src="bestiaire.js?v=' + Date.now() + '"><\/script><script src="malediction.js?v=' + Date.now() + '"><\/script><script src="sorts-data.js?v=' + Date.now() + '"><\/script><script src="prieres-data.js?v=' + Date.now() + '"><\/script><script src="scellage-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script>
+/* ==========================================================
+   Le soleil publie : envoie sur GitHub, en un seul commit,
+   tout ce qui a été modifié dans les éditeurs de ce navigateur
+   (fichiers de données + images importées).
+   Le jeton GitHub reste dans ce navigateur : il n'est jamais
+   écrit dans le site.
+   ========================================================== */
+(function () {
+  "use strict";
+  const sun = document.getElementById("sunButton");
+  const dlg = document.getElementById("pubDialog");
+  if (!sun || !dlg) return;
+
+  const REPO_DEFAUT = "JoachimGALMICHE/Arcana-seven";
+  const LS_TOKEN = "sept-cristaux-gh-token", LS_REPO = "sept-cristaux-gh-repo";
+
+  // Chaque éditeur garde son brouillon ici ; le fichier publié doit avoir exactement ce nom.
+  const SECTIONS = [
+    { nom: "Cartographie",  key: "sept-cristaux-cartes-brouillon",      fichier: "cartes.js",        variable: "CARTES",       db: "sept-cristaux-images",
+      images: (d) => Object.values(d.cartes || {}).map((c) => c.image) },
+    { nom: "Bestiaire",     key: "sept-cristaux-bestiaire-brouillon",   fichier: "bestiaire.js",     variable: "BESTIAIRE",    db: "sept-cristaux-bestiaire-images",
+      images: (d) => (d.entites || []).map((e) => e.image) },
+    { nom: "Malédictions",  key: "sept-cristaux-maledictions-brouillon", fichier: "malediction.js",  variable: "MALEDICTIONS" },
+    { nom: "Sorts",         key: "sept-cristaux-sorts-brouillon",       fichier: "sorts-data.js",    variable: "SORTS" },
+    { nom: "Prières",       key: "sept-cristaux-prieres-brouillon",     fichier: "prieres-data.js",  variable: "PRIERES" },
+    { nom: "Scellage",      key: "sept-cristaux-sceaux-brouillon",      fichier: "scellage-data.js", variable: "SCEAUX",       db: "sept-cristaux-sigils",
+      images: (d) => (d.sceaux || []).flatMap((s) => (s.sigils || []).map((g) => g && g.image)) },
+  ];
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* */ } },
+  };
+
+  /* ---------- Lire ce qui attend d'être publié ---------- */
+  function openDB(name) {
+    return new Promise((res) => {
+      try {
+        const r = indexedDB.open(name, 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("img");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+  async function getImage(dbName, key) {
+    const db = await openDB(dbName);
+    if (!db) return null;
+    return new Promise((res) => {
+      try {
+        const q = db.transaction("img").objectStore("img").get(key);
+        q.onsuccess = () => res(q.result || null);
+        q.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+  // Un brouillon est « en attente » s'il diffère de la version en ligne et de ce que le soleil a déjà envoyé.
+  function draftOf(s) {
+    let d = null;
+    try { d = JSON.parse(store.get(s.key) || "null"); } catch (e) { d = null; }
+    if (!d) return null;
+    const txt = JSON.stringify(d);
+    if (window[s.variable] && txt === JSON.stringify(window[s.variable])) return null;
+    if (store.get("sept-cristaux-envoye-" + s.key) === txt) return null;
+    return d;
+  }
+  async function collect() {
+    const out = [];
+    for (const s of SECTIONS) {
+      const d = draftOf(s);
+      if (!d) continue;
+      const files = [{
+        path: s.fichier,
+        text: "/* " + s.nom + " — publié depuis le site par le bouton soleil. */\nwindow." + s.variable + " = " + JSON.stringify(d, null, 2) + ";\n",
+      }];
+      if (s.images && s.db) {
+        const names = [...new Set(s.images(d).filter((n) => n && !String(n).startsWith("data:")))];
+        for (const n of names) {
+          const blob = await getImage(s.db, n);
+          if (blob) files.push({ path: n, blob: blob });
+        }
+      }
+      out.push({ section: s, files: files });
+    }
+    return out;
+  }
+  async function pendingCount() {
+    return SECTIONS.filter((s) => draftOf(s)).length;
+  }
+
+  /* ---------- API GitHub ---------- */
+  function b64Text(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64Blob(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(",")[1] || "");
+      r.onerror = rej;
+      r.readAsDataURL(blob);
+    });
+  }
+  async function gh(token, method, url, body) {
+    const r = await fetch("https://api.github.com" + url, {
+      method: method,
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(body ? { "Content-Type": "application/json" } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    let j = null;
+    try { j = await r.json(); } catch (e) { /* */ }
+    if (!r.ok) {
+      const err = new Error((j && j.message) || "Erreur " + r.status);
+      err.status = r.status;
+      throw err;
+    }
+    return j;
+  }
+  function explain(e) {
+    if (e.status === 401) return "Le jeton est refusé : il est mal copié, expiré ou révoqué. Créez-en un nouveau.";
+    if (e.status === 403) return "Le jeton n'a pas le droit d'écrire dans ce dépôt. Vérifiez la permission « Contents : Read and write ».";
+    if (e.status === 404) return "Dépôt introuvable avec ce jeton. Vérifiez le nom du dépôt et que le jeton y a accès.";
+    if (e.status === 409 || e.status === 422) return "GitHub a refusé la mise à jour (le dépôt a peut-être changé entre-temps). Réessayez.";
+    if (e instanceof TypeError) return "Impossible de joindre GitHub. Vérifiez votre connexion internet.";
+    return e.message;
+  }
+
+  /* ---------- Fenêtre ---------- */
+  async function open() {
+    const groups = await collect();
+    const token = store.get(LS_TOKEN) || "";
+    const repo = store.get(LS_REPO) || REPO_DEFAUT;
+    const nbFiles = groups.reduce((a, g) => a + g.files.length, 0);
+    dlg.innerHTML =
+      '<button class="pub-close" data-act="close" aria-label="Fermer">✕</button>' +
+      '<div class="pub">' +
+      '<div class="pub-sun" aria-hidden="true"></div>' +
+      "<h2>Publier sur GitHub</h2>" +
+      (groups.length
+        ? '<p class="pub-intro">Ces modifications, faites dans les éditeurs de ce navigateur, seront envoyées en un seul envoi :</p>' +
+          '<ul class="pub-list">' + groups.map((g) =>
+            "<li><b>" + esc(g.section.nom) + "</b>" + g.files.map((f) => '<span class="pub-file">' + esc(f.path) + "</span>").join("") + "</li>").join("") + "</ul>"
+        : '<p class="pub-intro">Aucune modification en attente dans ce navigateur. Passez en mode éditeur sur une page, modifiez, puis revenez cliquer sur le soleil.</p>') +
+      '<form class="pub-form" id="pubForm" autocomplete="off">' +
+      '<label>Dépôt GitHub<input name="repo" value="' + esc(repo) + '" placeholder="utilisateur/depot" required></label>' +
+      '<label>Jeton d\'accès GitHub<input name="token" type="password" value="' + esc(token) + '" placeholder="github_pat_…" required></label>' +
+      '<label class="pub-check"><input type="checkbox" name="remember"' + (token ? " checked" : "") + "> Se souvenir du jeton sur cet appareil</label>" +
+      '<details class="pub-help"><summary>Comment obtenir un jeton ?</summary><ol>' +
+      "<li>Sur GitHub : votre photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>" +
+      "<li>Donnez-lui un nom (ex. « Bouton soleil ») et une date d'expiration.</li>" +
+      "<li><b>Repository access</b> : <i>Only select repositories</i> → choisissez <b>" + esc(repo.split("/")[1] || "votre dépôt") + "</b>.</li>" +
+      "<li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> : <i>Read and write</i>.</li>" +
+      "<li><b>Generate token</b>, copiez le code qui commence par <code>github_pat_</code> et collez-le ici.</li>" +
+      "</ol><p>Ce jeton ne donne accès qu'à ce dépôt. Il reste dans ce navigateur et n'est jamais mis sur le site. Ne cochez pas « Se souvenir » sur un ordinateur partagé.</p></details>" +
+      '<button type="submit" class="pub-go"' + (nbFiles ? "" : " disabled") + ">☀ Publier " + (nbFiles ? nbFiles + " fichier" + (nbFiles > 1 ? "s" : "") : "") + "</button>" +
+      (token ? '<button type="button" class="pub-forget" data-act="forget">Oublier le jeton</button>' : "") +
+      "</form>" +
+      '<ol class="pub-log" id="pubLog" hidden></ol>' +
+      "</div>";
+    if (!dlg.open) dlg.showModal();
+    const f = document.getElementById("pubForm");
+    f.addEventListener("submit", (e) => { e.preventDefault(); publish(groups, f); });
+  }
+
+  async function publish(groups, f) {
+    const repo = f.repo.value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/+$/, "");
+    const token = f.token.value.trim();
+    const log = document.getElementById("pubLog");
+    const btn = f.querySelector(".pub-go");
+    const step = (txt, cls) => { log.hidden = false; const li = document.createElement("li"); li.className = cls || ""; li.innerHTML = txt; log.appendChild(li); li.scrollIntoView({ block: "nearest" }); return li; };
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { step("Le dépôt doit s'écrire <code>utilisateur/depot</code>.", "err"); return; }
+    store.set(LS_REPO, repo);
+    if (f.remember.checked) store.set(LS_TOKEN, token); else store.del(LS_TOKEN);
+    btn.disabled = true;
+    log.innerHTML = "";
+    try {
+      step("Connexion au dépôt <b>" + esc(repo) + "</b>…");
+      const info = await gh(token, "GET", "/repos/" + repo);
+      if (info.permissions && !info.permissions.push) { const e = new Error("no push"); e.status = 403; throw e; }
+      const branch = info.default_branch || "main";
+      const ref = await gh(token, "GET", "/repos/" + repo + "/git/ref/heads/" + encodeURIComponent(branch));
+      const parent = ref.object.sha;
+      const base = await gh(token, "GET", "/repos/" + repo + "/git/commits/" + parent);
+
+      const tree = [];
+      for (const g of groups) for (const file of g.files) {
+        const li = step("Envoi de <code>" + esc(file.path) + "</code>…");
+        const content = file.blob ? await b64Blob(file.blob) : b64Text(file.text);
+        const blob = await gh(token, "POST", "/repos/" + repo + "/git/blobs", { content: content, encoding: "base64" });
+        tree.push({ path: file.path, mode: "100644", type: "blob", sha: blob.sha });
+        li.classList.add("ok");
+      }
+      step("Création de l'envoi…");
+      const newTree = await gh(token, "POST", "/repos/" + repo + "/git/trees", { base_tree: base.tree.sha, tree: tree });
+      const message = "☀ Publication depuis le site : " + groups.map((g) => g.section.nom).join(", ");
+      const commit = await gh(token, "POST", "/repos/" + repo + "/git/commits", { message: message, tree: newTree.sha, parents: [parent] });
+      await gh(token, "PATCH", "/repos/" + repo + "/git/refs/heads/" + encodeURIComponent(branch), { sha: commit.sha });
+      step("✦ Publié ! GitHub met maintenant le site à jour : comptez 1 à 3 minutes, puis rechargez les pages. " +
+        '<a href="https://github.com/' + esc(repo) + "/commit/" + commit.sha + '" target="_blank" rel="noopener">Voir l\'envoi sur GitHub</a>', "ok done");
+      groups.forEach((g) => { const d = store.get(g.section.key); if (d) store.set("sept-cristaux-envoye-" + g.section.key, JSON.stringify(JSON.parse(d))); });
+      sun.classList.remove("pending");
+      const hint = document.getElementById("sunHint"); if (hint) hint.hidden = true;
+      sun.classList.add("published");
+      setTimeout(() => sun.classList.remove("published"), 4000);
+    } catch (e) {
+      step(esc(explain(e)), "err");
+      btn.disabled = false;
+    }
+  }
+
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) return dlg.close();
+    const a = e.target.closest("[data-act]");
+    if (!a) return;
+    if (a.dataset.act === "close") dlg.close();
+    if (a.dataset.act === "forget") { store.del(LS_TOKEN); open(); }
+  });
+  sun.addEventListener("click", open);
+  sun.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+
+  // Le soleil signale qu'il y a quelque chose à publier
+  pendingCount().then((n) => {
+    if (!n) return;
+    sun.classList.add("pending");
+    const hint = document.getElementById("sunHint");
+    if (hint) { hint.hidden = false; hint.textContent = "☀ " + n + " section" + (n > 1 ? "s" : "") + " à publier — cliquez sur le soleil"; }
+    const t = sun.querySelector("title");
+    if (t) t.textContent = n + " section" + (n > 1 ? "s" : "") + " modifiée" + (n > 1 ? "s" : "") + " — cliquer pour publier sur GitHub";
+  });
 })();
 
 </script>
