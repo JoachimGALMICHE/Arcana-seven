@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Le Futhark Ancien — Les Sept Cristaux</title>
-<meta name="description" content="Les vingt-quatre runes de l’alphabet runique le plus ancien, réparties en trois familles de huit : les ættir. Pour chacune : son sens, sa lecture à l’endroit et renversée.">
+<meta name="description" content="Les vingt-quatre runes de l’alphabet runique le plus ancien, réparties en trois familles de huit : les ættir. Pour chacune : son nom, son sens, ses mots-clés et sa signification.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -1078,6 +1078,93 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
   .div-stage.n7 .stone-label { font-size: 0.55rem; }
 }
 
+/* ---------- Mode « Mon tirage » ---------- */
+.div-mode { display: flex; border: 1px solid var(--accent); box-shadow: 0 0 14px var(--accent-soft); }
+.div-mode button {
+  background: none; border: 0; cursor: pointer;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.9rem; letter-spacing: 0.06em;
+  color: var(--text-dim); padding: 0.55rem 1.3rem;
+}
+.div-mode button + button { border-left: 1px solid var(--accent); }
+.div-mode button.on { background: var(--accent); color: #0b0716; }
+.div-mode-hint { color: var(--text-dim); font-size: 1rem; text-align: center; margin-top: -0.4rem; }
+
+.stone.pick .face.back polygon { stroke-opacity: 0.85; stroke-dasharray: 5 5; animation: pickPulse 2.4s ease-in-out infinite; }
+.stone.pick:hover .face.back polygon { fill: color-mix(in srgb, var(--pc) 15%, transparent); stroke-dasharray: none; }
+.stone.pick:hover .stone-inner { transform: translateY(-3px); }
+.pick-hint { font-style: normal; font-family: "Cinzel", Georgia, serif; font-size: 0.68rem; color: #fff; opacity: 0.75; }
+@keyframes pickPulse { 0%, 100% { filter: drop-shadow(0 0 2px var(--pc)); } 50% { filter: drop-shadow(0 0 9px var(--pc)); } }
+.stone.just .stone-inner { animation: placeIn 0.8s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes placeIn { from { transform: rotateY(0deg) scale(0.8); } to { transform: rotateY(180deg) scale(1); } }
+
+.rd-pick, .rd-change {
+  font-family: "Cinzel", Georgia, serif; font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer;
+  background: none; color: var(--pc); border: 1px dashed var(--pc); padding: 0.35rem 0.9rem;
+}
+.rd-pick:hover, .rd-change:hover { border-style: solid; box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 40%, transparent); }
+.rd-change { margin-left: 0.6rem; padding: 0.15rem 0.6rem; font-size: 0.7rem; }
+
+/* Fenêtre de choix de la rune */
+.div-picker { --ac: var(--pc, var(--accent)); width: min(760px, 94vw); }
+.pk { padding: 1.5rem 1.7rem 1.6rem; max-height: 90vh; overflow-y: auto; }
+.pk-pos { font-family: "Cinzel", Georgia, serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--text-dim); }
+.pk h2 { color: var(--pc); font-size: 1.5rem; text-shadow: 0 0 10px color-mix(in srgb, var(--pc) 50%, transparent); margin-right: 2rem; }
+.pk-sens { color: var(--text-dim); font-style: italic; margin-bottom: 0.8rem; }
+.pk-orient { display: inline-flex; border: 1px solid var(--pc); margin-bottom: 0.6rem; }
+.pk-orient button { background: none; border: 0; color: var(--text-dim); font-family: "Cinzel", Georgia, serif; font-size: 0.82rem; padding: 0.4rem 1rem; cursor: pointer; }
+.pk-orient button + button { border-left: 1px solid var(--pc); }
+.pk-orient button.on { background: var(--pc); color: #0b0716; }
+.pk-help { font-size: 0.98rem; color: var(--text); margin-bottom: 0.3rem; }
+.pk-aett { margin-top: 0.7rem; }
+.pk-aett > span { font-family: "Cinzel", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--text-dim); }
+.pk-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.3rem; }
+.pk-rune {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  background: rgba(8, 6, 16, 0.8); border: 1px solid rgba(160, 185, 255, 0.2);
+  color: var(--text); cursor: pointer; padding: 0.45rem 0.2rem 0.35rem; font-family: inherit;
+  transition: all 0.2s;
+}
+.pk-rune svg { width: 22px; height: 38px; overflow: visible; }
+.pk-rune svg path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pk-rune span { font-family: "Cinzel", Georgia, serif; font-size: 0.6rem; letter-spacing: 0.03em; }
+.pk-rune.sym::after { content: "◇"; position: absolute; top: 2px; right: 4px; font-size: 0.55rem; color: var(--text-dim); }
+.pk-rune:hover:not(:disabled) { border-color: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 40%, transparent); }
+.pk-rune:hover:not(:disabled) svg { filter: drop-shadow(0 0 4px var(--pc)); }
+.pk-rune.on { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 20%, #0b0716); }
+.pk-rune:disabled { opacity: 0.25; cursor: not-allowed; }
+.pk-note { font-size: 0.88rem; color: var(--text-dim); font-style: italic; margin-top: 0.7rem; }
+.pk .row { display: flex; justify-content: flex-end; margin-top: 0.6rem; }
+.pk .row button { font-family: inherit; font-size: 0.98rem; padding: 0.35rem 0.9rem; cursor: pointer; background: none; }
+@media (max-width: 700px) {
+  .pk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pk { padding: 1.2rem 1rem; }
+  .div-mode button { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+}
+
+/* Aspect sombre (dépliable) */
+.rd-ombre { margin: 0.3rem 0 0.2rem; }
+.rd-ombre summary {
+  cursor: pointer; list-style: none; display: inline-block;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.1em;
+  color: #ff8fa3; border-bottom: 1px dashed rgba(255, 143, 163, 0.5);
+}
+.rd-ombre summary::-webkit-details-marker { display: none; }
+.rd-ombre summary::before { content: "▸ "; }
+.rd-ombre[open] summary::before { content: "▾ "; }
+.rd-ombre p { color: #e8c9d0; font-size: 1rem; margin-top: 0.2rem; }
+
+/* Lecture « ombre » : renversée, ou aspect sombre d'une rune symétrique */
+.stone.shadow .face.front polygon { fill: color-mix(in srgb, #ff2d55 14%, #0b0716); }
+.stone.shadow .rune-glyph { filter: drop-shadow(0 0 3px #ffb3c0) drop-shadow(0 0 8px #ff2d55) !important; }
+.rd-ombre.light summary { color: var(--accent); border-bottom-color: var(--accent-soft); }
+.rd-ombre.light p { color: var(--text); }
+.div-picker.ombre { --pc: #ff4d6d !important; }
+.pk-orient { margin-bottom: 0.3rem; }
+.pk-note { margin: 0.2rem 0 0.6rem !important; }
+.fut-sym { font-size: 0.7rem; color: var(--text-dim); vertical-align: middle; }
+.div-mode-hint { margin-top: 0; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -1102,7 +1189,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
     </svg>
     <span class="page-num">CRISTAL 6 · ANNEXE</span>
     <h1>Le Futhark Ancien</h1>
-    <p class="intro">Les vingt-quatre runes de l’alphabet runique le plus ancien, réparties en trois familles de huit : les ættir. Pour chacune : son sens, sa lecture à l’endroit et renversée.</p>
+    <p class="intro">Les vingt-quatre runes de l’alphabet runique le plus ancien, réparties en trois familles de huit : les ættir. Pour chacune : son nom, son sens, ses mots-clés et sa signification.</p>
   </header>
 
 
@@ -1224,7 +1311,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
 /* ==========================================================
    Le Futhark ancien — 24 runes
    Tracés dessinés en SVG (aucune police runique nécessaire).
-   renverse: null → rune symétrique, qui ne peut pas être renversée.
+   Chaque rune se lit à l'endroit uniquement.
    ========================================================== */
 window.FUTHARK = {
   aetts: [
@@ -1237,156 +1324,123 @@ window.FUTHARK = {
       trace: "M-4,-20 V20 M-4,-11 L8,-19 M-4,-1 L8,-9",
       mots: ["abondance", "prospérité", "énergie", "gain"],
       endroit: "Richesse acquise ou à venir, réussite matérielle, énergie créatrice qui circule. Ce qui est gagné doit circuler pour rester.",
-      renverse: "Perte ou gaspillage, avidité, énergie bloquée. Prenez garde à ce que vous possédez… ou à ce qui vous possède.",
       assoc: "Freyr et Freyja" },
     { id: "uruz", nom: "Uruz", son: "U", aett: "freyr", sens: "L'aurochs",
       trace: "M-7,20 V-20 L7,-8 V20",
       mots: ["force", "vitalité", "santé", "endurance"],
       endroit: "Force brute et vitalité, santé retrouvée, courage d'affronter un changement. Une énergie sauvage à canaliser.",
-      renverse: "Faiblesse, maladie, force mal dirigée ou violence. Une occasion qui file faute d'élan.",
       assoc: "L'aurochs, la terre sauvage" },
     { id: "thurisaz", nom: "Thurisaz", son: "Th", aett: "freyr", sens: "Le géant, l'épine",
       trace: "M-5,-20 V20 M-5,-9 L6,0 L-5,9",
       mots: ["protection", "défense", "conflit", "réflexion"],
       endroit: "Force défensive, obstacle qui protège, seuil à franchir. Réfléchir avant d'agir : la décision mérite d'être pesée.",
-      renverse: "Danger, impulsivité, trahison, décision hâtive. Ne forcez pas le passage.",
       assoc: "Thor et les géants (thurses)" },
     { id: "ansuz", nom: "Ansuz", son: "A", aett: "freyr", sens: "Le dieu, la bouche",
       trace: "M-5,-20 V20 M-5,-20 L7,-11 M-5,-8 L7,1",
       mots: ["message", "sagesse", "parole", "inspiration"],
       endroit: "Message ou conseil important, sagesse transmise, parole juste. Le moment d'écouter — et de bien parler.",
-      renverse: "Malentendu, mensonge, manipulation, mauvais conseil. Méfiez-vous des belles paroles.",
       assoc: "Odin" },
     { id: "raidho", nom: "Raidho", son: "R", aett: "freyr", sens: "La chevauchée, le voyage",
       trace: "M-6,20 V-20 L6,-12 L-6,-3 L6,20",
       mots: ["voyage", "chemin", "rythme", "juste ordre"],
       endroit: "Voyage, déplacement ou évolution. Vous êtes sur le bon chemin ; la décision prise est juste.",
-      renverse: "Retard, voyage contrarié, direction perdue, rigidité. Le chemin doit être repensé.",
       assoc: "Le chariot du soleil" },
     { id: "kenaz", nom: "Kenaz", son: "K", aett: "freyr", sens: "La torche",
       trace: "M6,-13 L-6,0 L6,13",
       mots: ["lumière", "connaissance", "créativité", "révélation"],
       endroit: "Clarté, inspiration, talent créatif, compréhension soudaine. Le feu de la forge qui transforme la matière.",
-      renverse: "Obscurité, perte d'inspiration, fin d'un projet ou d'une relation, vérité encore cachée.",
       assoc: "Le feu de la forge" },
     { id: "gebo", nom: "Gebo", son: "G", aett: "freyr", sens: "Le don",
       trace: "M-9,-16 L9,16 M9,-16 L-9,16",
       mots: ["échange", "alliance", "générosité", "équilibre"],
       endroit: "Don, alliance, union, échange équilibré. Ce qui est donné revient ; un lien se noue.",
-      renverse: null,
-      ombre: "Dépendance, dette, sacrifice excessif : un échange qui ne va que dans un sens.",
       assoc: "Odin, les serments" },
     { id: "wunjo", nom: "Wunjo", son: "W", aett: "freyr", sens: "La joie",
       trace: "M-5,20 V-20 L6,-11 L-5,-2",
       mots: ["joie", "harmonie", "réussite", "communauté"],
       endroit: "Joie, bien-être, harmonie dans le groupe, souhait exaucé. Le travail porte ses fruits.",
-      renverse: "Tristesse, isolement, conflit au sein du groupe. La joie est différée, pas perdue.",
       assoc: "La bannière du clan" },
 
     { id: "hagalaz", nom: "Hagalaz", son: "H", aett: "heimdall", sens: "La grêle",
       trace: "M-7,-20 V20 M7,-20 V20 M-7,-6 L7,6",
       mots: ["perturbation", "épreuve", "nature", "transformation"],
       endroit: "Événement imprévu et inévitable. L'épreuve détruit pour permettre de reconstruire, plus solide.",
-      renverse: null,
-      ombre: "Catastrophe subie, stagnation après la crise, refus du changement.",
       assoc: "La grêle, graine de glace" },
     { id: "naudhiz", nom: "Naudhiz", son: "N", aett: "heimdall", sens: "Le besoin, la nécessité",
       trace: "M0,-20 V20 M-7,-6 L7,6",
       mots: ["besoin", "contrainte", "patience", "résilience"],
       endroit: "Manque ou contrainte qui oblige à se dépasser. Patience et endurance : faites avec ce que vous avez.",
-      renverse: null,
-      ombre: "Privation, désir inassouvi, angoisse ; le besoin qui gouverne tout.",
       assoc: "Les Nornes, le feu de détresse" },
     { id: "isa", nom: "Isa", son: "I", aett: "heimdall", sens: "La glace",
       trace: "M0,-20 V20",
       mots: ["immobilité", "attente", "concentration", "gel"],
       endroit: "Pause, situation figée, temps de réflexion. Ne forcez rien : la glace fondra en son temps.",
-      renverse: null,
-      ombre: "Blocage, froideur, isolement, égoïsme.",
       assoc: "La glace primordiale" },
     { id: "jera", nom: "Jera", son: "J (Y)", aett: "heimdall", sens: "L'année, la récolte",
       trace: "M-2,-14 L-9,-4 L-2,6 M2,-6 L9,4 L2,14",
       mots: ["cycle", "récolte", "patience", "juste retour"],
       endroit: "Récolte de ce qui a été semé, cycle qui s'achève, résultat juste au bon moment.",
-      renverse: null,
-      ombre: "Mauvais moment, récolte maigre, impatience qui gâche le fruit.",
       assoc: "La roue des saisons" },
     { id: "eihwaz", nom: "Eihwaz", son: "Ei", aett: "heimdall", sens: "L'if",
       trace: "M0,-20 V20 M0,-20 L7,-13 M0,20 L-7,13",
       mots: ["endurance", "protection", "passage", "transformation"],
       endroit: "Endurance, fiabilité, protection. Un passage entre deux états : tenez bon, l'arbre ne rompt pas.",
-      renverse: null,
-      ombre: "Confusion, faiblesse face à l'épreuve, peur de la fin.",
       assoc: "Yggdrasil, l'arbre-monde" },
     { id: "perthro", nom: "Perthro", son: "P", aett: "heimdall", sens: "Le cornet à dés, le mystère",
       trace: "M-6,-20 V20 M-6,-14 L3,-6 L8,-14 M-6,14 L3,6 L8,14",
       mots: ["destin", "secret", "hasard", "initiation"],
       endroit: "Mystère, chance, secret qui se révèle, part du destin. Une connaissance cachée attend d'être trouvée.",
-      renverse: "Secret mal gardé, mauvaise surprise, stagnation, perte de foi.",
       assoc: "Les Nornes, Frigg" },
     { id: "algiz", nom: "Algiz", son: "Z", aett: "heimdall", sens: "L'élan, la protection",
       trace: "M0,20 V-20 M0,-5 L-9,-17 M0,-5 L9,-17",
       mots: ["protection", "bouclier", "présence", "éveil"],
       endroit: "Protection, défense, présence divine ou alliée. Écoutez votre instinct : il vous garde.",
-      renverse: "Vulnérabilité, danger caché, protection retirée. Prudence.",
       assoc: "Heimdall, les Valkyries" },
     { id: "sowilo", nom: "Sowilo", son: "S", aett: "heimdall", sens: "Le soleil",
       trace: "M6,-18 L-6,-6 L6,6 L-6,18",
       mots: ["victoire", "réussite", "énergie", "clarté"],
       endroit: "Succès, vitalité, victoire, lumière sur le chemin. La force du soleil vous accompagne.",
-      renverse: null,
-      ombre: "Orgueil, épuisement, objectifs illusoires : se brûler à trop de lumière.",
       assoc: "Sól, le soleil" },
 
     { id: "tiwaz", nom: "Tiwaz", son: "T", aett: "tyr", sens: "Le dieu Tyr",
       trace: "M0,-20 V20 M-9,-10 L0,-20 L9,-10",
       mots: ["justice", "honneur", "courage", "sacrifice"],
       endroit: "Victoire juste, courage, honneur. Un sacrifice consenti pour le bien commun.",
-      renverse: "Injustice, lâcheté, conflit perdu, énergie dispersée.",
       assoc: "Tyr" },
     { id: "berkano", nom: "Berkano", son: "B", aett: "tyr", sens: "Le bouleau",
       trace: "M-6,-20 V20 M-6,-20 L6,-10 L-6,0 L6,10 L-6,20",
       mots: ["naissance", "croissance", "fertilité", "renouveau"],
       endroit: "Naissance, nouveau départ, croissance, soin maternel. Un projet qui grandit doucement.",
-      renverse: "Croissance bloquée, soucis familiaux, inquiétude, stérilité d'un projet.",
       assoc: "Frigg, la déesse mère" },
     { id: "ehwaz", nom: "Ehwaz", son: "E", aett: "tyr", sens: "Le cheval",
       trace: "M-7,20 V-20 L0,-9 L7,-20 V20",
       mots: ["mouvement", "confiance", "partenariat", "progrès"],
       endroit: "Progrès, déplacement, collaboration loyale. Confiance mutuelle entre le cavalier et sa monture.",
-      renverse: "Désaccord, méfiance, changement contrarié, agitation sans but.",
       assoc: "Sleipnir, le cheval d'Odin" },
     { id: "mannaz", nom: "Mannaz", son: "M", aett: "tyr", sens: "L'humain",
       trace: "M-7,20 V-20 L7,-5 M7,20 V-20 L-7,-5",
       mots: ["humanité", "soi", "entraide", "intelligence"],
       endroit: "Soi et les autres, entraide, conscience de sa place. Le moment de regarder en soi.",
-      renverse: "Isolement, égoïsme, illusion sur soi-même, adversaire parmi les proches.",
       assoc: "Heimdall (Rígr), père des hommes" },
     { id: "laguz", nom: "Laguz", son: "L", aett: "tyr", sens: "L'eau, le lac",
       trace: "M-4,20 V-20 L7,-10",
       mots: ["intuition", "émotions", "flux", "rêves"],
       endroit: "Intuition, rêves, émotions. Laissez-vous porter par le courant ; l'eau guérit.",
-      renverse: "Confusion, peur, mauvais jugement ; se noyer dans ses émotions.",
       assoc: "Njörd, les eaux" },
     { id: "ingwaz", nom: "Ingwaz", son: "Ng", aett: "tyr", sens: "Le dieu Ing",
       trace: "M0,-12 L8,0 L0,12 L-8,0 Z",
       mots: ["gestation", "achèvement", "paix", "potentiel"],
       endroit: "Fin d'une étape et repos fertile. Le potentiel est prêt à éclore ; paix du foyer.",
-      renverse: null,
-      ombre: "Impuissance, mouvement sans résultat, enfermement sur soi.",
       assoc: "Ing (Freyr)" },
     { id: "dagaz", nom: "Dagaz", son: "D", aett: "tyr", sens: "Le jour, l'aube",
       trace: "M-8,-15 V15 L8,-15 V15 Z",
       mots: ["éveil", "percée", "transformation", "espoir"],
       endroit: "Aube, percée, transformation radicale et lumineuse. La clarté arrive d'un coup.",
-      renverse: null,
-      ombre: "Aveuglement, fin d'un cycle subie, désespoir avant l'aube.",
       assoc: "Dagr, le jour" },
     { id: "othala", nom: "Othala", son: "O", aett: "tyr", sens: "Le domaine ancestral",
       trace: "M-8,-6 L0,-18 L8,-6 M8,-6 L-9,17 M-8,-6 L9,17",
       mots: ["héritage", "foyer", "racines", "transmission"],
       endroit: "Héritage, foyer, appartenance, valeurs transmises. Un bien durable, matériel ou spirituel.",
-      renverse: "Rupture avec ses racines, conflit familial, perte de biens, préjugés hérités.",
       assoc: "Odin, les ancêtres" },
   ],
 };
@@ -1412,7 +1466,7 @@ window.FUTHARK = {
     let idx = 0;
     list.innerHTML = F.aetts.map((a) => {
       const runes = F.runes.filter((r) => r.aett === a.id);
-      const shown = runes.filter((r) => !t || norm([r.nom, r.sens, r.son, r.mots.join(" "), r.endroit, r.renverse, r.ombre, r.assoc].join(" ")).includes(t));
+      const shown = runes.filter((r) => !t || norm([r.nom, r.sens, r.son, r.mots.join(" "), r.endroit, r.assoc].join(" ")).includes(t));
       const start = F.runes.indexOf(runes[0]);
       if (!shown.length) return "";
       return '<section class="aett"><header><h2>' + esc(a.nom) + "</h2><p>" + esc(a.desc) + "</p></header>" +
@@ -1420,7 +1474,7 @@ window.FUTHARK = {
           const num = F.runes.indexOf(r) + 1;
           return '<button type="button" class="fut-tile" data-id="' + r.id + '">' +
             '<span class="fut-num">' + num + "</span>" + glyph(r, "fut-glyph") +
-            "<h3>" + esc(r.nom) + "</h3>" +
+            "<h3>" + esc(r.nom) + "" + "</h3>" +
             '<span class="fut-sens">' + esc(r.sens) + "</span>" +
             '<span class="fut-mots">' + r.mots.slice(0, 3).map(esc).join(" · ") + "</span></button>";
         }).join("") + "</div></section>";
@@ -1442,10 +1496,7 @@ window.FUTHARK = {
       "<h2>" + esc(r.nom) + "</h2>" +
       '<p class="fut-sens-l">' + esc(r.sens) + "</p>" +
       '<p class="rd-mots">' + r.mots.map(esc).join(" · ") + "</p>" +
-      "<h4>À L'ENDROIT</h4><p>" + esc(r.endroit) + "</p>" +
-      (r.renverse
-        ? '<h4 class="rev">RENVERSÉE ' + glyph(r, "mini", true) + "</h4><p>" + esc(r.renverse) + "</p>"
-        : '<h4 class="rev">ASPECT SOMBRE</h4><p>' + esc(r.ombre) + '</p><p class="fut-note">Rune symétrique : elle ne peut pas être tirée renversée. Son aspect sombre se lit selon les runes qui l\'entourent.</p>') +
+      "<h4>SIGNIFICATION</h4><p>" + esc(r.endroit) + "</p>" +
       (r.assoc ? "<h4>ASSOCIATION</h4><p>" + esc(r.assoc) + "</p>" : "") +
       '<div class="fiche-nav">' +
       (prev ? '<button data-go="' + prev.id + '">← ' + esc(prev.nom) + "</button>" : "<span></span>") +

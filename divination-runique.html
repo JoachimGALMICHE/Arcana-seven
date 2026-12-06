@@ -1142,6 +1142,29 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
   .div-mode button { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
 }
 
+/* Aspect sombre (dépliable) */
+.rd-ombre { margin: 0.3rem 0 0.2rem; }
+.rd-ombre summary {
+  cursor: pointer; list-style: none; display: inline-block;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.1em;
+  color: #ff8fa3; border-bottom: 1px dashed rgba(255, 143, 163, 0.5);
+}
+.rd-ombre summary::-webkit-details-marker { display: none; }
+.rd-ombre summary::before { content: "▸ "; }
+.rd-ombre[open] summary::before { content: "▾ "; }
+.rd-ombre p { color: #e8c9d0; font-size: 1rem; margin-top: 0.2rem; }
+
+/* Lecture « ombre » : renversée, ou aspect sombre d'une rune symétrique */
+.stone.shadow .face.front polygon { fill: color-mix(in srgb, #ff2d55 14%, #0b0716); }
+.stone.shadow .rune-glyph { filter: drop-shadow(0 0 3px #ffb3c0) drop-shadow(0 0 8px #ff2d55) !important; }
+.rd-ombre.light summary { color: var(--accent); border-bottom-color: var(--accent-soft); }
+.rd-ombre.light p { color: var(--text); }
+.div-picker.ombre { --pc: #ff4d6d !important; }
+.pk-orient { margin-bottom: 0.3rem; }
+.pk-note { margin: 0.2rem 0 0.6rem !important; }
+.fut-sym { font-size: 0.7rem; color: var(--text-dim); vertical-align: middle; }
+.div-mode-hint { margin-top: 0; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -62 70 124'%3E%3Cpolygon points='0,-60 32,-30 32,30 0,60 -32,30 -32,-30' fill='%23ffd84a33' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
 </head>
@@ -1178,16 +1201,11 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
         <button type="button" data-n="5" aria-pressed="false"><b>5</b><span>La Croix des Runes</span></button>
         <button type="button" data-n="7" aria-pressed="false"><b>7</b><span>Les Sept Cristaux</span></button>
       </div>
-      <div class="div-mode" role="group" aria-label="Mode de tirage">
-        <button type="button" data-mode="reel" class="on" aria-pressed="true">✋ Mon tirage</button>
-        <button type="button" data-mode="virtuel" aria-pressed="false">✦ Tirage virtuel</button>
-      </div>
-      <p class="div-mode-hint" id="divModeHint"></p>
+      <p class="div-mode-hint">Tirez vos runes, puis cliquez sur chaque emplacement pour indiquer la rune obtenue.</p>
       <div class="div-intro"><h2 id="divTitle"></h2><p id="divDesc"></p></div>
       <div class="div-q"><input id="divQuestion" type="text" placeholder="Votre question (facultatif)…" aria-label="Votre question"></div>
       <div class="div-buttons">
-        <button type="button" class="main" id="divDraw">Tirer les runes</button>
-        <button type="button" id="divAll" hidden>Révéler toutes les runes</button>
+        <button type="button" id="divDraw" hidden>↺ Effacer mon tirage</button>
       </div>
       <p class="div-qshow" id="divQShow" hidden></p>
     </div>
@@ -1308,7 +1326,7 @@ button.primary { background: var(--accent) !important; color: #120a1c !important
 /* ==========================================================
    Le Futhark ancien — 24 runes
    Tracés dessinés en SVG (aucune police runique nécessaire).
-   renverse: null → rune symétrique, qui ne peut pas être renversée.
+   Chaque rune se lit à l'endroit uniquement.
    ========================================================== */
 window.FUTHARK = {
   aetts: [
@@ -1321,156 +1339,123 @@ window.FUTHARK = {
       trace: "M-4,-20 V20 M-4,-11 L8,-19 M-4,-1 L8,-9",
       mots: ["abondance", "prospérité", "énergie", "gain"],
       endroit: "Richesse acquise ou à venir, réussite matérielle, énergie créatrice qui circule. Ce qui est gagné doit circuler pour rester.",
-      renverse: "Perte ou gaspillage, avidité, énergie bloquée. Prenez garde à ce que vous possédez… ou à ce qui vous possède.",
       assoc: "Freyr et Freyja" },
     { id: "uruz", nom: "Uruz", son: "U", aett: "freyr", sens: "L'aurochs",
       trace: "M-7,20 V-20 L7,-8 V20",
       mots: ["force", "vitalité", "santé", "endurance"],
       endroit: "Force brute et vitalité, santé retrouvée, courage d'affronter un changement. Une énergie sauvage à canaliser.",
-      renverse: "Faiblesse, maladie, force mal dirigée ou violence. Une occasion qui file faute d'élan.",
       assoc: "L'aurochs, la terre sauvage" },
     { id: "thurisaz", nom: "Thurisaz", son: "Th", aett: "freyr", sens: "Le géant, l'épine",
       trace: "M-5,-20 V20 M-5,-9 L6,0 L-5,9",
       mots: ["protection", "défense", "conflit", "réflexion"],
       endroit: "Force défensive, obstacle qui protège, seuil à franchir. Réfléchir avant d'agir : la décision mérite d'être pesée.",
-      renverse: "Danger, impulsivité, trahison, décision hâtive. Ne forcez pas le passage.",
       assoc: "Thor et les géants (thurses)" },
     { id: "ansuz", nom: "Ansuz", son: "A", aett: "freyr", sens: "Le dieu, la bouche",
       trace: "M-5,-20 V20 M-5,-20 L7,-11 M-5,-8 L7,1",
       mots: ["message", "sagesse", "parole", "inspiration"],
       endroit: "Message ou conseil important, sagesse transmise, parole juste. Le moment d'écouter — et de bien parler.",
-      renverse: "Malentendu, mensonge, manipulation, mauvais conseil. Méfiez-vous des belles paroles.",
       assoc: "Odin" },
     { id: "raidho", nom: "Raidho", son: "R", aett: "freyr", sens: "La chevauchée, le voyage",
       trace: "M-6,20 V-20 L6,-12 L-6,-3 L6,20",
       mots: ["voyage", "chemin", "rythme", "juste ordre"],
       endroit: "Voyage, déplacement ou évolution. Vous êtes sur le bon chemin ; la décision prise est juste.",
-      renverse: "Retard, voyage contrarié, direction perdue, rigidité. Le chemin doit être repensé.",
       assoc: "Le chariot du soleil" },
     { id: "kenaz", nom: "Kenaz", son: "K", aett: "freyr", sens: "La torche",
       trace: "M6,-13 L-6,0 L6,13",
       mots: ["lumière", "connaissance", "créativité", "révélation"],
       endroit: "Clarté, inspiration, talent créatif, compréhension soudaine. Le feu de la forge qui transforme la matière.",
-      renverse: "Obscurité, perte d'inspiration, fin d'un projet ou d'une relation, vérité encore cachée.",
       assoc: "Le feu de la forge" },
     { id: "gebo", nom: "Gebo", son: "G", aett: "freyr", sens: "Le don",
       trace: "M-9,-16 L9,16 M9,-16 L-9,16",
       mots: ["échange", "alliance", "générosité", "équilibre"],
       endroit: "Don, alliance, union, échange équilibré. Ce qui est donné revient ; un lien se noue.",
-      renverse: null,
-      ombre: "Dépendance, dette, sacrifice excessif : un échange qui ne va que dans un sens.",
       assoc: "Odin, les serments" },
     { id: "wunjo", nom: "Wunjo", son: "W", aett: "freyr", sens: "La joie",
       trace: "M-5,20 V-20 L6,-11 L-5,-2",
       mots: ["joie", "harmonie", "réussite", "communauté"],
       endroit: "Joie, bien-être, harmonie dans le groupe, souhait exaucé. Le travail porte ses fruits.",
-      renverse: "Tristesse, isolement, conflit au sein du groupe. La joie est différée, pas perdue.",
       assoc: "La bannière du clan" },
 
     { id: "hagalaz", nom: "Hagalaz", son: "H", aett: "heimdall", sens: "La grêle",
       trace: "M-7,-20 V20 M7,-20 V20 M-7,-6 L7,6",
       mots: ["perturbation", "épreuve", "nature", "transformation"],
       endroit: "Événement imprévu et inévitable. L'épreuve détruit pour permettre de reconstruire, plus solide.",
-      renverse: null,
-      ombre: "Catastrophe subie, stagnation après la crise, refus du changement.",
       assoc: "La grêle, graine de glace" },
     { id: "naudhiz", nom: "Naudhiz", son: "N", aett: "heimdall", sens: "Le besoin, la nécessité",
       trace: "M0,-20 V20 M-7,-6 L7,6",
       mots: ["besoin", "contrainte", "patience", "résilience"],
       endroit: "Manque ou contrainte qui oblige à se dépasser. Patience et endurance : faites avec ce que vous avez.",
-      renverse: null,
-      ombre: "Privation, désir inassouvi, angoisse ; le besoin qui gouverne tout.",
       assoc: "Les Nornes, le feu de détresse" },
     { id: "isa", nom: "Isa", son: "I", aett: "heimdall", sens: "La glace",
       trace: "M0,-20 V20",
       mots: ["immobilité", "attente", "concentration", "gel"],
       endroit: "Pause, situation figée, temps de réflexion. Ne forcez rien : la glace fondra en son temps.",
-      renverse: null,
-      ombre: "Blocage, froideur, isolement, égoïsme.",
       assoc: "La glace primordiale" },
     { id: "jera", nom: "Jera", son: "J (Y)", aett: "heimdall", sens: "L'année, la récolte",
       trace: "M-2,-14 L-9,-4 L-2,6 M2,-6 L9,4 L2,14",
       mots: ["cycle", "récolte", "patience", "juste retour"],
       endroit: "Récolte de ce qui a été semé, cycle qui s'achève, résultat juste au bon moment.",
-      renverse: null,
-      ombre: "Mauvais moment, récolte maigre, impatience qui gâche le fruit.",
       assoc: "La roue des saisons" },
     { id: "eihwaz", nom: "Eihwaz", son: "Ei", aett: "heimdall", sens: "L'if",
       trace: "M0,-20 V20 M0,-20 L7,-13 M0,20 L-7,13",
       mots: ["endurance", "protection", "passage", "transformation"],
       endroit: "Endurance, fiabilité, protection. Un passage entre deux états : tenez bon, l'arbre ne rompt pas.",
-      renverse: null,
-      ombre: "Confusion, faiblesse face à l'épreuve, peur de la fin.",
       assoc: "Yggdrasil, l'arbre-monde" },
     { id: "perthro", nom: "Perthro", son: "P", aett: "heimdall", sens: "Le cornet à dés, le mystère",
       trace: "M-6,-20 V20 M-6,-14 L3,-6 L8,-14 M-6,14 L3,6 L8,14",
       mots: ["destin", "secret", "hasard", "initiation"],
       endroit: "Mystère, chance, secret qui se révèle, part du destin. Une connaissance cachée attend d'être trouvée.",
-      renverse: "Secret mal gardé, mauvaise surprise, stagnation, perte de foi.",
       assoc: "Les Nornes, Frigg" },
     { id: "algiz", nom: "Algiz", son: "Z", aett: "heimdall", sens: "L'élan, la protection",
       trace: "M0,20 V-20 M0,-5 L-9,-17 M0,-5 L9,-17",
       mots: ["protection", "bouclier", "présence", "éveil"],
       endroit: "Protection, défense, présence divine ou alliée. Écoutez votre instinct : il vous garde.",
-      renverse: "Vulnérabilité, danger caché, protection retirée. Prudence.",
       assoc: "Heimdall, les Valkyries" },
     { id: "sowilo", nom: "Sowilo", son: "S", aett: "heimdall", sens: "Le soleil",
       trace: "M6,-18 L-6,-6 L6,6 L-6,18",
       mots: ["victoire", "réussite", "énergie", "clarté"],
       endroit: "Succès, vitalité, victoire, lumière sur le chemin. La force du soleil vous accompagne.",
-      renverse: null,
-      ombre: "Orgueil, épuisement, objectifs illusoires : se brûler à trop de lumière.",
       assoc: "Sól, le soleil" },
 
     { id: "tiwaz", nom: "Tiwaz", son: "T", aett: "tyr", sens: "Le dieu Tyr",
       trace: "M0,-20 V20 M-9,-10 L0,-20 L9,-10",
       mots: ["justice", "honneur", "courage", "sacrifice"],
       endroit: "Victoire juste, courage, honneur. Un sacrifice consenti pour le bien commun.",
-      renverse: "Injustice, lâcheté, conflit perdu, énergie dispersée.",
       assoc: "Tyr" },
     { id: "berkano", nom: "Berkano", son: "B", aett: "tyr", sens: "Le bouleau",
       trace: "M-6,-20 V20 M-6,-20 L6,-10 L-6,0 L6,10 L-6,20",
       mots: ["naissance", "croissance", "fertilité", "renouveau"],
       endroit: "Naissance, nouveau départ, croissance, soin maternel. Un projet qui grandit doucement.",
-      renverse: "Croissance bloquée, soucis familiaux, inquiétude, stérilité d'un projet.",
       assoc: "Frigg, la déesse mère" },
     { id: "ehwaz", nom: "Ehwaz", son: "E", aett: "tyr", sens: "Le cheval",
       trace: "M-7,20 V-20 L0,-9 L7,-20 V20",
       mots: ["mouvement", "confiance", "partenariat", "progrès"],
       endroit: "Progrès, déplacement, collaboration loyale. Confiance mutuelle entre le cavalier et sa monture.",
-      renverse: "Désaccord, méfiance, changement contrarié, agitation sans but.",
       assoc: "Sleipnir, le cheval d'Odin" },
     { id: "mannaz", nom: "Mannaz", son: "M", aett: "tyr", sens: "L'humain",
       trace: "M-7,20 V-20 L7,-5 M7,20 V-20 L-7,-5",
       mots: ["humanité", "soi", "entraide", "intelligence"],
       endroit: "Soi et les autres, entraide, conscience de sa place. Le moment de regarder en soi.",
-      renverse: "Isolement, égoïsme, illusion sur soi-même, adversaire parmi les proches.",
       assoc: "Heimdall (Rígr), père des hommes" },
     { id: "laguz", nom: "Laguz", son: "L", aett: "tyr", sens: "L'eau, le lac",
       trace: "M-4,20 V-20 L7,-10",
       mots: ["intuition", "émotions", "flux", "rêves"],
       endroit: "Intuition, rêves, émotions. Laissez-vous porter par le courant ; l'eau guérit.",
-      renverse: "Confusion, peur, mauvais jugement ; se noyer dans ses émotions.",
       assoc: "Njörd, les eaux" },
     { id: "ingwaz", nom: "Ingwaz", son: "Ng", aett: "tyr", sens: "Le dieu Ing",
       trace: "M0,-12 L8,0 L0,12 L-8,0 Z",
       mots: ["gestation", "achèvement", "paix", "potentiel"],
       endroit: "Fin d'une étape et repos fertile. Le potentiel est prêt à éclore ; paix du foyer.",
-      renverse: null,
-      ombre: "Impuissance, mouvement sans résultat, enfermement sur soi.",
       assoc: "Ing (Freyr)" },
     { id: "dagaz", nom: "Dagaz", son: "D", aett: "tyr", sens: "Le jour, l'aube",
       trace: "M-8,-15 V15 L8,-15 V15 Z",
       mots: ["éveil", "percée", "transformation", "espoir"],
       endroit: "Aube, percée, transformation radicale et lumineuse. La clarté arrive d'un coup.",
-      renverse: null,
-      ombre: "Aveuglement, fin d'un cycle subie, désespoir avant l'aube.",
       assoc: "Dagr, le jour" },
     { id: "othala", nom: "Othala", son: "O", aett: "tyr", sens: "Le domaine ancestral",
       trace: "M-8,-6 L0,-18 L8,-6 M8,-6 L-9,17 M-8,-6 L9,17",
       mots: ["héritage", "foyer", "racines", "transmission"],
       endroit: "Héritage, foyer, appartenance, valeurs transmises. Un bien durable, matériel ou spirituel.",
-      renverse: "Rupture avec ses racines, conflit familial, perte de biens, préjugés hérités.",
       assoc: "Odin, les ancêtres" },
   ],
 };
@@ -1541,31 +1526,20 @@ window.FUTHARK = {
 
   const $ = (id) => document.getElementById(id);
   const stage = $("divStage"), readings = $("divReadings"), title = $("divTitle"), desc = $("divDesc"),
-        btnDraw = $("divDraw"), btnAll = $("divAll"), qInput = $("divQuestion"), qShow = $("divQShow");
+        btnClear = $("divDraw"), qInput = $("divQuestion"), qShow = $("divQShow"), picker = $("divPicker");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let n = 3;
-  let mode = "reel";   // "reel" : je saisis mon tirage · "virtuel" : le site tire au hasard
-  let tirage = null;   // [{rune, renversee, revelee}] ou null par emplacement (mode réel)
-  const picker = $("divPicker");
-  const fresh = () => (mode === "reel" ? TIRAGES[n].places.map(() => null) : null);
+  let tirage = [];   // par emplacement : null ou { rune }
+  const fresh = () => TIRAGES[n].places.map(() => null);
 
-  function rand(max) {
-    try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }
-    catch (e) { return Math.floor(Math.random() * max); }
-  }
-  function draw(k) {
-    const pool = RUNES.slice();
-    for (let i = pool.length - 1; i > 0; i--) { const j = rand(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    return pool.slice(0, k).map((r) => ({ rune: r, renversee: r.renverse !== null && rand(2) === 1, revelee: false }));
-  }
 
   const HEX = "0,-58 32,-30 32,30 0,58 -32,30 -32,-30";
-  function stoneSVG(t, c) {
+  function stoneSVG(t) {
     return '<span class="stone-inner">' +
       '<svg class="face back" viewBox="-36 -62 72 124"><polygon points="' + HEX + '"/><g class="sig"><circle r="9"/><path d="M0,-16 V16 M-14,-8 L14,8 M14,-8 L-14,8"/></g></svg>' +
       '<svg class="face front" viewBox="-36 -62 72 124"><polygon points="' + HEX + '"/>' +
-      (t ? '<g class="rune-glyph"' + (t.renversee ? ' transform="rotate(180)"' : "") + '><path d="' + t.rune.trace + '" transform="scale(1.25)"/></g>' : "") +
+      (t ? '<g class="rune-glyph"><path d="' + t.rune.trace + '" transform="scale(1.25)"/></g>' : "") +
       "</svg></span>";
   }
 
@@ -1584,41 +1558,34 @@ window.FUTHARK = {
     const T = TIRAGES[n];
     title.textContent = T.nom;
     desc.textContent = T.desc;
-    stage.className = "div-stage n" + n + (tirage ? " drawn" : "") + " mode-" + mode;
+    stage.className = "div-stage n" + n;
     stage.style.height = T.hauteur ? T.hauteur + "px" : "";
     stage.innerHTML = (n === 7 ? lines(T.places) : "") + T.places.map((p, k) => {
-      const t = tirage && tirage[k];
-      const pick = mode === "reel";
-      return '<button type="button" class="stone' + (t ? " placed" : " empty") + (pick && !t ? " pick" : "") + (t && t.revelee ? " revealed" : "") + (t && t.renversee ? " reversed" : "") +
-        '" data-k="' + k + '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + p.c + ";--d:" + (k * 0.12) + 's"' +
-        (t ? ' aria-label="' + esc(p.nom) + (t.revelee ? " : " + esc(t.rune.nom) + (pick ? " — cliquer pour changer" : "") : " — cliquer pour révéler") + '"'
-           : pick ? ' aria-label="' + esc(p.nom) + ' — choisir la rune tirée"' : " disabled") + ">" +
-        '<span class="stone-num">' + (k + 1) + "</span>" + stoneSVG(t, p.c) +
+      const t = tirage[k];
+      return '<button type="button" class="stone' + (t ? " placed revealed" : " empty pick") +
+        '" data-k="' + k + '" style="left:' + p.x + "%;top:" + p.y + "%;--pc:" + p.c + '"' +
+        ' aria-label="' + esc(p.nom) + (t ? " : " + esc(t.rune.nom) + " — cliquer pour changer" : " — choisir la rune tirée") + '">' +
+        '<span class="stone-num">' + (k + 1) + "</span>" + stoneSVG(t) +
         '<span class="stone-label">' + esc(p.cristal || p.nom.split(" — ")[0]) +
-        (t && t.revelee ? "<b>" + esc(t.rune.nom) + (t.renversee ? " ↻" : "") + "</b>" : pick ? '<i class="pick-hint">+ choisir</i>' : "") + "</span></button>";
+        (t ? "<b>" + esc(t.rune.nom) + "</b>" : '<i class="pick-hint">+ choisir</i>') + "</span></button>";
     }).join("");
   }
 
   function renderReadings() {
     const T = TIRAGES[n];
     readings.innerHTML = T.places.map((p, k) => {
-      const t = tirage && tirage[k];
+      const t = tirage[k];
       let body;
-      if (!t) body = mode === "reel"
-        ? '<p class="rd-wait"><button type="button" class="rd-pick" data-pick="' + k + '">+ Indiquer la rune tirée</button></p>'
-        : '<p class="rd-wait">Tirez les runes pour découvrir la pierre de cet emplacement.</p>';
-      else if (!t.revelee) body = '<p class="rd-wait">Pierre face cachée — cliquez dessus pour la retourner.</p>';
+      if (!t) body = '<p class="rd-wait"><button type="button" class="rd-pick" data-pick="' + k + '">+ Indiquer la rune tirée</button></p>';
       else {
         const r = t.rune;
-        const txt = t.renversee ? r.renverse : r.endroit;
         body = '<div class="rd-rune">' +
-          '<svg viewBox="-14 -24 28 48" aria-hidden="true"><path d="' + r.trace + '"' + (t.renversee ? ' transform="rotate(180)"' : "") + "/></svg>" +
+          '<svg viewBox="-14 -24 28 48" aria-hidden="true"><path d="' + r.trace + '"/></svg>' +
           "<div><h4>" + esc(r.nom) + ' <span class="rd-sens">— ' + esc(r.sens) + "</span></h4>" +
-          '<span class="rd-orient' + (t.renversee ? " rev" : "") + '">' + (t.renversee ? "↻ Renversée" : (r.renverse === null ? "Rune symétrique" : "À l'endroit")) + "</span>" +
           '<p class="rd-mots">' + r.mots.map(esc).join(" · ") + "</p>" +
-          "<p>" + esc(txt) + "</p>" +
+          "<p>" + esc(r.endroit) + "</p>" +
           '<a class="rd-link" href="futhark.html#' + r.id + '">Voir ' + esc(r.nom) + " dans le Futhark →</a>" +
-          (mode === "reel" ? ' <button type="button" class="rd-change" data-pick="' + k + '">Changer</button>' : "") + "</div></div>";
+          ' <button type="button" class="rd-change" data-pick="' + k + '">Changer</button></div></div>';
       }
       return '<li style="--pc:' + p.c + '"><span class="rd-num">' + (k + 1) + "</span><div class=\"rd-body\">" +
         '<h3>' + esc(p.nom) + (p.cristal ? ' <span class="rd-cristal">· cristal ' + esc(p.cristal) + "</span>" : "") + "</h3>" +
@@ -1627,15 +1594,8 @@ window.FUTHARK = {
   }
 
   function updateButtons() {
-    const reel = mode === "reel";
-    const any = tirage && tirage.some((t) => t);
-    const all = tirage && tirage.every((t) => t && t.revelee);
-    btnDraw.textContent = reel ? "↺ Effacer mon tirage" : tirage ? "↺ Nouveau tirage" : "Tirer les runes";
-    btnDraw.hidden = reel && !any;
-    btnAll.hidden = reel || !tirage || all;
-    $("divModeHint").textContent = reel
-      ? "Tirez vos runes en vrai, puis cliquez sur chaque emplacement pour indiquer la rune obtenue."
-      : "Le site tire les runes au hasard. Cliquez ensuite sur chaque pierre pour la retourner.";
+    const any = tirage.some((t) => t);
+    btnClear.hidden = !any;
     const q = qInput.value.trim();
     qShow.hidden = !(any && q);
     qShow.innerHTML = q ? "Question posée : <em>« " + esc(q) + " »</em>" : "";
@@ -1643,56 +1603,17 @@ window.FUTHARK = {
 
   function render() { renderStage(); renderReadings(); updateButtons(); }
 
-  function reveal(k) {
-    const t = tirage && tirage[k];
-    if (!t || t.revelee) return;
-    t.revelee = true;
-    const el = stage.querySelector('.stone[data-k="' + k + '"]');
-    if (el) {
-      el.classList.add("revealed");
-      const lab = el.querySelector(".stone-label");
-      if (lab) lab.insertAdjacentHTML("beforeend", "<b>" + esc(t.rune.nom) + (t.renversee ? " ↻" : "") + "</b>");
-      el.setAttribute("aria-label", TIRAGES[n].places[k].nom + " : " + t.rune.nom);
-    }
-    renderReadings();
-    updateButtons();
-  }
-
   root.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => {
     n = +b.dataset.n;
     tirage = fresh();
     root.querySelectorAll("[data-n]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
     render();
   }));
-  btnDraw.addEventListener("click", () => {
-    if (mode === "reel") { tirage = fresh(); return render(); }
-    tirage = draw(TIRAGES[n].places.length);
-    render();
-    stage.classList.add("dealing");
-    setTimeout(() => stage.classList.remove("dealing"), 1400);
-  });
-  btnAll.addEventListener("click", () => {
-    tirage.forEach((t, k) => { if (t && !t.revelee) setTimeout(() => reveal(k), k * 220); });
-  });
-  stage.addEventListener("click", (e) => {
-    const s = e.target.closest(".stone");
-    if (!s) return;
-    if (mode === "reel") openPicker(+s.dataset.k);
-    else reveal(+s.dataset.k);
-  });
-  readings.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-pick]");
-    if (b) openPicker(+b.dataset.pick);
-  });
+  btnClear.addEventListener("click", () => { tirage = fresh(); render(); });
+  stage.addEventListener("click", (e) => { const s = e.target.closest(".stone"); if (s) openPicker(+s.dataset.k); });
+  readings.addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b) openPicker(+b.dataset.pick); });
 
-  /* ---------- Mode « Mon tirage » : choisir la rune tirée en vrai ---------- */
-  root.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
-    mode = b.dataset.mode;
-    root.querySelectorAll("[data-mode]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-    tirage = fresh();
-    render();
-  }));
-
+  /* ---------- Choisir la rune tirée ---------- */
   let pickK = -1;
   function openPicker(k) {
     pickK = k;
@@ -1705,19 +1626,15 @@ window.FUTHARK = {
       '<span class="pk-pos">Emplacement ' + (k + 1) + (p.cristal ? " · cristal " + esc(p.cristal) : "") + "</span>" +
       "<h2>" + esc(p.nom) + "</h2>" +
       '<p class="pk-sens">' + esc(p.sens) + "</p>" +
-      '<div class="pk-orient" role="group" aria-label="Sens de la rune">' +
-      '<button type="button" data-rev="0" class="' + (cur && cur.renversee ? "" : "on") + '">À l\'endroit</button>' +
-      '<button type="button" data-rev="1" class="' + (cur && cur.renversee ? "on" : "") + '">↻ Renversée</button></div>' +
       '<p class="pk-help">Choisissez la rune tombée à cet emplacement.</p>' +
       window.FUTHARK.aetts.map((a) =>
         '<div class="pk-aett"><span>' + esc(a.nom) + '</span><div class="pk-grid">' +
         RUNES.filter((r) => r.aett === a.id).map((r) => {
           const taken = used.has(r.id);
-          return '<button type="button" class="pk-rune' + (cur && cur.rune.id === r.id ? " on" : "") + (r.renverse === null ? " sym" : "") + '" data-rune="' + r.id + '"' +
+          return '<button type="button" class="pk-rune' + (cur && cur.rune.id === r.id ? " on" : "") + '" data-rune="' + r.id + '"' +
             (taken ? ' disabled title="Déjà placée dans ce tirage"' : ' title="' + esc(r.nom + " — " + r.sens) + '"') + ">" +
             '<svg viewBox="-14 -24 28 48" aria-hidden="true"><path d="' + r.trace + '"/></svg><span>' + esc(r.nom) + "</span></button>";
         }).join("") + "</div></div>").join("") +
-      '<p class="pk-note">Les runes symétriques (marquées ◇) ne peuvent pas être renversées.</p>' +
       (cur ? '<div class="row"><button type="button" class="danger" data-act="clear">Retirer la rune</button></div>' : "") +
       "</div>";
     if (!picker.open) picker.showModal();
@@ -1725,18 +1642,10 @@ window.FUTHARK = {
   }
   picker.addEventListener("click", (e) => {
     if (e.target === picker) return picker.close();
-    const rev = e.target.closest("[data-rev]");
-    if (rev) {
-      picker.querySelectorAll("[data-rev]").forEach((x) => x.classList.toggle("on", x === rev));
-      const t = tirage[pickK];
-      if (t && t.rune.renverse !== null) { t.renversee = rev.dataset.rev === "1"; render(); }
-      return;
-    }
     const rb = e.target.closest("[data-rune]");
     if (rb) {
       const r = RUNES.find((x) => x.id === rb.dataset.rune);
-      const wantRev = !!picker.querySelector('[data-rev="1"].on');
-      tirage[pickK] = { rune: r, renversee: wantRev && r.renverse !== null, revelee: true };
+      tirage[pickK] = { rune: r };
       picker.close();
       render();
       const el = stage.querySelector('.stone[data-k="' + pickK + '"]');
