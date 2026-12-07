@@ -92,14 +92,14 @@ window.BESTIAIRE = {
     },
     {
       "nom": "Amatsuki",
-      "image": "amatsuki stade 1 sur 5.jpg",
+      "image": "1000352318.jpg",
       "espece": "Kitsune",
       "famille": "Esprit Animal",
       "element": "Lumierre",
       "astre": "soleil",
       "evolution": {
-        "nom": "Kitsune a une queue",
-        "stade": 1
+        "nom": "Kitsune a trois queue",
+        "stade": 2
       },
       "description": "Kitsune De Lumière il est Sage et as de formidable talent de guérison.\n\nplus proche d'idal que des entités humanoïdes il en demeure pas moins protecteur envers le sanctuaire",
       "habitat": "Foret Automnal"
